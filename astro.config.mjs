@@ -12,7 +12,6 @@ export default defineConfig({
     sidebar: [
       { label: 'Start here', items: [{ slug: 'getting-started' }, { slug: 'toolchain' }, { slug: 'status' }] },
       { label: 'Language', items: [{ slug: 'language/overview' }, { slug: 'language/ownership' }, { slug: 'language/standard-library' }] },
-      { label: 'Projects', items: [{ slug: 'projects/zovutils' }] },
       { label: 'About', items: [{ slug: 'about/ai-usage' }, { slug: 'about/contributing' }] },
     ],
   })],

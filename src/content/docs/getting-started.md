@@ -5,16 +5,16 @@ description: Build Zov and compile a first program
 
 ## Build from source
 
-On Linux or macOS, install a C99 compiler, `make`, and Git. The default Linux build uses the TinyCC submodule; macOS defaults to the system C compiler. Clone the submodule and build:
+On Linux or macOS, install a C99 compiler, `make`, and Git. The default Linux build uses the TinyCC submodule; macOS defaults to the system C compiler.
 
 ```sh
 git clone --recurse-submodules https://github.com/entropiee12/zov.git
 cd zov
 make
-./zovc --version
+./zov --version
 ```
 
-The repository also provides `install.sh` and prerelease archives. Check the [releases](https://github.com/entropiee12/zov/releases) and the installer source before using a release; the source checkout is the clearest starting point while distribution names and version strings are being reconciled.
+The [releases](https://github.com/entropiee12/zov/releases) provide prebuilt archives for listed targets. The [installer](https://github.com/entropiee12/zov/blob/master/install.sh) downloads one platform archive from the latest stable release; use `--version nightly` to request the nightly release.
 
 ## First file
 
@@ -32,10 +32,10 @@ export fn main() i32 = {
 Then run:
 
 ```sh
-./zovc hello.zov -o hello
+./zov hello.zov -o hello
 ./hello
 ```
 
 ## Project workflow
 
-`./zovc init hello` creates `hello/zov.toml` and `hello/src/main.zov`. Enter the directory and run `../zovc check`, `../zovc build`, or `../zovc run`. A project with remote dependencies uses `sklad fetch` to cache them before offline compilation. See [Toolchain](/zov-docs/toolchain/).
+`./zov init hello` creates `hello/zov.toml` and `hello/src/main.zov`. Enter the directory and run `../zov check`, `../zov build`, or `../zov run`. Projects with remote dependencies use `../zov pkg fetch` first. See [Toolchain](/zov-docs/toolchain/).
