@@ -39,3 +39,12 @@ Then run:
 ## Project workflow
 
 `./zov init hello` creates `hello/zov.toml` and `hello/src/main.zov`. Enter the directory and run `../zov check`, `../zov build`, or `../zov run`. Projects with remote dependencies use `../zov pkg fetch` first. See [Toolchain](/zov-docs/toolchain/).
+
+
+## Editor support
+
+Install the [Zov compiler](https://github.com/entropiee12/zov), then the [language server](https://github.com/entropiee12/zov-lsp) and one of the [VS Code, Zed, or IntelliJ integrations](https://github.com/entropiee12/zov-extensions). The editor repository README has install steps for released packages. Ensure `zov` and `zov-lsp` are both on `PATH`.
+
+## Production readiness
+
+Zov is experimental. Read the [production-readiness bar](https://github.com/entropiee12/zov/blob/master/docs/production-readiness.md) for the current claims, open requirements, and evidence required before a production-ready designation.
