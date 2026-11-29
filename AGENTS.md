@@ -1,0 +1,15 @@
+# zov-docs agent guide
+
+## Shared Zov standards
+
+- Keep scope focused. Check the owning repository and its current contract before changing a shared interface. Update affected consumers, fixtures, and docs together when behavior changes.
+- Write first-party Zov tool logic in Zov. Preserve the compiler's C99 build path. Use existing host-language adapters where the platform requires them and keep the boundary narrow.
+- Preserve documented behavior, exit codes, and public formats by default. Record compatibility changes and test the failing case when fixing a regression.
+- Use the repository's documented validation commands. Report the exact checks run and any failures or platform gaps. Keep generated binaries, build output, caches, credentials, and machine-specific paths out of commits.
+- Credit AI assistance accurately in the PR when it contributed. The maintainer owns language design and project direction.
+
+## Repository guidance
+
+- Keep Starlight content aligned with the compiler and tool revisions it documents. Check runnable examples against the supported or pinned compiler. Label proposals and historical audits clearly.
+- Preserve routes and sidebar links when moving pages. Use the canonical `entropiee12` repository links and preserve existing credit and attribution.
+- Use Node.js 24 or newer and run `npm run build` before submitting. Install dependencies with `npm ci` when a lockfile is present and follow the README setup otherwise.
