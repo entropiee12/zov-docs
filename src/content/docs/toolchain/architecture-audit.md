@@ -11,6 +11,8 @@ description: Verified compiler, package tooling, and language server findings fo
 
 This is a Phase T0 audit. It records what the repositories and their CI actually show, then defines the smallest safe path into formatter work. Proposed interfaces below are decisions for future implementation; they are not claims that those interfaces already exist.
 
+> **Status update.** [zovfmt is implemented in Zov and passes its compiler corpus checks on macOS and Ubuntu](https://github.com/entropiee12/zovfmt/pull/1). It currently uses its own lexer and parser. The compiler now offers a [preview lossless token cursor](https://github.com/entropiee12/zov/pull/6). A shared parser with recoverable diagnostics is still future work. The findings below describe the revisions listed above.
+
 ## Executive summary
 
 Zov already has a real C99 compiler pipeline with an AST, semantic analysis, borrow checking, module loading, stable diagnostic codes, and a package manager in the same executable. The compiler is distributed through `zov` with `zovc` compatibility naming. Current source and package documentation still retain the historical `sklad` implementation and compatibility identifiers.
@@ -112,7 +114,7 @@ Keep tool logic independently testable and callable as companion executables. Ro
 
 Zov is already used for substantial tooling code, including the language server and package manager. Its current standard library and C interoperability make standalone CLI tools feasible under the existing C99 backend. That is evidence of suitability for tool layers, not proof that tools can reuse compiler parsing without bindings.
 
-- **zovfmt:** Zov implementation is feasible after a stable frontend API exists. Initial implementation should use whichever language can consume that API most safely; a C99 implementation is reasonable if it avoids reimplementing the parser.
+- **zovfmt:** The formatter is written in Zov. The compiler can expose frontend interfaces through its C ABI for Zov tools to consume.
 - **zovlint:** Start with syntax-only rules after the API exposes read-only syntax traversal. Semantic rules depend on later compiler query support.
 - **zov-lsp:** Preserve the existing Zov server and improve it incrementally. The shared API can be called through a narrow C binding or a versioned subprocess protocol; do not rewrite the server.
 - **zovdoc:** Zov can implement CLI, extraction orchestration, and renderers. Accurate extraction depends on the frontend API and actual documentation-comment conventions.
