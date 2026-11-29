@@ -15,6 +15,35 @@ hero:
       icon: external
 ---
 
-Zov compiles source files to C99 and then to native programs. The language has owned resources, borrow checking, exhaustive union matching, project manifests, and a hosted standard library. The `zov` executable handles compilation and package commands. [Read the toolchain guide](/zov-docs/toolchain/) before choosing a workflow.
+import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
 
-The language is under active development. Passing tests and compiling a sizable dogfooding project do not establish production readiness; see [status and known gaps](/zov-docs/status/).
+Zov compiles source files to C99 and then to native programs. Owned
+resources, borrow checking, and exhaustive union matching are checked before
+codegen; one `zov` executable handles compilation and package commands.
+
+<CardGrid stagger>
+  <Card title="Compile and run" wide>
+    ```zov
+    use std::io;
+
+    export fn main() i32 = {
+        io::println("hello from Zov");
+        return 0;
+    };
+    ```
+  </Card>
+  <Card title="Ownership, checked">
+    `String`, `Vec`, `Map`, and `Arena` move; the compiler rejects use after
+    move, escaping borrows, and double frees with named diagnostics.
+  </Card>
+  <Card title="Honest C99">
+    The backend emits strict ISO C99 you can read and review — no hidden
+    runtime beyond a small hosted layer.
+  </Card>
+</CardGrid>
+
+The language is under active development. Passing tests and compiling a
+sizable dogfooding project do not establish production readiness — see
+[status and known gaps](/zov-docs/status/).
+
+<LinkCard title="Toolchain and packages" description="Everyday commands, dependency management, and editor tooling." href="/zov-docs/toolchain/" />

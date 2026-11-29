@@ -1,0 +1,47 @@
+---
+title: Status and compatibility
+description: Current support and production limits
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Zov **0.9.0** is experimental. Treat every release as a moving target and pin
+exactly what you tested.
+
+## What ships today
+
+| Area | Status |
+| --- | --- |
+| Language edition | `2026` |
+| Distribution | one `zov` executable — compiler and package manager together |
+| Old command names | compatibility symlinks (`zovc`) |
+| Backend | emits C99; compiles with a native C toolchain or TinyCC |
+| Source platforms | Linux and macOS, x86_64 and aarch64 |
+
+Prebuilt archives exist for the targets listed on the
+[releases page](https://github.com/entropiee12/zov/releases); everything else
+builds from source.
+
+<Aside type="caution">
+  Language and package behavior may change between versions. Test the exact
+  revision on your target platform and workload before relying on it.
+</Aside>
+
+## What the tests do and don't prove
+
+The test corpus covers positive and negative language behavior — accepted
+programs run, rejected programs fail with diagnostics. What coverage does
+**not** establish:
+
+- compiler soundness
+- memory safety beyond what the ownership checks enforce
+- suitability for critical services
+
+For production experiments: review generated C and native behavior where
+safety matters, and keep a tested fallback.
+
+<Aside type="note">
+  Found a defect? [Open an issue](https://github.com/entropiee12/zov/issues)
+  with a minimal reproducer — see
+  [Contributing](/zov-docs/about/contributing/) for what to include.
+</Aside>
