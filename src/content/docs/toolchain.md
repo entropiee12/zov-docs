@@ -17,6 +17,6 @@ The `zov` executable contains both the compiler and package manager. Source buil
 
 Compiler commands work without network access. Package commands resolve dependencies and may fetch them; use `zov pkg build --offline` to require cached dependencies. A project manifest is named `zov.toml`. Its `zovc` minimum compiler version field is retained for compatibility.
 
-Package commands include `init`, `fetch`, `add`, `check`, `build`, `run`, `tree`, `lock`, and `toolchain`. Run `zov pkg --help` for options. A path dependency is resolved locally; a Git or URL dependency must be fetched before the compiler can build the project offline.
+Package commands include `init`, `install`, `fetch`, `add`, `check`, `build`, `run`, `tree`, `lock`, `toolchain`, and `version`. Run `zov pkg --help` for options. A path dependency is resolved locally; a Git or URL dependency must be fetched before the compiler can build the project offline.
 
 For editor support, install [zov-lsp](https://github.com/entropiee12/zov-lsp) and the [VS Code, Zed, or IntelliJ extension](https://github.com/entropiee12/zov-extensions) separately. The historical `v0.9.0` archive included the language server; current source builds and rolling nightlies use the split repositories.
