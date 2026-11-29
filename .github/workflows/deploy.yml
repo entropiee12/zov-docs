@@ -6,6 +6,10 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+env:
+  # Compiler revision the documentation examples are checked against.
+  # Bump together with content changes; see README.md.
+  ZOV_REF: f4be9b33cdbf75ce4cdabbacf672aad264e61a72
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -14,12 +18,25 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - run: npm install
+      - run: npm ci
       - run: npm run build
       - uses: actions/upload-pages-artifact@v4
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
           path: dist
+  examples:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: entropiee12/zov
+          ref: ${{ env.ZOV_REF }}
+          path: zov
+      - name: Build the pinned compiler
+        run: make -C zov USE_LIBTCC=0 -j4
+      - name: Check documentation examples
+        run: sh .github/scripts/check-examples.sh
   deploy:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: build
