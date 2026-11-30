@@ -102,14 +102,19 @@ Install the [compiler](https://github.com/entropiee12/zov) first, then the
 <Tabs>
   <TabItem label="VS Code">Install the released package from the
     [zov-extensions](https://github.com/entropiee12/zov-extensions) releases:
-    `code --install-extension zov-vscode.vsix`</TabItem>
-  <TabItem label="Zed">Clone
-    [zov-extensions](https://github.com/entropiee12/zov-extensions) and run
+    `code --install-extension zov-vscode-1.0.0.vsix`</TabItem>
+  <TabItem label="Zed">Extract `zov-zed-1.0.0.tar.gz` and run
     **zed: install dev extension** with its `zed` directory.</TabItem>
   <TabItem label="IntelliJ / CLion">**Settings → Plugins → gear menu →
     Install Plugin from Disk**, then select the released
-    `zov-intellij.zip`.</TabItem>
+    `zov-intellij-1.0.0.zip`.</TabItem>
+  <TabItem label="Neovim">Extract `zov-neovim-1.0.0.tar.gz` to a runtime
+    directory named `zov.nvim`, then build the Tree-sitter parser with
+    `make -C neovim parser/zov.so`.</TabItem>
 </Tabs>
+
+See [Editor integrations](/zov-docs/toolchain/editor-integrations/) for release
+tags, nightly builds, Tree-sitter details, and LSP configuration.
 
 ## Production readiness
 
