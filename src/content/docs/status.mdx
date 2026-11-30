@@ -16,11 +16,22 @@ exactly what you tested.
 | Distribution | one `zov` executable — compiler and package manager together |
 | Old command names | compatibility symlinks (`zovc`) |
 | Backend | emits C99; compiles with a native C toolchain or TinyCC |
-| Source platforms | Linux and macOS, x86_64 and aarch64 |
+| Source and release platforms | Linux and macOS, x86_64 and aarch64 |
 
-Prebuilt archives exist for the targets listed on the
-[releases page](https://github.com/entropiee12/zov/releases); everything else
-builds from source.
+## Release and CI matrix
+
+| Target | GitHub Actions runner | Release archive |
+| --- | --- | --- |
+| Linux x86_64 | `ubuntu-latest` | `zov-linux-x86_64.tar.gz` |
+| Linux aarch64 | `ubuntu-24.04-arm` | `zov-linux-aarch64.tar.gz` |
+| macOS aarch64 | `macos-latest` | `zov-macos-aarch64.tar.gz` |
+| macOS x86_64 | `macos-15-intel` | `zov-macos-x86_64.tar.gz` |
+
+All four targets build the compiler, run the test suite, package the archive,
+and verify installation, version commands, and a hello-world compile/run.
+Tagged releases use the same matrix. Prebuilt archives are published on the
+[releases page](https://github.com/entropiee12/zov/releases) with
+`SHA256SUMS`; everything else builds from source.
 
 <Aside type="caution">
   Language and package behavior may change between versions. Test the exact
