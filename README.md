@@ -1,7 +1,18 @@
 # Zov documentation
 
-The Starlight source for the Zov documentation site, intended for `https://entropiee12.github.io/zov-docs/`.
+Starlight source for the [Zov documentation site](https://entropiee12.github.io/zov-docs/). Requires Node.js 24 or newer.
 
-Requires Node.js 24 or newer. Run `npm ci && npm run dev` locally and `npm run build` before submitting a change; CI installs with `npm ci` from the committed `package-lock.json`. The site deploys with GitHub Actions when GitHub Pages is configured with **GitHub Actions** as its source.
+| Task | Command or setting |
+| --- | --- |
+| Install dependencies | `npm ci` |
+| Preview locally | `npm run dev` |
+| Build | `npm run build` |
+| Publish | Set the GitHub Pages source to **GitHub Actions**. |
 
-The [Zov repository](https://github.com/entropiee12/zov) is the source of truth for behavior. CI builds the compiler at the revision pinned in `.github/workflows/deploy.yml` (`ZOV_REF`) and runs `zov --check` on every runnable example (a fenced ```` ```zov ```` block containing an `export fn`); when documentation changes, bump `ZOV_REF` together with the content and re-check examples locally. Report mismatches in the relevant repository.
+## Compiler examples
+
+- Use the [Zov compiler](https://github.com/entropiee12/zov) as the source of truth.
+- CI runs `zov --check` on runnable Zov code fences containing an `export fn`.
+- When examples change, update `ZOV_REF` in [deploy.yml](.github/workflows/deploy.yml) with the content and recheck locally. Report mismatches in the relevant repository.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution and pull request standards.
