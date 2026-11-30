@@ -20,6 +20,11 @@ minutes.
     curl -fsSL https://raw.githubusercontent.com/entropiee12/zov/master/install.sh | sh
     ```
 
+    Current prebuilt targets are Linux x86_64 and aarch64, and macOS x86_64
+    and aarch64. The installer detects the host and downloads the matching
+    `zov-OS-ARCH.tar.gz` archive. Each target is built and tested in CI with a
+    clean install, version checks, and a hello-world compile/run.
+
     Useful flags: `--prefix DIR`, `--version TAG` (including `--version
     nightly`), and `--from-dir DIR` for offline installs.
   </TabItem>
