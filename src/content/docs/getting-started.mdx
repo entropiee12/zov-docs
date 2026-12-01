@@ -20,17 +20,22 @@ minutes.
     curl -fsSL https://raw.githubusercontent.com/entropiee12/zov/master/install.sh | sh
     ```
 
-    Current prebuilt targets are Linux x86_64 and aarch64, and macOS x86_64
-    and aarch64. The installer detects the host and downloads the matching
-    `zov-OS-ARCH.tar.gz` archive. Each target is built and tested in CI with a
-    clean install, version checks, and a hello-world compile/run.
+    Current prebuilt targets are Linux x86_64 and aarch64, macOS x86_64 and
+    aarch64, and Windows x86_64. The installer detects the host and downloads
+    the matching `zov-OS-ARCH.tar.gz` archive. Each target is built and tested
+    in CI with a clean install, version checks, and a hello-world compile/run.
+    On Windows, run the installer from an MSYS2 MinGW64 shell and add the
+    install prefix's `bin` directory to `PATH`.
 
     Useful flags: `--prefix DIR`, `--version TAG` (including `--version
     nightly`), and `--from-dir DIR` for offline installs.
   </TabItem>
   <TabItem label="Build from source">
     You need a C99 compiler, `make`, and Git. Linux builds use the TinyCC
-    submodule by default; macOS uses the system C compiler.
+    submodule by default; macOS uses the system C compiler. On Windows x86_64,
+    use an MSYS2 MinGW64 shell with `mingw-w64-x86_64-gcc`, `make`, and the
+    standard MSYS2 Unix utilities installed. Windows builds use MinGW-w64
+    rather than TinyCC; MSVC and Windows aarch64 are not currently supported.
 
     <Steps>
     1. Clone the compiler with its submodules.
