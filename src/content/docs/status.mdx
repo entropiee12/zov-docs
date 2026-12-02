@@ -14,9 +14,9 @@ exactly what you tested.
 | --- | --- |
 | Language edition | `2026` |
 | Distribution | one `zov` executable — compiler and package manager together |
-| Old command names | compatibility symlinks (`zovc`) |
-| Backend | emits C99; compiles with a native C toolchain or TinyCC |
-| Source and release platforms | Linux and macOS, x86_64 and aarch64 |
+| Old command names | compatibility `zovc` command (symlink on POSIX, executable copy on Windows) |
+| Backend | emits C99; compiles with a native C toolchain or TinyCC where available |
+| Source and release platforms | Linux and macOS, x86_64 and aarch64; Windows x86_64 |
 
 ## Release and CI matrix
 
@@ -26,12 +26,27 @@ exactly what you tested.
 | Linux aarch64 | `ubuntu-24.04-arm` | `zov-linux-aarch64.tar.gz` |
 | macOS aarch64 | `macos-latest` | `zov-macos-aarch64.tar.gz` |
 | macOS x86_64 | `macos-15-intel` | `zov-macos-x86_64.tar.gz` |
+| Windows x86_64 | `windows-latest` with MSYS2/MinGW-w64 | `zov-windows-x86_64.tar.gz` |
 
-All four targets build the compiler, run the test suite, package the archive,
+All five targets build the compiler, run the test suite, package the archive,
 and verify installation, version commands, and a hello-world compile/run.
 Tagged releases use the same matrix. Prebuilt archives are published on the
 [releases page](https://github.com/entropiee12/zov/releases) with
 `SHA256SUMS`; everything else builds from source.
+
+### Windows support boundaries
+
+Windows archives contain native PE32+ `zov.exe` and `zovc.exe` executables.
+Use an MSYS2 MinGW64 shell with the MinGW-w64 C compiler and Unix utilities on
+`PATH`; `ZOV_CC` can override the C compiler command. TinyCC and MSVC builds
+are not currently supported on Windows, and there is no Windows aarch64
+archive.
+
+The compiler and standard library wrap common process, environment, and
+filesystem APIs, including `.exe` names, native paths, and `/tmp` translation.
+Some package and toolchain commands still invoke MSYS2 utilities such as
+`git`, `curl`, `tar`, `sha256sum`, `mkdir`, and `install`. POSIX symbolic-link
+operations are unavailable in the native Windows standard-library wrapper.
 
 <Aside type="caution">
   Language and package behavior may change between versions. Test the exact
