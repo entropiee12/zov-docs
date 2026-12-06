@@ -1,14 +1,14 @@
 # Zov documentation
 
-Starlight source for the [Zov documentation site](https://entropiee12.github.io/zov-docs/). Requires Node.js 24 or newer. GitHub Pages remains the production host until the Cloudflare Pages deployment is verified.
+Starlight source for the [Zov documentation site](https://zov-lang.pages.dev/). Requires Node.js 24 or newer.
 
 | Task | Command or setting |
 | --- | --- |
 | Install dependencies | `npm ci` |
 | Preview locally | `npm run dev` |
 | Build | `npm run build` |
-| Publish (current) | GitHub Pages via the existing GitHub Actions workflow. |
-| Cloudflare Pages target | See [DEPLOYMENT.md](DEPLOYMENT.md) for the build settings and migration status. |
+| Current production | GitHub Pages via the existing GitHub Actions workflow while the migration pull request is under review. |
+| Cloudflare Pages verification | `zov-lang.pages.dev`, currently deployed from `migration/cloudflare-pages`; see [DEPLOYMENT.md](DEPLOYMENT.md). |
 
 ## Compiler examples
 
