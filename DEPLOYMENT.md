@@ -2,27 +2,28 @@
 
 ## Current production host
 
-The existing GitHub Pages workflow remains enabled while the Cloudflare Pages deployment is prepared and verified. Do not remove or disable it until the Cloudflare production deployment and documentation routes have been checked.
+GitHub Pages remains the authoritative production host while the Cloudflare migration pull request is under review. Its existing workflow remains enabled. Keep it in place until the Cloudflare deployment from the merged `main` branch has been verified.
 
-## Cloudflare Pages target
+## Cloudflare Pages project
 
-The intended Pages hostname is `zov-lang.pages.dev`.
+The project `zov-lang` is connected to `entropiee12/zov-docs` and is available at [zov-lang.pages.dev](https://zov-lang.pages.dev/).
 
-Configure the Cloudflare Pages Git integration with:
-
-| Setting | Value |
+| Setting | Current value |
 | --- | --- |
-| Repository | `entropiee12/zov-docs` |
-| Production branch | `main` |
+| Production branch during verification | `migration/cloudflare-pages` |
+| Production branch after the migration PR merges | `main` |
 | Build command | `npm run build` |
 | Build output directory | `dist` |
 | Node.js version | 24, pinned by the root `.nvmrc` |
-| Pull request previews | Enabled |
+| Automatic production deployments | Enabled |
+| Pull request and branch previews | Enabled for all non-production branches |
 
-The site is fully static. It does not require a Cloudflare adapter, Worker, Pages Function, Wrangler dependency, or runtime secret. Cloudflare Pages should build the production branch automatically and create preview deployments for pull requests through its native Git integration. With no environment overrides, the Astro config uses the Cloudflare production hostname and root path. The existing GitHub Actions build sets `ASTRO_SITE` and `ASTRO_BASE` to retain GitHub Pages' `/zov-docs` path on production builds and uses the Cloudflare root path for pull request builds.
+The migration branch's initial production deployment succeeded and the public site was checked at the Pages hostname. Cloudflare's native Git integration handles builds and deployments. The site is fully static: it needs no Cloudflare adapter, Worker, Pages Function, Wrangler dependency, or runtime secret.
 
-The current Cloudflare Pages Free plan allows 500 builds per month, one concurrent build, and up to 20,000 files per site. This static documentation site remains well below those limits and uses no Pages Functions. See [Cloudflare Pages limits](https://developers.cloudflare.com/pages/platform/limits/) for current plan details.
+With no environment overrides, the Astro config uses the Cloudflare production hostname and root path. The existing GitHub Actions workflow sets `ASTRO_SITE` and `ASTRO_BASE` to retain GitHub Pages' `/zov-docs` path on production builds and uses the Cloudflare root path for pull request builds.
 
-## Migration status and blocker
+The Cloudflare Pages Free plan has build and file-count limits. This static documentation site is within the free hosting scope and uses no Pages Functions. See [Cloudflare Pages limits](https://developers.cloudflare.com/pages/platform/limits/) for current details.
 
-The repository configuration targets `https://zov-lang.pages.dev`, and its static build succeeds locally. The Pages project has not been created or connected to GitHub yet. Production and pull request preview deployments therefore cannot be verified until the Cloudflare project is created and connected. Keep GitHub Pages in place until that verification is complete.
+## Migration status
+
+The GitHub Pages deployment infrastructure is preserved. Pull request #13 contains the Astro URL, base path, and workflow changes. After it merges with approval, change the Cloudflare production branch from `migration/cloudflare-pages` to `main` and verify the production deployment before retiring GitHub Pages.
