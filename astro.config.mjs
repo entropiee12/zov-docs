@@ -5,12 +5,10 @@ import starlight from '@astrojs/starlight';
 const zovGrammar = JSON.parse(
   readFileSync(new URL('./grammars/zov.tmLanguage.json', import.meta.url), 'utf8')
 );
-const site = process.env.ASTRO_SITE ?? 'https://zov-lang.pages.dev';
-const base = process.env.ASTRO_BASE ?? '/';
 
 export default defineConfig({
-  site,
-  base,
+  site: 'https://zov-lang.pages.dev',
+  base: '/',
   markdown: {
     shikiConfig: {
       langs: [zovGrammar],
