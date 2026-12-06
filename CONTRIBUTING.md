@@ -17,3 +17,6 @@ Before opening or updating a pull request, run `./pr_ready.py` from the root of 
 - Keep unrelated edits, generated binaries, local paths, and secrets out of the diff. Resolve review feedback and check CI before merging.
 
 GitHub pre-fills this checklist when opening a pull request on the website.
+## GitHub releases
+
+Format contributor thanks as a simple list of GitHub usernames, for example: `Thanks to @entropiee1, @entropiee2, and @entropiee3.` Do not describe what each contributor did in the thanks list.
