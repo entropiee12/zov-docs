@@ -5,7 +5,7 @@ description: Official Zov releases, compatibility notes, and release history
 
 This changelog records official Zov releases requested by the maintainer. Each
 version has its own page so a release keeps its exact notes as newer versions
-land. The [language specification](/zov-docs/language/specification/) describes
+land. The [language specification](../../language/specification/) describes
 current behavior; this changelog records what changed in each released version.
 
 ## Release history
@@ -16,7 +16,7 @@ and contributor credits by GitHub username.
 
 | Version | Date | Highlights |
 | --- | --- | --- |
-| [`Zov 0.10.0`](/zov-docs/releases/versions/0-10-0/) | 2026-11-29 | Unified compiler tools, expanded language specification, freestanding aggregate portability, and generated-C diagnostic fixes |
+| [`Zov 0.10.0`](../versions/0-10-0/) | 2026-11-29 | Unified compiler tools, expanded language specification, freestanding aggregate portability, and generated-C diagnostic fixes |
 
 ## Release and compatibility policy
 

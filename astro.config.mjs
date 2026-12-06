@@ -7,8 +7,8 @@ const zovGrammar = JSON.parse(
 );
 
 export default defineConfig({
-  site: 'https://entropiee12.github.io',
-  base: '/zov-docs',
+  site: 'https://zov-lang.pages.dev',
+  base: '/',
   markdown: {
     shikiConfig: {
       langs: [zovGrammar],

@@ -139,7 +139,7 @@ test "descriptive name" { assert(...); };
 
 ## 7. Ownership and borrows (normative rules)
 
-The prose reference lives in [`docs/ownership.md`](ownership.md); this section
+The prose reference lives in [`docs/ownership.md`](https://github.com/entropiee12/zov/blob/v0.10.0/docs/ownership.md); this section
 states the rules as the specification version pins them. Every rule carries
 the diagnostic that enforces it and the negative test that pins it. Rule
 prefixes: OWN = ownership/borrow checking.
@@ -321,8 +321,8 @@ tested by `tests/23_eval_order.zov` and `tests/15_capstone_interpreter.zov`:
 
 ## 13. References
 
-- Ownership rules: [Ownership and borrowing](/zov-docs/language/ownership/)
-- Standard library modules: [Standard library](/zov-docs/language/standard-library/)
+- Ownership rules: [Ownership and borrowing](../ownership/)
+- Standard library modules: [Standard library](../standard-library/)
 - Package model: [`docs/packages.md`](https://github.com/entropiee12/zov/blob/v0.10.0/docs/packages.md)
 - Syntax tooling protocol: [`docs/syntax-view.md`](https://github.com/entropiee12/zov/blob/v0.10.0/docs/syntax-view.md)
 - Regression corpus: [`tests/`](https://github.com/entropiee12/zov/tree/v0.10.0/tests) (positive) and [`tests/neg/`](https://github.com/entropiee12/zov/tree/v0.10.0/tests/neg) (rejected)
