@@ -77,7 +77,7 @@ is installed, the bundled legacy Vim syntax file is used as a fallback.
 ## Tree-sitter grammar
 
 The Zov Tree-sitter grammar and queries are ported in this repository under
-[`grammars/tree-sitter-zov/`](https://github.com/entropiee12/zov-docs/tree/main/grammars/tree-sitter-zov).
+[`grammars/tree-sitter-zov/`](https://github.com/entropiee12/tree/main/grammars/tree-sitter-zov).
 They are the source used by the Zed and Neovim integrations.
 
 ```sh
