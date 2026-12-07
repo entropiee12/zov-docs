@@ -20,7 +20,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution and pull request standar
 ## Licensing
 
 Prose for The Zov Programming Language documentation is licensed under CC-BY-4.0, and documentation code
-examples follow their stated component license. Zovi and official branding assets for The Zov Programming Language have separate proposed terms in the [ZOV Brand Usage License 1.0
+examples follow their stated component license. Zovi and official branding assets for The Zov Programming Language are licensed under the [ZOV Brand Usage License 1.0
 (ZBUL-1.0)](https://github.com/entropiee12/zov/blob/master/LICENSES/ZOV-Brand-Usage-1.0.txt),
-pending maintainer and appropriate legal review. The draft custom identifier
+The custom identifier
 is `LicenseRef-ZOV-Brand-Usage-1.0`; it is not SPDX-listed or OSI-approved.
