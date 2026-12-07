@@ -9,6 +9,22 @@ Starlight source for the [Zov documentation site](https://zov-lang.pages.dev/). 
 | Build | `npm run build` |
 | Publish | Cloudflare Pages native Git integration; see [DEPLOYMENT.md](DEPLOYMENT.md). |
 
+## Pandoc migration preview
+
+The first ENT-116 migration slice renders the existing Markdown/MDX pages with
+Pandoc alongside Starlight. It preserves the production build while the new
+routes, navigation, search, highlighting, and links are reviewed.
+
+Install Pandoc 3.1 or newer and Python 3, then run:
+
+```sh
+python3 site/build.py
+```
+
+The static preview is written to `dist-pandoc/`. See [the site build
+contract](site/README.md) for the source-to-route rules and generated API
+documentation boundary. This preview is not the production deployment path.
+
 ## Compiler examples
 
 - Use the [Zov compiler](https://github.com/entropiee12/zov) as the source of truth.

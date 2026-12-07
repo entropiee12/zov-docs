@@ -1,0 +1,37 @@
+[
+  {
+    "title": "Start here",
+    "items": [
+      ["Getting started", "/getting-started/"],
+      ["Toolchain and packages", "/toolchain/"],
+      ["Editor integrations", "/toolchain/editor-integrations/"],
+      ["Architecture audit", "/toolchain/architecture-audit/"],
+      ["Project status", "/status/"]
+    ]
+  },
+  {
+    "title": "Language",
+    "items": [
+      ["Overview", "/language/overview/"],
+      ["Specification", "/language/specification/"],
+      ["Ownership", "/language/ownership/"],
+      ["Standard library", "/language/standard-library/"]
+    ]
+  },
+  {
+    "title": "Releases",
+    "items": [
+      ["Changelog", "/releases/changelog/"],
+      ["Zov 0.10.0", "/releases/versions/0-10-0/"]
+    ]
+  },
+  {
+    "title": "About",
+    "items": [
+      ["AI usage and authorship", "/about/ai-usage/"],
+      ["Contributing", "/about/contributing/"],
+      ["Brand guidelines", "/about/brand/"],
+      ["Official assets", "/about/assets/"]
+    ]
+  }
+]

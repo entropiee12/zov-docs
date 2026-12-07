@@ -11,6 +11,16 @@ env:
   # Bump together with content changes; see README.md.
   ZOV_REF: f4be9b33cdbf75ce4cdabbacf672aad264e61a72
 jobs:
+  pandoc-preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Pandoc
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes pandoc
+      - name: Render the side-by-side Pandoc site
+        run: python3 site/build.py --output dist-pandoc
   build:
     runs-on: ubuntu-latest
     steps:
