@@ -1,0 +1,11 @@
+Draft notice for the official Zovi mascot assets in this directory.
+
+The proposal is awaiting maintainer and appropriate legal review and is not
+an effective license before approval.
+
+Attribution: Zovi is the official mascot of ZOV.
+Custom machine-readable identifier: LicenseRef-ZOV-Brand-Usage-1.0
+
+Canonical proposed license text:
+https://github.com/entropiee12/zov/blob/master/LICENSES/ZOV-Brand-Usage-1.0.txt
+Brand guidelines: https://zov-lang.pages.dev/about/brand/
