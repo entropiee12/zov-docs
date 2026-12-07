@@ -17,6 +17,7 @@ export default defineConfig({
   integrations: [starlight({
     title: 'Zov',
     description: 'Documentation for the Zov programming language and toolchain',
+    customCss: ['./src/styles/assets.css'],
     social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/entropiee12/zov' }],
     editLink: { baseUrl: 'https://github.com/entropiee12/zov-docs/edit/main/' },
     sidebar: [
