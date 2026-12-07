@@ -3,12 +3,12 @@ title: Language specification
 description: Versioned syntax, semantics, ABI, and backend contract for Zov 0.10.0
 ---
 
-# The Zov language specification
+# The Zov language specification {#the-zov-language-specification}
 
 **Spec revision:** v0.2 draft (edition 2026)
 **Describes:** compiler 0.10.0
 
-## 0. Status and authority
+## 0. Status and authority {#0-status-and-authority}
 
 This document is a **draft**, not a completed standard. It records the language
 behavior that the 0.10.0 compiler implements today, with references to the
@@ -21,7 +21,7 @@ A normative "may/must" reading applies only to sections marked stable. The
 specified. See `docs/production-readiness.md` for how this specification
 relates to the production-ready release gate.
 
-## 1. Lexical structure
+## 1. Lexical structure {#1-lexical-structure}
 
 - Source files are UTF-8 text with the `.zov` extension.
 - Comments run from `//` to the end of the line. There are no block comments
@@ -46,7 +46,7 @@ relates to the production-ready release gate.
 - Character literals are single-quoted (`'a'`) with escape sequences.
 - Statements, `match` arms, and declarations end with `;`.
 
-## 2. Modules and visibility
+## 2. Modules and visibility {#2-modules-and-visibility}
 
 - One source file is one module.
 - `use std::io;` imports a module's namespace; `use std::str as strlib;`
@@ -57,7 +57,7 @@ relates to the production-ready release gate.
 - Only `export`-qualified declarations are visible to importers
   (`export fn`, `export type`).
 
-## 3. Types
+## 3. Types {#3-types}
 
 | Category | Forms |
 | --- | --- |
@@ -81,7 +81,7 @@ structs, and enums are declared with `export type Color = enum { ... };`
 style syntax and may be used before their declaration point in the file
 (`tests/37_type_order.zov`).
 
-## 4. Declarations
+## 4. Declarations {#4-declarations}
 
 ```
 export fn name[T](a: T, b: &U, c: &mut V) Ret = { ... };
@@ -97,7 +97,7 @@ test "descriptive name" { assert(...); };
   exclusively (linear). By-value parameters take ownership.
 - `test "name" { ... }` blocks run under `zov --test` with `assert`.
 
-## 5. Statements
+## 5. Statements {#5-statements}
 
 - `let x: T = expr;` and `let mut x: T = expr;` (type may be inferred).
 - Assignment and compound assignment: `= += -= *= /= %= &= |= ^= <<= >>=`.
@@ -115,7 +115,7 @@ test "descriptive name" { assert(...); };
 - `defer stmt;` registers cleanup that runs when the block exits, in LIFO
   order, including on early return (`tests/02_defer.zov`).
 
-## 6. Expressions
+## 6. Expressions {#6-expressions}
 
 - Calls `f(a, b)`, method calls `value.method(args)`, field access `v.field`.
 - Indexing `a[i]` is bounds-checked and panics on out-of-range; slicing
@@ -137,7 +137,7 @@ test "descriptive name" { assert(...); };
 - `null` is the empty value of `nullable *T` and union `NotFound`-style
   variants.
 
-## 7. Ownership and borrows (normative rules)
+## 7. Ownership and borrows (normative rules) {#7-ownership-and-borrows-normative-rules}
 
 The prose reference lives in [`docs/ownership.md`](https://github.com/entropiee12/zov/blob/v0.10.0/docs/ownership.md); this section
 states the rules as the specification version pins them. Every rule carries
@@ -212,7 +212,7 @@ checker enforces):
 - There are no destructor traits and no scope-exit cleanup; `defer` only
   delays a call the program wrote.
 
-## 8. Representation and ABI
+## 8. Representation and ABI {#8-representation-and-abi}
 
 Zov values lower to C99 types deterministically. This section records the
 mapping the 0.10.0 backend emits; it is the first draft of the ABI contract
@@ -239,7 +239,7 @@ Program entry points lower to `int32_t main(int argc, char **argv)` (hosted)
 and the kernel hook `kmain` (freestanding). Generated types and functions
 carry the `zov_` prefix; imported C declarations are emitted verbatim.
 
-### C backend revision notes (0.10.0)
+### C backend revision notes (0.10.0) {#c-backend-revision-notes-0100}
 
 Generated `if` and `while` conditions reuse the expression's existing
 parentheses instead of adding a redundant pair, and captured process arguments
@@ -269,7 +269,7 @@ Stability rules for this ABI:
   AAPCS64), **not** of compiler-independent padding computation; a future
   backend that reorders fields would violate this section.
 
-## 9. Evaluation order
+## 9. Evaluation order {#9-evaluation-order}
 
 Operand evaluation is left-to-right and observable, pinning the behavior
 tested by `tests/23_eval_order.zov` and `tests/15_capstone_interpreter.zov`:
@@ -288,7 +288,7 @@ tested by `tests/23_eval_order.zov` and `tests/15_capstone_interpreter.zov`:
 - `defer` statements run in LIFO order at block exit, after the current
   statement completes, including on early `return`.
 
-## 10. Program model
+## 10. Program model {#10-program-model}
 
 - Hosted programs link the C runtime, take `argc`/`argv` implicitly, and
   return `i32` from `main`.
@@ -303,13 +303,13 @@ tested by `tests/23_eval_order.zov` and `tests/15_capstone_interpreter.zov`:
   in-language concurrency. A concurrency design is not part of this
   revision.
 
-## 11. Diagnostics
+## 11. Diagnostics {#11-diagnostics}
 
 - Errors are `E0xxx`, warnings `W0xxx`; `zov explain E0601` prints details and
   `zov diagnostics` lists every code.
 - `zov --check` runs the frontend only and exits 0/1 by diagnostic status.
 
-## 12. Editions and compatibility
+## 12. Editions and compatibility {#12-editions-and-compatibility}
 
 - The current edition is `2026`; `zov --edition 1999` is rejected with
   `E0903`.
@@ -319,7 +319,7 @@ tested by `tests/23_eval_order.zov` and `tests/15_capstone_interpreter.zov`:
   minor release. Removals of accepted syntax are announced in release notes
   and shipped with a compiler-version bump of the affected tests.
 
-## 13. References
+## 13. References {#13-references}
 
 - Ownership rules: [Ownership and borrowing](../ownership/)
 - Standard library modules: [Standard library](../standard-library/)
@@ -327,7 +327,7 @@ tested by `tests/23_eval_order.zov` and `tests/15_capstone_interpreter.zov`:
 - Syntax tooling protocol: [`docs/syntax-view.md`](https://github.com/entropiee12/zov/blob/v0.10.0/docs/syntax-view.md)
 - Regression corpus: [`tests/`](https://github.com/entropiee12/zov/tree/v0.10.0/tests) (positive) and [`tests/neg/`](https://github.com/entropiee12/zov/tree/v0.10.0/tests/neg) (rejected)
 
-## 14. Grammar (EBNF)
+## 14. Grammar (EBNF) {#14-grammar-ebnf}
 
 A machine-derived draft of the 0.9.0 parser's grammar, written from
 `src/parser.c` and cross-checked against the positive and negative test
@@ -417,7 +417,7 @@ of `bin_prec`: `||` < `&&` < `|` < `^` < `&` < `==`/`!=` < relational <
 `<<`/`>>` < `+`/`-` < `*`/`/`/`%`, all left-associative; assignment is
 right-associative and sits below every binary operator.
 
-## 15. Integer conversions, overflow, and traps
+## 15. Integer conversions, overflow, and traps {#15-integer-conversions-overflow-and-traps}
 
 - **Literal typing.** A suffixed literal has the suffix's type. An
   unsuffixed integer or float literal is range-checked against its context
@@ -440,7 +440,7 @@ right-associative and sits below every binary operator.
   (`2147483647 + 1` yields `-2147483648`), matching the C99 platform
   behavior — implementations that would trap must keep this documented.
 
-## 16. Formalization status
+## 16. Formalization status {#16-formalization-status}
 
 Not yet specified, tracked for future spec revisions:
 

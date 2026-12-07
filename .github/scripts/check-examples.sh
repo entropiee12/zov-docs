@@ -15,7 +15,7 @@ tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 
 checked=0
-for doc in $(find "$root/src/content/docs" \( -name '*.md' -o -name '*.mdx' \) -type f | sort); do
+for doc in $(find "$root/src/content/docs" -type f -name '*.md' | sort); do
     awk -v out="$tmp/example.zov" '
         /^```zov/ { inblk = 1; buf = ""; next }
         /^```/    { if (inblk && buf ~ /export fn/) { printf "%s", buf > out; close(out) } inblk = 0; next }

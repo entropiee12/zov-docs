@@ -3,12 +3,10 @@ title: Status and compatibility
 description: Current support and production limits
 ---
 
-import { Aside } from '@astrojs/starlight/components';
-
 Zov **0.10.0** is experimental. Treat every release as a moving target and pin
 exactly what you tested.
 
-## What ships today
+## What ships today {#what-ships-today}
 
 | Area | Status |
 | --- | --- |
@@ -18,7 +16,7 @@ exactly what you tested.
 | Backend | emits C99; compiles with a native C toolchain or TinyCC where available |
 | Source and release platforms | Linux and macOS, x86_64 and aarch64; Windows x86_64 |
 
-## Release and CI matrix
+## Release and CI matrix {#release-and-ci-matrix}
 
 | Target | GitHub Actions runner | Release archive |
 | --- | --- | --- |
@@ -34,7 +32,7 @@ Tagged releases use the same matrix. Prebuilt archives are published on the
 [releases page](https://github.com/entropiee12/zov/releases) with
 `SHA256SUMS`; everything else builds from source.
 
-### Windows support boundaries
+### Windows support boundaries {#windows-support-boundaries}
 
 Windows archives contain native PE32+ `zov.exe` and `zovc.exe` executables.
 Use an MSYS2 MinGW64 shell with the MinGW-w64 C compiler and Unix utilities on
@@ -48,12 +46,13 @@ Some package and toolchain commands still invoke MSYS2 utilities such as
 `git`, `curl`, `tar`, `sha256sum`, `mkdir`, and `install`. POSIX symbolic-link
 operations are unavailable in the native Windows standard-library wrapper.
 
-<Aside type="caution">
-  Language and package behavior may change between versions. Test the exact
-  revision on your target platform and workload before relying on it.
-</Aside>
+> **Caution.**
+>
+> Language and package behavior may change between versions. Test the exact
+>   revision on your target platform and workload before relying on it.
 
-## What the tests do and don't prove
+
+## What the tests do and don't prove {#what-the-tests-do-and-dont-prove}
 
 The test corpus covers positive and negative language behavior — accepted
 programs run, rejected programs fail with diagnostics. What coverage does
@@ -66,8 +65,8 @@ programs run, rejected programs fail with diagnostics. What coverage does
 For production experiments: review generated C and native behavior where
 safety matters, and keep a tested fallback.
 
-<Aside type="note">
-  Found a defect? [Open an issue](https://github.com/entropiee12/zov/issues)
-  with a minimal reproducer — see
-  [Contributing](../about/contributing/) for what to include.
-</Aside>
+> **Note.**
+>
+> Found a defect? [Open an issue](https://github.com/entropiee12/zov/issues)
+>   with a minimal reproducer — see
+>   [Contributing](../about/contributing/) for what to include.

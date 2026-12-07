@@ -2,24 +2,34 @@
 
 ## Cloudflare Pages
 
-The `zov-lang` project is connected to `entropiee12/zov-docs` and serves [zov-lang.pages.dev](https://zov-lang.pages.dev/).
+The `zov-lang` project serves [zov-lang.pages.dev](https://zov-lang.pages.dev/).
 
-| Setting | Current value |
+| Setting | Value |
 | --- | --- |
 | Production branch during migration review | `migration/cloudflare-pages` |
-| Production branch after this PR merges | `main` |
-| Build command | `npm run build` |
+| Production branch after this PR is merged | `main` |
+| Build command | `sh site/cloudflare-build.sh` |
 | Build output directory | `dist` |
-| Node.js version | 24, pinned by the root `.nvmrc` |
+| Node.js/npm | Not required |
 | Automatic production deployments | Enabled |
-| Pull request and branch previews | Enabled for all non-production branches |
+| Pull request and branch previews | Enabled for non-production branches |
 
-Cloudflare Pages' native Git integration builds commits to the production branch and creates previews for pull requests on non-production branches. The GitHub Actions workflow at `.github/workflows/ci.yml` checks the site build and runnable documentation examples; Cloudflare handles publishing.
+Cloudflare Pages' native Git integration builds the configured production
+branch and creates previews for pull requests on other branches. Its build
+wrapper uses an installed Pandoc when available; otherwise it downloads the
+pinned Pandoc 3.11 Linux x86_64 release, verifies its SHA-256, and invokes the
+same POSIX `site/build.sh` used locally and in CI. The published output is
+plain HTML, CSS, JavaScript, and assets; it requires no server-side runtime.
 
-The site is fully static. It needs no Cloudflare adapter, Worker, Pages Function, Wrangler dependency, runtime secret, or GitHub deployment token. The Astro config uses the Cloudflare hostname and root path.
-
-This site fits Cloudflare Pages' free static hosting tier and uses no Pages Functions. See [Cloudflare Pages limits](https://developers.cloudflare.com/pages/platform/limits/) for current details.
+No Cloudflare adapter, Worker, Pages Function, Wrangler dependency, runtime
+secret, or GitHub deployment token is needed. The build wrapper requires the
+Pages build image's standard `curl`, `tar`, and `sha256sum` utilities only when
+it has to fetch Pandoc.
 
 ## Migration follow-up
 
-The migration branch's Cloudflare deployment succeeded and the public site was verified. This PR removes the GitHub Pages publishing job and replaces it with CI checks only. After the PR merges with approval, change the Cloudflare production branch from `migration/cloudflare-pages` to `main` and verify the resulting deployment. Then disable the old GitHub Pages site in repository settings if it is still enabled.
+The migration branch's existing Cloudflare deployment succeeded and the
+public site was verified. After this PR merges with approval, change the
+Cloudflare production branch from `migration/cloudflare-pages` to `main` and
+verify the resulting deployment. Then disable the old GitHub Pages site in
+repository settings if it is still enabled.

@@ -3,13 +3,11 @@ title: Toolchain and packages
 description: The compiler and package commands in Zov 0.9.0
 ---
 
-import { Tabs, TabItem, Aside } from '@astrojs/starlight/components';
-
 The `zov` executable contains both the compiler and the package manager.
 Source builds and installs also provide a `zovc` compatibility command that
 invokes the same binary.
 
-## Everyday commands
+## Everyday commands {#everyday-commands}
 
 | Task | Command |
 | --- | --- |
@@ -22,12 +20,13 @@ invokes the same binary.
 | Explain a diagnostic | `zov explain E0601` |
 | List every diagnostic code | `zov diagnostics` |
 
-## Dependencies
+## Dependencies {#dependencies}
 
-<Aside type="note">
-  Compiler commands work fully offline. Only package commands may touch the
-  network; `zov pkg build --offline` hard-requires cached dependencies.
-</Aside>
+> **Note.**
+>
+> Compiler commands work fully offline. Only package commands may touch the
+>   network; `zov pkg build --offline` hard-requires cached dependencies.
+
 
 | Task | Command |
 | --- | --- |
@@ -47,33 +46,37 @@ Dependency kinds behave differently:
 The project manifest is `zov.toml`; its `zovc` field pins the minimum
 compiler version and is enforced on every build.
 
-## All package subcommands
+## All package subcommands {#all-package-subcommands}
 
 `zov pkg` exposes: `init`, `install`, `fetch`, `add`, `check`, `build`,
 `run`, `tree`, `lock`, `toolchain`, and `version`. Run `zov pkg --help` for
 per-command options.
 
-<Tabs>
-  <TabItem label="Single file">
-    One-shot compilation, no manifest required:
 
-    ```sh
-    zov main.zov -o app
-    ./app
-    ```
-  </TabItem>
-  <TabItem label="Project">
-    Manifest-driven, scales to dependencies:
+  
+### Single file {#single-file}
 
-    ```sh
-    zov init app
-    cd app
-    zov run
-    ```
-  </TabItem>
-</Tabs>
+One-shot compilation, no manifest required:
 
-## Editor tooling
+```sh
+zov main.zov -o app
+./app
+```
+
+  
+### Project {#project}
+
+Manifest-driven, scales to dependencies:
+
+```sh
+zov init app
+cd app
+zov run
+```
+
+
+
+## Editor tooling {#editor-tooling}
 
 [zov-lsp](https://github.com/entropiee12/zov-lsp) and the editor extensions
 ([VS Code, Zed, IntelliJ, Neovim](https://github.com/entropiee12/zov-extensions))

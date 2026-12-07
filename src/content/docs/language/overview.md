@@ -3,8 +3,6 @@ title: Language overview
 description: Syntax and project model
 ---
 
-import { Aside } from '@astrojs/starlight/components';
-
 Zov reads top-to-bottom like the C-family it compiles to, with a few firm
 rules: files use the `.zov` extension, statements end with `;`, and every
 parameter and return type is written out. The compiler type-checks and
@@ -20,7 +18,7 @@ export fn main() i32 = {
 };
 ```
 
-## The shape of a program
+## The shape of a program {#the-shape-of-a-program}
 
 | Piece | Syntax | Notes |
 | --- | --- | --- |
@@ -45,7 +43,7 @@ A few details worth knowing early:
 - **Errors are values.** Unions like `usize | NotFound` are matched by tag;
   postfix `?` propagates and postfix `!` unwraps with a panic on `null`.
 
-## Where the truth lives
+## Where the truth lives {#where-the-truth-lives}
 
 The compiler and its tests are authoritative while the language evolves:
 
@@ -56,7 +54,7 @@ The compiler and its tests are authoritative while the language evolves:
 - [0.10.0 specification](../specification/) —
   the versioned description of current syntax, semantics, and backend behavior
 
-<Aside type="caution">
-  Until the specification reaches 1.0, check precise semantics against the
-  compiler, not against these pages.
-</Aside>
+> **Caution.**
+>
+> Until the specification reaches 1.0, check precise semantics against the
+>   compiler, not against these pages.

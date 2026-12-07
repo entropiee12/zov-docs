@@ -3,7 +3,12 @@
   const trigger = document.querySelector('.search-trigger');
   const input = document.getElementById('search-input');
   const results = document.getElementById('search-results');
+  const route = location.pathname.endsWith('/') ? location.pathname : `${location.pathname}/`;
+  document.querySelectorAll('[data-route]').forEach((link) => {
+    if (link.dataset.route === route) link.setAttribute('aria-current', 'page');
+  });
   let pages = [];
+  let loaded = false;
 
   const open = () => {
     if (!dialog.open) dialog.showModal();
@@ -20,13 +25,20 @@
 
   fetch('/search-index.json')
     .then((response) => response.ok ? response.json() : [])
-    .then((index) => { pages = index; })
-    .catch(() => { pages = []; });
+    .then((index) => { pages = index; loaded = true; renderResults(); })
+    .catch(() => { pages = []; loaded = true; renderResults(); });
 
-  input.addEventListener('input', () => {
+  const renderResults = () => {
     const terms = input.value.toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);
     results.replaceChildren();
     if (!terms.length) return;
+
+    if (!loaded) {
+      const item = document.createElement('li');
+      item.textContent = 'Loading search index…';
+      results.append(item);
+      return;
+    }
 
     for (const page of pages) {
       const haystack = `${page.title} ${page.text}`.toLocaleLowerCase();
@@ -41,5 +53,12 @@
       item.append(link);
       results.append(item);
     }
-  });
+    if (!results.children.length) {
+      const item = document.createElement('li');
+      item.textContent = 'No matching pages.';
+      results.append(item);
+    }
+  };
+
+  input.addEventListener('input', renderResults);
 })();

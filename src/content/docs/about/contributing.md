@@ -3,8 +3,6 @@ title: Contributing
 description: Reproduce issues and improve the documentation
 ---
 
-import { Aside } from '@astrojs/starlight/components';
-
 Where things go:
 
 - **Language and compiler problems** → the
@@ -21,7 +19,7 @@ A good defect report includes:
 
 A small `.zov` reproduction and a regression test are especially helpful.
 
-<Aside type="note">
-  For behavior claims, distinguish a passing test case from an audited
-  feature — the [status page](../../status/) explains the difference.
-</Aside>
+> **Note.**
+>
+> For behavior claims, distinguish a passing test case from an audited
+>   feature — the [status page](../../status/) explains the difference.

@@ -3,13 +3,11 @@ title: Ownership and borrowing
 description: Resource lifetime rules
 ---
 
-import { Aside } from '@astrojs/starlight/components';
-
 Zov's checker gives every value one of two treatments: it **copies** like a
 plain C value, or it **moves** and may not be used again afterward. Cleanup
 of moved resources is deterministic on supported paths.
 
-## Which values move
+## Which values move {#which-values-move}
 
 | Treatment | Values | Rule of thumb |
 | --- | --- | --- |
@@ -21,7 +19,7 @@ Borrows sit on top: `&T` is a shared borrow you can copy, `&mut T` is an
 exclusive borrow and is itself linear. Passing by value moves; passing by
 reference borrows.
 
-## What the compiler rejects
+## What the compiler rejects {#what-the-compiler-rejects}
 
 | Program | Diagnostic |
 | --- | --- |
@@ -36,10 +34,11 @@ and resource overwrites each change what stays usable. The
 is the detailed reference — run its examples with the compiler version your
 project uses.
 
-<Aside type="caution">
-  Zov's checks are not Rust-level memory safety: there are no destructor
-  traits, no scope-exit cleanup for all values, and no lifetime syntax.
-</Aside>
+> **Caution.**
+>
+> Zov's checks are not Rust-level memory safety: there are no destructor
+>   traits, no scope-exit cleanup for all values, and no lifetime syntax.
+
 
 The [negative tests](https://github.com/entropiee12/zov/tree/master/tests/neg)
 double as a gallery of rejected programs — use after move, borrows that

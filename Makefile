@@ -1,7 +1,13 @@
-.PHONY: build-pandoc clean-pandoc
+.PHONY: build preview check clean
 
-build-pandoc:
-	python3 site/build.py
+build:
+	sh site/build.sh
 
-clean-pandoc:
-	rm -rf dist-pandoc
+preview:
+	sh site/preview.sh
+
+check:
+	sh site/check-links.sh
+
+clean:
+	sh site/clean.sh

@@ -11,7 +11,7 @@ env:
   # Bump together with content changes; see README.md.
   ZOV_REF: f4be9b33cdbf75ce4cdabbacf672aad264e61a72
 jobs:
-  pandoc-preview:
+  site:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -19,17 +19,10 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install --yes pandoc
-      - name: Render the side-by-side Pandoc site
-        run: python3 site/build.py --output dist-pandoc
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-      - run: npm ci
-      - run: npm run build
+      - name: Check POSIX shell syntax
+        run: for script in site/*.sh; do sh -n "$script"; done
+      - name: Build and validate the static site without Node.js
+        run: PATH=/usr/bin:/bin sh site/build.sh dist
   examples:
     runs-on: ubuntu-latest
     steps:

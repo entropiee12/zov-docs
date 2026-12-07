@@ -6,8 +6,9 @@ This directory ports the Tree-sitter grammar and queries for Zov from
 - `grammar.js` and `package.json` come from the extensions repository.
 - `queries/highlights.scm`, `queries/indents.scm`, `queries/folds.scm`, and
   `queries/injections.scm` are the Neovim port of the Zed query set.
-- `../zov.tmLanguage.json` is the TextMate grammar used by this documentation
-  site for code highlighting.
+- `../zov.tmLanguage.json` is a TextMate grammar retained for editor tooling.
+- `../../site/zov.xml` is the KDE syntax definition used for Pandoc site code
+  highlighting.
 
 The grammar and queries are distributed under BSD-2-Clause, included in the
 repository root `LICENSE`.

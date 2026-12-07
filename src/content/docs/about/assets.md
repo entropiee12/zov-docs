@@ -5,7 +5,7 @@ description: The Zov Programming Language and Zovi image assets for videos, tuto
 
 This page collects the official visual assets of Zov™ for videos, tutorials, talks, streams, and other community materials.
 
-## Zovi mascot
+## Zovi mascot {#zovi-mascot}
 
 Each variant is available as a PNG in sizes from 16 px through 1024 px. Choose the version that fits your background, then use the links below to download the 1024 px image or browse every size.
 
@@ -57,7 +57,7 @@ Each variant is available as a PNG in sizes from 16 px through 1024 px. Choose t
 
 Transparent versions have no baked-in background. White cutouts in the artwork are transparent so the mark works over different video backgrounds. The solid-background versions are separate presentation files.
 
-## Usage and attribution
+## Usage and attribution {#usage-and-attribution}
 
 The Zov Brand Usage License 1.0 (ZBUL-1.0) permits
 ordinary community content without individual permission, including monetized

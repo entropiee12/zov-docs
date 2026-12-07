@@ -1,29 +1,17 @@
 # Zov documentation
 
-Starlight source for the [Zov documentation site](https://zov-lang.pages.dev/). Requires Node.js 24 or newer.
+Static documentation for [The Zov Programming Language](https://zov-lang.pages.dev/). The build uses POSIX shell and Pandoc; it has no Node.js, npm, Astro, Starlight, Haskell, or server-side runtime dependency.
 
-| Task | Command or setting |
+| Task | Command |
 | --- | --- |
-| Install dependencies | `npm ci` |
-| Preview locally | `npm run dev` |
-| Build | `npm run build` |
-| Publish | Cloudflare Pages native Git integration; see [DEPLOYMENT.md](DEPLOYMENT.md). |
+| Build | `sh site/build.sh` |
+| Preview locally | `sh site/preview.sh` |
+| Validate built links and fragments | `sh site/check-links.sh` |
+| Clean generated sites | `sh site/clean.sh` |
 
-## Pandoc migration preview
+Build and link validation require Pandoc 3.1 or newer with Lua support. Local preview additionally uses Python 3's built-in HTTP server. Cloudflare Pages uses `sh site/cloudflare-build.sh`; if Pandoc is not preinstalled, that script downloads and verifies the pinned Linux binary before building. CI installs Pandoc and builds without Node.js or npm.
 
-The first ENT-116 migration slice renders the existing Markdown/MDX pages with
-Pandoc alongside Starlight. It preserves the production build while the new
-routes, navigation, search, highlighting, and links are reviewed.
-
-Install Pandoc 3.1 or newer and Python 3, then run:
-
-```sh
-python3 site/build.py
-```
-
-The static preview is written to `dist-pandoc/`. See [the site build
-contract](site/README.md) for the source-to-route rules and generated API
-documentation boundary. This preview is not the production deployment path.
+The hand-written documentation lives in `src/content/docs`. Templates, CSS, navigation, search, syntax highlighting, and shell orchestration are kept under `site/`. Generated output is written to `dist/`.
 
 ## Compiler examples
 
@@ -31,10 +19,8 @@ documentation boundary. This preview is not the production deployment path.
 - CI runs `zov --check` on runnable Zov code fences containing an `export fn`.
 - When examples change, update `ZOV_REF` in [ci.yml](.github/workflows/ci.yml) with the content and recheck locally. Report mismatches in the relevant repository.
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution and pull request standards.
+See [CONTRIBUTING.md](CONTRIBUTING.md), [DEPLOYMENT.md](DEPLOYMENT.md), and the [site build notes](site/README.md) for contribution, deployment, and validation details.
 
 ## Licensing
 
-Prose for The Zov Programming Language documentation is licensed under CC-BY-4.0, and documentation code
-examples follow their stated component license. Zovi and official branding assets for The Zov Programming Language are covered by [ZOV Brand Usage License 1.0
-(ZBUL-1.0)](https://github.com/entropiee12/zov/blob/master/LICENSES/ZOV-Brand-Usage-1.0.txt). The custom identifier is `LicenseRef-ZOV-Brand-Usage-1.0`; it is not SPDX-listed or OSI-approved.
+Prose for The Zov Programming Language documentation is licensed under CC-BY-4.0, and documentation code examples follow their stated component license. Zovi and official branding assets for The Zov Programming Language are covered by [ZOV Brand Usage License 1.0 (ZBUL-1.0)](https://github.com/entropiee12/zov/blob/master/LICENSES/ZOV-Brand-Usage-1.0.txt). The custom identifier is `LicenseRef-ZOV-Brand-Usage-1.0`; it is not SPDX-listed or OSI-approved.
