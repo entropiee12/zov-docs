@@ -1,8 +1,3 @@
----
-title: AI usage and authorship
-description: How Zov is developed
----
-
 The human maintainer designs the language, compiler direction, and related
 tooling, and reviews proposed changes with a chatbot or coding agent. An
 agent implements substantial portions of the code, tests, documentation, and

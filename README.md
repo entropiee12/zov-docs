@@ -9,9 +9,9 @@ Static documentation for [The Zov Programming Language](https://zov-lang.pages.d
 | Validate built links and fragments | `sh site/check-links.sh` |
 | Clean generated sites | `sh site/clean.sh` |
 
-Build and link validation require Pandoc 3.1 or newer with Lua support. Local preview additionally uses Python 3's built-in HTTP server. Cloudflare Pages uses `sh site/cloudflare-build.sh`; if Pandoc is not preinstalled, that script downloads and verifies the pinned Linux binary before building. CI installs Pandoc and builds without Node.js or npm.
+Build and link validation require Pandoc 3.1.12 or newer with Lua support; the documentation source is Djot. Local preview additionally uses Python 3's built-in HTTP server. Cloudflare Pages and CI use the SHA-256-pinned Pandoc 3.11 Linux binary. The production output is fully static and does not need Node.js, npm, or a server-side runtime.
 
-The hand-written documentation lives in `src/content/docs`. Templates, CSS, navigation, search, syntax highlighting, and shell orchestration are kept under `site/`. Generated output is written to `dist/`.
+The hand-written Djot documentation lives in `src/content/docs`; per-page YAML metadata lives in `src/content/meta`. Templates, CSS, navigation, search, syntax highlighting, and shell orchestration are kept under `site/`. Generated output is written to `dist/`.
 
 ## Compiler examples
 

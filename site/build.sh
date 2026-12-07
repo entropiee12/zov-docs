@@ -19,7 +19,7 @@ case $output_name in
 esac
 
 if ! "$PANDOC" --version >/dev/null 2>&1; then
-  echo "Pandoc 3.1 or newer is required" >&2
+  echo "Pandoc 3.1.12 or newer with Djot and Lua support is required" >&2
   exit 1
 fi
 version=$($PANDOC --version | sed -n '1s/^pandoc //p')
@@ -28,11 +28,20 @@ minor=$(printf '%s\n' "$version" | cut -d. -f2)
 case $major:$minor in
   *[!0-9:]*|:*) echo "could not determine Pandoc version: $version" >&2; exit 1 ;;
 esac
-if [ "$major" -lt 3 ] || { [ "$major" -eq 3 ] && [ "$minor" -lt 1 ]; }; then
-  echo "Pandoc 3.1 or newer is required; found $version" >&2
+patch=$(printf '%s\n' "$version" | cut -d. -f3)
+if [ -z "$patch" ]; then patch=0; fi
+case $patch in
+  *[!0-9]*) echo "could not determine Pandoc version: $version" >&2; exit 1 ;;
+esac
+if [ "$major" -lt 3 ] || { [ "$major" -eq 3 ] && { [ "$minor" -lt 1 ] || { [ "$minor" -eq 1 ] && [ "$patch" -lt 12 ]; }; }; }; then
+  echo "Pandoc 3.1.12 or newer is required for Djot input; found $version" >&2
   exit 1
 fi
-if [ "$major" -gt 3 ] || { [ "$major" -eq 3 ] && [ "$minor" -ge 14 ]; }; then
+if ! "$PANDOC" --list-input-formats | grep -qx djot; then
+  echo "Pandoc does not provide the Djot input format" >&2
+  exit 1
+fi
+if "$PANDOC" --help | grep -q 'syntax-highlighting'; then
   highlighting_option=--syntax-highlighting=monochrome
 else
   highlighting_option=--highlight-style=monochrome
@@ -58,16 +67,19 @@ trap 'exit 1' HUP INT TERM
 template=$SEARCH_TMP/template.pandoc
 awk -v nav_file="$ROOT/site/navigation.html" '
   index($0, "@@NAVIGATION@@") {
+    marker = index($0, "@@NAVIGATION@@")
+    printf "%s", substr($0, 1, marker - 1)
     while ((getline nav_line < nav_file) > 0) print nav_line
     close(nav_file)
+    print substr($0, marker + length("@@NAVIGATION@@"))
     next
   }
   { print }
 ' "$ROOT/site/template.html" > "$template"
 count=0
-find "$SOURCE" -type f -name '*.md' -print | sort | while IFS= read -r source; do
+find "$SOURCE" -type f -name '*.djot' -print | sort | while IFS= read -r source; do
   relative=${source#"$SOURCE"/}
-  page=${relative%.md}
+  page=${relative%.djot}
   if [ "$page" = index ]; then
     route=/
     destination=$OUTPUT/index.html
@@ -82,14 +94,20 @@ find "$SOURCE" -type f -name '*.md' -print | sort | while IFS= read -r source; d
     about/*) section=About ;;
     *) section=Documentation ;;
   esac
+  metadata=$ROOT/src/content/meta/$page.yaml
+  if [ ! -f "$metadata" ]; then
+    echo "metadata file not found: $metadata" >&2
+    exit 1
+  fi
   edit_source=src/content/docs/$relative
   mkdir -p "$(dirname "$destination")"
   count=$((count + 1))
   search_entry=$SEARCH_TMP/$count.json
   "$PANDOC" "$source" \
-    --from=markdown+yaml_metadata_block+raw_html+fenced_code_attributes+header_attributes+pipe_tables+footnotes \
+    --from=djot \
     --to=html5 --standalone --toc --toc-depth=3 \
     --template="$template" \
+    --metadata-file="$metadata" \
     --syntax-definition="$ROOT/site/zov.xml" "$highlighting_option" \
     --lua-filter="$ROOT/site/headings-and-search.lua" \
     --metadata="route:$route" --metadata="section:$section" \
@@ -100,7 +118,7 @@ find "$SOURCE" -type f -name '*.md' -print | sort | while IFS= read -r source; d
 done
 
 if [ ! -f "$OUTPUT/index.html" ]; then
-  echo "documentation home page src/content/docs/index.md is missing" >&2
+  echo "documentation home page src/content/docs/index.djot is missing" >&2
   exit 1
 fi
 

@@ -2,10 +2,6 @@
 set -eu
 
 ROOT=$(CDPATH= cd "$(dirname "$0")/.." && pwd)
-if command -v pandoc >/dev/null 2>&1; then
-  exec sh "$ROOT/site/build.sh" dist
-fi
-
 version=3.11
 archive=pandoc-$version-linux-amd64.tar.gz
 url=https://github.com/jgm/pandoc/releases/download/$version/$archive

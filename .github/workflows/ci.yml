@@ -15,14 +15,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Install Pandoc
-        run: |
-          sudo apt-get update
-          sudo apt-get install --yes pandoc
       - name: Check POSIX shell syntax
         run: for script in site/*.sh; do sh -n "$script"; done
-      - name: Build and validate the static site without Node.js
-        run: PATH=/usr/bin:/bin sh site/build.sh dist
+      - name: Build and validate the static site with pinned Pandoc
+        run: PATH=/usr/bin:/bin sh site/cloudflare-build.sh
   examples:
     runs-on: ubuntu-latest
     steps:

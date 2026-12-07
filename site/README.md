@@ -1,9 +1,10 @@
 # Site build
 
-`build.sh` is the small site orchestrator. It walks Markdown files in
-`src/content/docs`, invokes Pandoc directly with the shared HTML template and
-Zov syntax definition, copies `public/`, writes a static search index, and
-validates links after all pages are rendered.
+`build.sh` is the small site orchestrator. It walks Djot files in
+`src/content/docs`, loads matching YAML metadata from `src/content/meta`,
+invokes Pandoc directly with the shared HTML template and Zov syntax
+definition, copies `public/`, writes a static search index, and validates links
+after all pages are rendered.
 
 ## Commands
 
@@ -16,25 +17,27 @@ sh site/check-links.sh
 sh site/clean.sh
 ```
 
-The build and link checker require Pandoc 3.1 or newer with Lua enabled. The
-preview helper additionally requires Python 3 and uses its built-in HTTP
-server. The build itself does not use Python, Node.js, npm, Astro, Starlight,
-or a Haskell compiler.
+The build and link checker require Pandoc 3.1.12 or newer with Lua enabled;
+that is the first Pandoc release with a Djot reader. The preview helper
+additionally requires Python 3 and uses its built-in HTTP server. The build
+itself does not use Python, Node.js, npm, Astro, Starlight, or a Haskell
+compiler.
 
-Cloudflare Pages uses `sh site/cloudflare-build.sh`. It accepts an installed
-Pandoc or downloads the pinned 3.11 Linux x86_64 release and verifies its
-SHA-256 before building `dist/`. GitHub Actions installs Pandoc from its
-runner package manager and runs the same build and link validation.
+Cloudflare Pages and GitHub Actions use `sh site/cloudflare-build.sh`. It
+downloads the pinned 3.11 Linux x86_64 release, verifies its SHA-256, and
+builds `dist/` with the same Pandoc version in both environments.
 
 The copied `public/health` file provides a simple `/health` response for local
 and hosted availability checks.
 
 ## Source and route contract
 
-- Markdown paths define stable routes: `index.md` becomes `/`; other files
-  become trailing-slash routes such as `language/specification.md` →
+- Djot paths define stable routes: `index.djot` becomes `/`; other files
+  become trailing-slash routes such as `language/specification.djot` →
   `/language/specification/`.
-- Explicit heading identifiers preserve existing section fragment URLs.
+- Djot block attributes on headings preserve existing section fragment URLs.
+- Each document's YAML metadata is stored at the matching relative path under
+  `src/content/meta/` and passed through Pandoc's `--metadata-file` option.
 - `site/navigation.html` is the shared sidebar for desktop and mobile.
 - `public/` is copied unchanged to the static root, preserving favicon and
   branding asset paths.

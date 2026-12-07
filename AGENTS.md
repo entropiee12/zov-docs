@@ -14,4 +14,4 @@
 
 - Keep documentation aligned with the compiler and tool revisions it documents. Check runnable examples against the supported or pinned compiler. Label proposals and historical audits clearly.
 - Preserve routes and sidebar links when moving pages. Use the canonical `entropiee12` repository links and preserve existing credit and attribution.
-- Use POSIX shell and Pandoc 3.1 or newer with Lua support. Run `sh site/build.sh` and `sh -n site/*.sh` before submitting. Keep the site build independent of Node.js and npm.
+- Use POSIX shell and Pandoc 3.1.12 or newer with Lua support. Docs use Djot with YAML metadata sidecars. Run `sh site/build.sh` and `sh -n site/*.sh` before submitting. Keep the site build independent of Node.js and npm.

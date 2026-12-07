@@ -12,10 +12,12 @@ zov="$root/zov/zov"
 export ZOV_STD_PATH="$root/zov/lib/std"
 
 tmp="$(mktemp -d)"
-trap 'rm -rf "$tmp"' EXIT
+trap 'rm -rf "$tmp"' 0
 
 checked=0
-for doc in $(find "$root/src/content/docs" -type f -name '*.md' | sort); do
+docs="$tmp/docs"
+find "$root/src/content/docs" -type f -name '*.djot' -print | sort > "$docs"
+while IFS= read -r doc; do
     awk -v out="$tmp/example.zov" '
         /^```zov/ { inblk = 1; buf = ""; next }
         /^```/    { if (inblk && buf ~ /export fn/) { printf "%s", buf > out; close(out) } inblk = 0; next }
@@ -32,6 +34,5 @@ for doc in $(find "$root/src/content/docs" -type f -name '*.md' | sort); do
         checked=$((checked + 1))
         rm -f "$tmp/example.zov"
     fi
-done
-
+done < "$docs"
 echo "checked $checked runnable documentation example(s)"

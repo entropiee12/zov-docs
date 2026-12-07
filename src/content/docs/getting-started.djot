@@ -1,17 +1,14 @@
----
-title: Getting started
-description: Build Zov and compile a first program
----
-
 Zov ships as a single `zov` executable: compiler and package manager in one
 binary. This page gets you from zero to a running program in a couple of
 minutes.
 
-## Install {#install}
+{#install}
+## Install
 
 
   
-### Prebuilt release {#prebuilt-release}
+{#prebuilt-release}
+### Prebuilt release
 
 The [installer](https://github.com/entropiee12/zov/blob/master/install.sh)
 downloads one platform archive from the latest stable release:
@@ -31,7 +28,8 @@ Useful flags: `--prefix DIR`, `--version TAG` (including `--version
 nightly`), and `--from-dir DIR` for offline installs.
 
   
-### Build from source {#build-from-source}
+{#build-from-source}
+### Build from source
 
 You need a C99 compiler, `make`, and Git. Linux builds use the TinyCC
 submodule by default; macOS uses the system C compiler. On Windows x86_64,
@@ -64,7 +62,8 @@ rather than TinyCC; MSVC and Windows aarch64 are not currently supported.
 >   have prebuilt archives.
 
 
-## First file {#first-file}
+{#first-file}
+## First file
 
 Save this as `hello.zov`:
 
@@ -86,7 +85,8 @@ Compile and run it:
 
 Hello from Zov — that's the whole language loop: edit, `zov`, run.
 
-## Project workflow {#project-workflow}
+{#project-workflow}
+## Project workflow
 
 For anything larger than one file, use a project:
 
@@ -105,7 +105,8 @@ cd hello
 
 The [Toolchain](../toolchain/) page covers the full command set.
 
-## Editor support {#editor-support}
+{#editor-support}
+## Editor support
 
 Install the [compiler](https://github.com/entropiee12/zov) first, then the
 [language server](https://github.com/entropiee12/zov-lsp) — both must be on
@@ -113,26 +114,30 @@ Install the [compiler](https://github.com/entropiee12/zov) first, then the
 
 
   
-### VS Code {#vs-code}
+{#vs-code}
+### VS Code
 
 Install the released package from the
 [zov-extensions](https://github.com/entropiee12/zov-extensions) releases:
 `code --install-extension zov-vscode-1.0.0.vsix`
 
   
-### Zed {#zed}
+{#zed}
+### Zed
 
 Extract `zov-zed-1.0.0.tar.gz` and run
 **zed: install dev extension** with its `zed` directory.
 
   
-### IntelliJ / CLion {#intellij-clion}
+{#intellij-clion}
+### IntelliJ / CLion
 
 **Settings → Plugins → gear menu → Install Plugin from Disk**, then select the
 released `zov-intellij-1.0.0.zip`.
 
   
-### Neovim {#neovim}
+{#neovim}
+### Neovim
 
 Extract `zov-neovim-1.0.0.tar.gz` to a runtime directory named `zov.nvim`,
 then build the Tree-sitter parser with `make -C neovim parser/zov.so`.
@@ -142,7 +147,8 @@ then build the Tree-sitter parser with `make -C neovim parser/zov.so`.
 See [Editor integrations](../toolchain/editor-integrations/) for release
 tags, nightly builds, Tree-sitter details, and LSP configuration.
 
-## Production readiness {#production-readiness}
+{#production-readiness}
+## Production readiness
 
 > **Note.**
 >

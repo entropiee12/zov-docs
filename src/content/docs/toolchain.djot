@@ -1,13 +1,9 @@
----
-title: Toolchain and packages
-description: The compiler and package commands in Zov 0.9.0
----
-
 The `zov` executable contains both the compiler and the package manager.
 Source builds and installs also provide a `zovc` compatibility command that
 invokes the same binary.
 
-## Everyday commands {#everyday-commands}
+{#everyday-commands}
+## Everyday commands
 
 | Task | Command |
 | --- | --- |
@@ -20,7 +16,8 @@ invokes the same binary.
 | Explain a diagnostic | `zov explain E0601` |
 | List every diagnostic code | `zov diagnostics` |
 
-## Dependencies {#dependencies}
+{#dependencies}
+## Dependencies
 
 > **Note.**
 >
@@ -46,7 +43,8 @@ Dependency kinds behave differently:
 The project manifest is `zov.toml`; its `zovc` field pins the minimum
 compiler version and is enforced on every build.
 
-## All package subcommands {#all-package-subcommands}
+{#all-package-subcommands}
+## All package subcommands
 
 `zov pkg` exposes: `init`, `install`, `fetch`, `add`, `check`, `build`,
 `run`, `tree`, `lock`, `toolchain`, and `version`. Run `zov pkg --help` for
@@ -54,7 +52,8 @@ per-command options.
 
 
   
-### Single file {#single-file}
+{#single-file}
+### Single file
 
 One-shot compilation, no manifest required:
 
@@ -64,7 +63,8 @@ zov main.zov -o app
 ```
 
   
-### Project {#project}
+{#project}
+### Project
 
 Manifest-driven, scales to dependencies:
 
@@ -76,7 +76,8 @@ zov run
 
 
 
-## Editor tooling {#editor-tooling}
+{#editor-tooling}
+## Editor tooling
 
 [zov-lsp](https://github.com/entropiee12/zov-lsp) and the editor extensions
 ([VS Code, Zed, IntelliJ, Neovim](https://github.com/entropiee12/zov-extensions))

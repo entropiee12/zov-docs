@@ -1,14 +1,10 @@
----
-title: Standard library
-description: Hosted and freestanding modules
----
-
 The standard library lives in
 [`lib/std`](https://github.com/entropiee12/zov/tree/master/lib/std) and
 compiles from the same sources for hosted programs and `--freestanding`
 kernels — but what each module may depend on decides where it works.
 
-## The modules {#the-modules}
+{#the-modules}
+## The modules
 
 | Module | What it gives you | Freestanding |
 | --- | --- | --- |
@@ -32,13 +28,15 @@ kernels — but what each module may depend on decides where it works.
 >   unavailable in freestanding builds`.
 
 
-## Naming style {#naming-style}
+{#naming-style}
+## Naming style
 
 Standard-library names use vintage UNIX-style smooshed lowercase —
 `readline`, `splitbyte`, `startswith`, `getref`, `freeptr`. No
 user-facing function in `lib/std` uses underscores.
 
-## Going deeper {#going-deeper}
+{#going-deeper}
+## Going deeper
 
 - [Module reference](https://github.com/entropiee12/zov/blob/master/docs/stdlib.md) —
   the per-module environment table and dependencies, maintained in the

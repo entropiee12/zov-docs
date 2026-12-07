@@ -15,7 +15,7 @@
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
 body { margin: 0; color: var(--ink); background: var(--paper); line-height: 1.68; }
-a { color: var(--accent); text-decoration-thickness: .07em; text-underline-offset: .18em; }
+a { color: var(--ink); text-decoration-thickness: .07em; text-underline-offset: .18em; }
 a:hover { text-decoration-thickness: .13em; }
 button, input { font: inherit; }
 .skip-link { position: absolute; z-index: 20; top: .5rem; left: .5rem; padding: .6rem .8rem; transform: translateY(-150%); color: white; background: var(--ink); }
@@ -39,7 +39,7 @@ kbd { margin-left: auto; padding: 0 .25rem; border: 1px solid var(--line); borde
 .sidebar ul, .mobile-nav-panel ul { margin: 0; padding: 0; list-style: none; }
 .sidebar a, .mobile-nav-panel a { display: block; padding: .28rem .55rem; border-left: 2px solid transparent; color: #494949; text-decoration: none; }
 .sidebar a:hover, .mobile-nav-panel a:hover { color: var(--ink); background: var(--soft); }
-.sidebar a[aria-current="page"], .mobile-nav-panel a[aria-current="page"] { border-color: var(--accent); color: var(--ink); background: #f2f6ff; font-weight: 650; }
+.sidebar a[aria-current="page"], .mobile-nav-panel a[aria-current="page"] { border-color: var(--ink); color: var(--ink); background: var(--soft); font-weight: 650; }
 .article { min-width: 0; max-width: 48rem; }
 .article-meta { display: flex; justify-content: space-between; gap: 1rem; margin: .25rem 0 1.1rem; color: var(--muted); font-size: .76rem; }
 .edit-link { color: var(--muted); text-decoration: none; }
@@ -84,7 +84,7 @@ h1, h2, h3, h4 { line-height: 1.23; letter-spacing: -.035em; }
 .toc-panel .toc-level-3 { margin-left: .7rem; }
 .toc-panel .toc-level-4 { margin-left: 1.3rem; }
 .toc-panel a { color: var(--muted); text-decoration: none; }
-.toc-panel a:hover { color: var(--accent); }
+.toc-panel a:hover { color: var(--ink); }
 .search-dialog { width: min(42rem, calc(100vw - 2rem)); max-height: 80vh; padding: 1rem; border: 1px solid var(--line); border-radius: .5rem; box-shadow: 0 1.5rem 5rem rgb(0 0 0 / .22); }
 .search-dialog::backdrop { background: rgb(0 0 0 / .4); backdrop-filter: blur(2px); }
 .search-dialog form { display: flex; align-items: center; justify-content: space-between; margin-bottom: .75rem; font-weight: 700; }

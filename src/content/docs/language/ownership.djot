@@ -1,13 +1,9 @@
----
-title: Ownership and borrowing
-description: Resource lifetime rules
----
-
 Zov's checker gives every value one of two treatments: it **copies** like a
 plain C value, or it **moves** and may not be used again afterward. Cleanup
 of moved resources is deterministic on supported paths.
 
-## Which values move {#which-values-move}
+{#which-values-move}
+## Which values move
 
 | Treatment | Values | Rule of thumb |
 | --- | --- | --- |
@@ -19,7 +15,8 @@ Borrows sit on top: `&T` is a shared borrow you can copy, `&mut T` is an
 exclusive borrow and is itself linear. Passing by value moves; passing by
 reference borrows.
 
-## What the compiler rejects {#what-the-compiler-rejects}
+{#what-the-compiler-rejects}
+## What the compiler rejects
 
 | Program | Diagnostic |
 | --- | --- |
