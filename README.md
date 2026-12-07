@@ -1,13 +1,17 @@
 # Zov documentation
 
-Starlight source for the [Zov documentation site](https://zov-lang.pages.dev/). Requires Node.js 24 or newer.
+Static documentation for [The Zov Programming Language](https://zov-lang.pages.dev/). The build uses POSIX shell and Pandoc; it has no Node.js, npm, Astro, Starlight, Haskell, or server-side runtime dependency.
 
-| Task | Command or setting |
+| Task | Command |
 | --- | --- |
-| Install dependencies | `npm ci` |
-| Preview locally | `npm run dev` |
-| Build | `npm run build` |
-| Publish | Cloudflare Pages native Git integration; see [DEPLOYMENT.md](DEPLOYMENT.md). |
+| Build | `sh site/build.sh` |
+| Preview locally | `sh site/preview.sh` |
+| Validate built links and fragments | `sh site/check-links.sh` |
+| Clean generated sites | `sh site/clean.sh` |
+
+Build and link validation require Pandoc 3.1.12 or newer with Lua support; the documentation source is Djot. Local preview additionally uses Python 3's built-in HTTP server. Cloudflare Pages and CI use the SHA-256-pinned Pandoc 3.11 Linux binary. The production output is fully static and does not need Node.js, npm, or a server-side runtime.
+
+The hand-written Djot documentation lives in `src/content/docs`; per-page YAML metadata lives in `src/content/meta`. Templates, CSS, navigation, search, syntax highlighting, and shell orchestration are kept under `site/`. Generated output is written to `dist/`.
 
 ## Compiler examples
 
@@ -15,10 +19,8 @@ Starlight source for the [Zov documentation site](https://zov-lang.pages.dev/). 
 - CI runs `zov --check` on runnable Zov code fences containing an `export fn`.
 - When examples change, update `ZOV_REF` in [ci.yml](.github/workflows/ci.yml) with the content and recheck locally. Report mismatches in the relevant repository.
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution and pull request standards.
+See [CONTRIBUTING.md](CONTRIBUTING.md), [DEPLOYMENT.md](DEPLOYMENT.md), and the [site build notes](site/README.md) for contribution, deployment, and validation details.
 
 ## Licensing
 
-Prose for The Zov Programming Language documentation is licensed under CC-BY-4.0, and documentation code
-examples follow their stated component license. Zovi and official branding assets for The Zov Programming Language are covered by [ZOV Brand Usage License 1.0
-(ZBUL-1.0)](https://github.com/entropiee12/zov/blob/master/LICENSES/ZOV-Brand-Usage-1.0.txt). The custom identifier is `LicenseRef-ZOV-Brand-Usage-1.0`; it is not SPDX-listed or OSI-approved.
+Prose for The Zov Programming Language documentation is licensed under CC-BY-4.0, and documentation code examples follow their stated component license. Zovi and official branding assets for The Zov Programming Language are covered by [ZOV Brand Usage License 1.0 (ZBUL-1.0)](https://github.com/entropiee12/zov/blob/master/LICENSES/ZOV-Brand-Usage-1.0.txt). The custom identifier is `LicenseRef-ZOV-Brand-Usage-1.0`; it is not SPDX-listed or OSI-approved.

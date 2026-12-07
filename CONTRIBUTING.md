@@ -4,7 +4,7 @@ Read the [README](README.md) for setup and repository-specific commands. Create 
 
 ## Verification
 
-Use Node.js 24 or newer. Run `npm ci` and `npm run build`. Verify affected examples with the documented Zov version.
+Use a POSIX shell and Pandoc 3.1.12 or newer with Lua support. Documentation pages use Djot in `src/content/docs`; page metadata is kept in matching YAML files under `src/content/meta`. Run `sh site/build.sh`, which renders the site and validates its internal links, assets, and fragments. Check shell syntax with `for script in site/*.sh; do sh -n "$script"; done`. Verify affected Zov examples with the documented compiler version.
 
 Before opening or updating a pull request, run `./pr_ready.py` from the root of a Zov compiler checkout. Use this repository’s pinned compiler for its own checks. If the pin predates the shared script, run the script on the current compiler checkout and record both revisions.
 

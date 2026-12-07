@@ -11,15 +11,14 @@ env:
   # Bump together with content changes; see README.md.
   ZOV_REF: f4be9b33cdbf75ce4cdabbacf672aad264e61a72
 jobs:
-  build:
+  site:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-      - run: npm ci
-      - run: npm run build
+      - name: Check POSIX shell syntax
+        run: for script in site/*.sh; do sh -n "$script"; done
+      - name: Build and validate the static site with pinned Pandoc
+        run: PATH=/usr/bin:/bin sh site/cloudflare-build.sh
   examples:
     runs-on: ubuntu-latest
     steps:
