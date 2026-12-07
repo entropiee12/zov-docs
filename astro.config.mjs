@@ -23,7 +23,7 @@ export default defineConfig({
       { label: 'Start here', items: [{ slug: 'getting-started' }, { slug: 'toolchain' }, { slug: 'toolchain/editor-integrations' }, { slug: 'toolchain/architecture-audit' }, { slug: 'status' }] },
       { label: 'Language', items: [{ slug: 'language/overview' }, { slug: 'language/specification' }, { slug: 'language/ownership' }, { slug: 'language/standard-library' }] },
       { label: 'Releases', items: [{ slug: 'releases/changelog' }, { slug: 'releases/versions/0-10-0' }] },
-      { label: 'About', items: [{ slug: 'about/ai-usage' }, { slug: 'about/contributing' }] },
+      { label: 'About', items: [{ slug: 'about/ai-usage' }, { slug: 'about/contributing' }, { slug: 'about/assets' }] },
     ],
   })],
 });
