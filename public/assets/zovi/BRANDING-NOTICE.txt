@@ -3,7 +3,7 @@ Draft notice for the official Zovi mascot assets in this directory.
 The proposal is awaiting maintainer and appropriate legal review and is not
 an effective license before approval.
 
-Attribution: Zovi is the official mascot of ZOV.
+Attribution: Zovi is the official mascot of The Zov Programming Language.
 Custom machine-readable identifier: LicenseRef-ZOV-Brand-Usage-1.0
 
 Canonical proposed license text:
