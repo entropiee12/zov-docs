@@ -37,7 +37,7 @@ kbd { margin-left: auto; padding: 0 .25rem; border: 1px solid var(--line); borde
 .sidebar-group { margin: 0 0 1.55rem; }
 .sidebar-group h2 { margin: 0 0 .45rem; color: var(--muted); font-size: .7rem; font-weight: 720; letter-spacing: .08em; text-transform: uppercase; }
 .sidebar ul, .mobile-nav-panel ul { margin: 0; padding: 0; list-style: none; }
-.sidebar a, .mobile-nav-panel a { display: block; padding: .28rem .55rem; border-left: 2px solid transparent; color: #494949; text-decoration: none; }
+.sidebar a, .mobile-nav-panel a { display: block; padding: .28rem .55rem; border-left: 2px solid transparent; color: var(--ink); text-decoration: none; }
 .sidebar a:hover, .mobile-nav-panel a:hover { color: var(--ink); background: var(--soft); }
 .sidebar a[aria-current="page"], .mobile-nav-panel a[aria-current="page"] { border-color: var(--ink); color: var(--ink); background: var(--soft); font-weight: 650; }
 .article { min-width: 0; max-width: 48rem; }
