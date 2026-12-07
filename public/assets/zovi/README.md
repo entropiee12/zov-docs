@@ -1,8 +1,8 @@
-# Zovi review exports
+# Zovi raster assets
 
 These PNGs were generated from the artwork attached to Linear issue [ENT-119](https://linear.app/entropiee/issue/ENT-119/establish-zovi-mascot-and-monochrome-zov-visual-identity).
 
-This directory contains raster review exports, not an approved vector master or final brand package. Keep production branding unchanged until the maintainer approves the final visual direction and separate asset usage/licensing terms.
+These are raster assets, not a vector master or complete brand package. They are covered by [Zov Brand Usage License 1.0](https://github.com/entropiee12/zov/blob/master/LICENSES/ZOV-Brand-Usage-1.0.txt); use them under its terms. The project claims Zov™ and Zovi™ as trademarks. The ™ symbol indicates a trademark claim and does not indicate registration.
 
 ## Variants
 
