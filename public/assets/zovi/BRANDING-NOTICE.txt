@@ -1,0 +1,8 @@
+Zovi mascot assets in this directory are covered by the ZOV Brand Usage License 1.0 (ZBUL-1.0).
+
+Attribution: Zovi is the official mascot of The Zov Programming Language.
+Custom machine-readable identifier: LicenseRef-ZOV-Brand-Usage-1.0
+
+Canonical license text:
+https://github.com/entropiee12/zov/blob/master/LICENSES/ZOV-Brand-Usage-1.0.txt
+Brand guidelines: https://zov-lang.pages.dev/about/brand/
