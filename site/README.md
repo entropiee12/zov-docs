@@ -26,6 +26,9 @@ Pandoc or downloads the pinned 3.11 Linux x86_64 release and verifies its
 SHA-256 before building `dist/`. GitHub Actions installs Pandoc from its
 runner package manager and runs the same build and link validation.
 
+The copied `public/health` file provides a simple `/health` response for local
+and hosted availability checks.
+
 ## Source and route contract
 
 - Markdown paths define stable routes: `index.md` becomes `/`; other files

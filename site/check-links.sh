@@ -12,7 +12,7 @@ if [ ! -d "$OUTPUT" ]; then
   echo "built site not found: $OUTPUT (run sh site/build.sh first)" >&2
   exit 1
 fi
-for resource in site/site.css site/search.js search-index.json favicon.svg assets/zovi/black-transparent/zovi-black-transparent-64.png; do
+for resource in site/site.css site/search.js search-index.json favicon.svg health assets/zovi/black-transparent/zovi-black-transparent-64.png; do
   if [ ! -f "$OUTPUT/$resource" ]; then
     echo "built site is missing required asset: $resource" >&2
     exit 1

@@ -32,6 +32,11 @@ if [ "$major" -lt 3 ] || { [ "$major" -eq 3 ] && [ "$minor" -lt 1 ]; }; then
   echo "Pandoc 3.1 or newer is required; found $version" >&2
   exit 1
 fi
+if [ "$major" -gt 3 ] || { [ "$major" -eq 3 ] && [ "$minor" -ge 14 ]; }; then
+  highlighting_option=--syntax-highlighting=monochrome
+else
+  highlighting_option=--highlight-style=monochrome
+fi
 
 if [ ! -d "$SOURCE" ]; then
   echo "documentation source directory not found: $SOURCE" >&2
@@ -50,7 +55,15 @@ mkdir "$SEARCH_TMP"
 trap 'rm -rf "$SEARCH_TMP"' 0
 trap 'exit 1' HUP INT TERM
 
-nav=$(cat "$ROOT/site/navigation.html")
+template=$SEARCH_TMP/template.pandoc
+awk -v nav_file="$ROOT/site/navigation.html" '
+  index($0, "@@NAVIGATION@@") {
+    while ((getline nav_line < nav_file) > 0) print nav_line
+    close(nav_file)
+    next
+  }
+  { print }
+' "$ROOT/site/template.html" > "$template"
 count=0
 find "$SOURCE" -type f -name '*.md' -print | sort | while IFS= read -r source; do
   relative=${source#"$SOURCE"/}
@@ -76,12 +89,12 @@ find "$SOURCE" -type f -name '*.md' -print | sort | while IFS= read -r source; d
   "$PANDOC" "$source" \
     --from=markdown+yaml_metadata_block+raw_html+fenced_code_attributes+header_attributes+pipe_tables+footnotes \
     --to=html5 --standalone --toc --toc-depth=3 \
-    --template="$ROOT/site/template.html" \
-    --syntax-definition="$ROOT/site/zov.xml" --highlight-style=monochrome \
+    --template="$template" \
+    --syntax-definition="$ROOT/site/zov.xml" "$highlighting_option" \
     --lua-filter="$ROOT/site/headings-and-search.lua" \
     --metadata="route:$route" --metadata="section:$section" \
     --metadata="edit-source:$edit_source" \
-    --metadata="navigation:$nav" --metadata="search-output:$search_entry" \
+    --metadata="search-output:$search_entry" \
     --css=/site/site.css \
     --output="$destination"
 done
