@@ -16,40 +16,15 @@ and backend targets because each has a different verification scope.
 {#compiler-release-targets}
 ## Compiler release targets
 
-Stable releases currently publish binary archives for these targets. Target
-availability can vary between releases. See the
-[releases page](https://github.com/entropiee12/zov/releases) for current
-archives and `SHA256SUMS`.
+Stable releases currently publish Linux x86_64 and macOS aarch64.
+The rolling [nightly release](https://github.com/entropiee12/zov/releases/tag/nightly)
+currently publishes Linux x86_64/aarch64, macOS x86_64/aarch64, Windows
+x86_64, and FreeBSD x86_64. See the [releases page](https://github.com/entropiee12/zov/releases)
+for current archives and checksums.
 
-| Operating system | Architecture | Release archive |
-| --- | --- | --- |
-| Linux | x86_64 | `zov-linux-x86_64.tar.gz` |
-| macOS | aarch64 (Apple Silicon) | `zov-macos-aarch64.tar.gz` |
-
-### Current nightly artifacts
-
-The rolling [nightly prerelease](https://github.com/entropiee12/zov/releases/tag/nightly)
-currently publishes these archives:
-
-| Operating system | Architecture | Release archive |
-| --- | --- | --- |
-| Linux | x86_64 | `zov-linux-x86_64.tar.gz` |
-| Linux | aarch64 (ARM64) | `zov-linux-aarch64.tar.gz` |
-| macOS | x86_64 (Intel) | `zov-macos-x86_64.tar.gz` |
-| macOS | aarch64 (Apple Silicon) | `zov-macos-aarch64.tar.gz` |
-| Windows | x86_64 | `zov-windows-x86_64.tar.gz` |
-| FreeBSD | x86_64 | `zov-freebsd-x86_64.tar.gz` |
-
-The FreeBSD archive is built and tested in the FreeBSD VM job. The current
-stable release has no Windows or FreeBSD archive. These
-are the assets available right now; future stable releases may add targets.
-On FreeBSD, select the nightly explicitly because the installer defaults to
-the latest stable tag:
-
-```sh
-curl -fsSL https://raw.githubusercontent.com/entropiee12/zov/HEAD/install.sh | sh -s -- --version nightly
-```
-
+The FreeBSD archive is built and tested in the FreeBSD VM job. Use
+`--version nightly` to install it; the installer defaults to the latest stable
+release.
 ### CI coverage beyond release archives
 
 The regular compiler test suite runs on Linux x86_64 and aarch64, and macOS
