@@ -23,8 +23,13 @@ The [rolling nightly release](https://github.com/entropiee12/zov/releases/tag/ni
 tracks the latest tested commit. Its contents change as new nightly builds are
 published, so it is not part of the stable version history. If Zov publishes a
 versioned pre-release (for example, a release candidate), its notes belong on a
-dedicated version page and in a separate pre-release list; do not place it
-among stable releases.
+dedicated version page and in the separate list below; do not place it among
+stable releases.
+
+### Versioned pre-releases
+
+No versioned pre-releases have been published. When one is published, list it
+here by semantic-version precedence, separately from stable releases.
 
 {#release-and-compatibility-policy}
 ## Release and compatibility policy
@@ -54,9 +59,10 @@ To publish another stable version:
    from the previous one. Leave older version pages and rows intact.
 3. Add the new page to the Releases group in `site/navigation.html`, with the
    newest stable page first; keep the Changelog link and all historical routes.
-4. Link the new page from the GitHub release description. Use the rolling
-   nightly link for nightly changes; do not add nightly builds to the stable
-   table or rewrite a released version's notes.
+4. Link the new page from the GitHub release description. Keep versioned
+   pre-releases in their separate list above. Use the rolling nightly link for
+   nightly changes; do not add nightly builds to either version table or rewrite
+   a released version's notes.
 
 Run `sh site/build.sh` before opening the PR so the new route, metadata, links,
 assets, and fragments are checked together.
@@ -70,17 +76,3 @@ repositories:
 
 - [`zov-lsp`](https://github.com/entropiee12/zov-lsp)
 - [`zov-extensions`](https://github.com/entropiee12/zov-extensions)
-
---- responsive rules ---
-36:.sidebar { position: sticky; top: 5.75rem; align-self: start; max-height: calc(100vh - 7rem); overflow: auto; padding: .25rem .6rem 1rem 0; font-size: .84rem; }
-37:.sidebar-group { margin: 0 0 1.55rem; }
-38:.sidebar-group h2 { margin: 0 0 .45rem; color: var(--muted); font-size: .7rem; font-weight: 720; letter-spacing: .08em; text-transform: uppercase; }
-39:.sidebar ul, .mobile-nav-panel ul { margin: 0; padding: 0; list-style: none; }
-40:.sidebar a, .mobile-nav-panel a { display: block; padding: .28rem .55rem; border-left: 2px solid transparent; color: var(--ink); text-decoration: none; }
-41:.sidebar a:hover, .mobile-nav-panel a:hover { color: var(--ink); background: var(--soft); }
-42:.sidebar a[aria-current="page"], .mobile-nav-panel a[aria-current="page"] { border-color: var(--ink); color: var(--ink); background: var(--soft); font-weight: 650; }
-98:@media (max-width: 1100px) {
-102:@media (max-width: 760px) {
-110:  .mobile-nav-panel .sidebar-group + .sidebar-group { margin-top: 1rem; }
-112:  .sidebar { display: none; }
-116:@media (prefers-reduced-motion: reduce) {
