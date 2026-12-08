@@ -51,12 +51,11 @@ workflows and default-branch pushes, but is skipped for pull requests. Its
 archive is published in the rolling nightly prerelease, not in tagged stable
 releases.
 
-The installer recognizes FreeBSD, NetBSD, and OpenBSD names, and the source
-contains platform-specific branches for these BSD families. Only FreeBSD
-x86_64 currently has a CI build and published archive, and that archive is
-nightly-only. The nightly release has no NetBSD or OpenBSD archives, so those
-systems are not verified or supported as prebuilt targets. There are no BSD
-aarch64 or Windows ARM64 archives.
+The source contains platform-specific code for NetBSD and OpenBSD, but
+neither has a native CI job or published archive. The installer rejects both
+operating systems. FreeBSD x86_64 is the only BSD build: it is tested in a
+native FreeBSD VM and published in nightly only. There are no BSD aarch64 or
+Windows ARM64 archives.
 
 {#backend-targets}
 ## Backend targets
@@ -99,7 +98,7 @@ mean every host platform has been tested.
 
 | Project | Published binaries or packages | CI coverage / boundary |
 | --- | --- | --- |
-| `zov` compiler | Linux x86_64/aarch64; macOS x86_64/aarch64; Windows x86_64; FreeBSD x86_64 in nightly only | FreeBSD has a VM build/test job outside pull requests; no tagged stable archive; NetBSD/OpenBSD have no published builds |
+| `zov` compiler | Linux x86_64/aarch64; macOS x86_64/aarch64; Windows x86_64; FreeBSD x86_64 in nightly only | FreeBSD has a VM build/test job outside pull requests; no tagged stable archive; NetBSD/OpenBSD have no native CI or published builds; installer rejects them |
 | `zovfmt` | Linux x86_64/aarch64; macOS x86_64/aarch64; Windows x86_64 | Five-target release/build matrix |
 | `zovlint` | Linux x86_64/aarch64; macOS x86_64/aarch64; Windows x86_64 | Five-target release/build matrix |
 | `zov-lsp` | Linux x86_64; macOS Apple Silicon | Release workflow builds these two targets |
