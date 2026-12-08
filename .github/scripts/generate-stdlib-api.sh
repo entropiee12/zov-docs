@@ -8,8 +8,9 @@ ZOV_RELEASE_ROOT=${ZOV_RELEASE_ROOT:-$ROOT/zov-release}
 ZOV_RELEASE_VERSION=${ZOV_RELEASE_VERSION:-0.10.0}
 ZOV_RELEASE_REF=${ZOV_RELEASE_REF:-v$ZOV_RELEASE_VERSION}
 ZOV_RELEASE_SHA=${ZOV_RELEASE_SHA:-7c98a8b66dbdf946c119a3621573b1e60694951e}
-ZOV_API_REF=${ZOV_API_REF:-b9010b9b36f4cd283a19fab38840a93bf610bee4}
-ZOVDOC_REF=${ZOVDOC_REF:-a06f40fab975063a52c7f4df87dc6bc0ee300ea0}
+ZOV_API_REF=${ZOV_API_REF:-11fcdf6b65ff661976ffd182265e4bc98798605b}
+ZOVDOC_REF=${ZOVDOC_REF:-28112620bcd0656b2da2e4a970ac3b94e2f4f78d}
+ZOV_CLI=${ZOV_CLI:-}
 OUTPUT=${1:-$ROOT/src/content/docs/language/standard-library-api.djot}
 
 if [ ! -x "$ZOVDOC" ]; then
@@ -53,9 +54,15 @@ if [ "$#" -eq 0 ]; then
   exit 1
 fi
 
-"$ZOVDOC" --compiler "$ZOV_API_COMPILER" \
-  --root "$ZOV_RELEASE_ROOT/lib/std" \
-  --format markdown --output "$TMP/api.md" "$@"
+if [ -n "$ZOV_CLI" ]; then
+  "$ZOV_CLI" doc --compiler "$ZOV_API_COMPILER" \
+    --root "$ZOV_RELEASE_ROOT/lib/std" \
+    --format markdown --output "$TMP/api.md" "$@"
+else
+  "$ZOVDOC" --compiler "$ZOV_API_COMPILER" \
+    --root "$ZOV_RELEASE_ROOT/lib/std" \
+    --format markdown --output "$TMP/api.md" "$@"
+fi
 expected_symbols=$(awk '/^export (fn|type)/ { count++ } END { print count + 0 }' "$@")
 actual_symbols=$(grep '^### ' "$TMP/api.md" | wc -l | tr -d ' ')
 if [ "$actual_symbols" != "$expected_symbols" ]; then

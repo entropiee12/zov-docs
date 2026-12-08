@@ -12,8 +12,8 @@ env:
   ZOV_RELEASE_SHA: 7c98a8b66dbdf946c119a3621573b1e60694951e
   ZOV_RELEASE_VERSION: 0.10.0
   # Compiler revision with syntax view v4, and zovdoc implementation revision.
-  ZOV_API_REF: b9010b9b36f4cd283a19fab38840a93bf610bee4
-  ZOVDOC_REF: a06f40fab975063a52c7f4df87dc6bc0ee300ea0
+  ZOV_API_REF: 11fcdf6b65ff661976ffd182265e4bc98798605b
+  ZOVDOC_REF: 28112620bcd0656b2da2e4a970ac3b94e2f4f78d
 jobs:
   site:
     runs-on: ubuntu-latest
@@ -46,9 +46,12 @@ jobs:
         run: make -C zov USE_LIBTCC=0 -j4
       - name: Build zovdoc
         run: make -C zovdoc ZOVC="$GITHUB_WORKSPACE/zov/zovc"
+      - name: Install zovdoc through zov pkg
+        run: zov/zov pkg install "$GITHUB_WORKSPACE/zovdoc" --prefix "$GITHUB_WORKSPACE/.tools"
       - name: Regenerate API reference and detect stale output
         env:
-          ZOVDOC: ${{ github.workspace }}/zovdoc/build/zovdoc
+          ZOVDOC: ${{ github.workspace }}/.tools/bin/zovdoc
+          ZOV_CLI: ${{ github.workspace }}/zov/zov
           ZOV_API_COMPILER: ${{ github.workspace }}/zov/zovc
           ZOV_RELEASE_ROOT: ${{ github.workspace }}/zov-release
           ZOV_RELEASE_REF: ${{ env.ZOV_RELEASE_REF }}

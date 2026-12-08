@@ -2,7 +2,7 @@
 
 This reference documents **Zov 0.10.0** from the pinned release tag [`v0.10.0`](https://github.com/entropiee12/zov/tree/v0.10.0), source commit [`7c98a8b66dbdf946c119a3621573b1e60694951e`](https://github.com/entropiee12/zov/commit/7c98a8b66dbdf946c119a3621573b1e60694951e).
 
-The API was extracted with syntax view v4 from compiler commit [`b9010b9b36f4cd283a19fab38840a93bf610bee4`](https://github.com/entropiee12/zov/commit/b9010b9b36f4cd283a19fab38840a93bf610bee4), using [`zovdoc`](https://github.com/entropiee12/zovdoc/tree/a06f40fab975063a52c7f4df87dc6bc0ee300ea0) at `a06f40fab975063a52c7f4df87dc6bc0ee300ea0`. CI regenerates this page and checks it for stale output.
+The API was extracted with syntax view v4 from compiler commit [`11fcdf6b65ff661976ffd182265e4bc98798605b`](https://github.com/entropiee12/zov/commit/11fcdf6b65ff661976ffd182265e4bc98798605b), using [`zovdoc`](https://github.com/entropiee12/zovdoc/tree/28112620bcd0656b2da2e4a970ac3b94e2f4f78d) at `28112620bcd0656b2da2e4a970ac3b94e2f4f78d`. CI regenerates this page and checks it for stale output.
 
 ## Examples by module
 
