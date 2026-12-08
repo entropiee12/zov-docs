@@ -3,6 +3,15 @@ SPDX-Prose-License-Identifier: CC-BY-4.0
 SPDX-Code-Examples-License-Identifier: BSD-2-Clause
 -->
 
+<p align="center">
+  <a href="https://zov-lang.pages.dev/about/brand/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://zov-lang.pages.dev/assets/zovi/white-transparent/zovi-white-transparent-64.png">
+      <img src="https://zov-lang.pages.dev/assets/zovi/black-transparent/zovi-black-transparent-64.png" alt="Zovi, the Zov mascot" width="96" />
+    </picture><br />View the Zovi brand guide
+  </a>
+</p>
+
 # Zov documentation
 
 Static documentation for [The Zov Programming Language](https://zov-lang.pages.dev/). The build uses POSIX shell and Pandoc; it has no Node.js, npm, Astro, Starlight, Haskell, or server-side runtime dependency.
