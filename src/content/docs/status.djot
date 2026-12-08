@@ -16,15 +16,34 @@ and backend targets because each has a different verification scope.
 {#compiler-release-targets}
 ## Compiler release targets
 
-Stable releases currently publish Linux x86_64 and macOS aarch64.
-The rolling [nightly release](https://github.com/entropiee12/zov/releases/tag/nightly)
-currently publishes Linux x86_64/aarch64, macOS x86_64/aarch64, Windows
-x86_64, and FreeBSD x86_64. See the [releases page](https://github.com/entropiee12/zov/releases)
-for current archives and checksums.
+Stable releases currently publish binary archives for these targets.
+Availability can vary between releases. See the
+[releases page](https://github.com/entropiee12/zov/releases) for current
+archives and checksums.
 
-The FreeBSD archive is built and tested in the FreeBSD VM job. Use
-`--version nightly` to install it; the installer defaults to the latest stable
-release.
+| Operating system | Architecture | Release archive |
+| --- | --- | --- |
+| Linux | x86_64 | `zov-linux-x86_64.tar.gz` |
+| macOS | aarch64 (Apple Silicon) | `zov-macos-aarch64.tar.gz` |
+
+### Current nightly artifacts
+
+The rolling [nightly release](https://github.com/entropiee12/zov/releases/tag/nightly)
+currently publishes these archives:
+
+| Operating system | Architecture | Release archive |
+| --- | --- | --- |
+| Linux | x86_64 | `zov-linux-x86_64.tar.gz` |
+| Linux | aarch64 (ARM64) | `zov-linux-aarch64.tar.gz` |
+| macOS | x86_64 (Intel) | `zov-macos-x86_64.tar.gz` |
+| macOS | aarch64 (Apple Silicon) | `zov-macos-aarch64.tar.gz` |
+| Windows | x86_64 | `zov-windows-x86_64.tar.gz` |
+| FreeBSD | x86_64 | `zov-freebsd-x86_64.tar.gz` |
+
+The FreeBSD archive is covered by the FreeBSD VM build and test job. Windows
+and FreeBSD archives are currently available from nightly; pass
+`--version nightly` when installing FreeBSD because the installer defaults
+to the stable release.
 ### CI coverage beyond release archives
 
 The regular compiler test suite runs on Linux x86_64 and aarch64, and macOS
