@@ -6,7 +6,7 @@ Read the [README](README.md) for setup and repository-specific commands. Create 
 
 Use a POSIX shell and Pandoc 3.1.12 or newer with Lua support. Documentation pages use Djot in `src/content/docs`; page metadata is kept in matching YAML files under `src/content/meta`. Run `sh site/build.sh`, which renders the site and validates its internal links, assets, and fragments. Check shell syntax with `for script in site/*.sh; do sh -n "$script"; done`. Verify affected Zov examples with the documented compiler version.
 
-Before opening or updating a pull request, run `./pr_ready.py` from the root of a Zov compiler checkout. Use this repository’s pinned compiler for its own checks. If the pin predates the shared script, run the script on the current compiler checkout and record both revisions.
+Before opening or updating a pull request, run the shared `pr_ready.py` from the root of the Zov compiler checkout. If `zov-docs` and `zov` are cloned side by side, run `cd ../zov && python3 ./pr_ready.py` from this repository’s root. Use this repository’s pinned compiler for its own checks. If the pin predates the shared script, run the script on the current compiler checkout and record both revisions.
 
 ## Pull request standard
 
