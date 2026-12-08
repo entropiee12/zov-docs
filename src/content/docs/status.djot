@@ -16,9 +16,9 @@ and backend targets because each has a different verification scope.
 {#compiler-release-targets}
 ## Compiler release targets
 
-The latest stable tag, `v0.10.0`, currently publishes binary archives for
-these two targets. This describes the current release assets; target
-availability can change between releases. See the
+Both currently published stable tags, `v0.9.0` and `v0.10.0`, publish
+binary archives for these same two targets. This describes the current release
+assets; target availability can change between releases. See the
 [releases page](https://github.com/entropiee12/zov/releases) for current
 archives and `SHA256SUMS`.
 
