@@ -1,3 +1,8 @@
+<!--
+SPDX-Prose-License-Identifier: CC-BY-4.0
+SPDX-Code-Examples-License-Identifier: BSD-2-Clause
+-->
+
 # Zov Tree-sitter grammar
 
 This directory ports the Tree-sitter grammar and queries for Zov from
@@ -10,8 +15,8 @@ This directory ports the Tree-sitter grammar and queries for Zov from
 - `../../site/zov.xml` is the KDE syntax definition used for Pandoc site code
   highlighting.
 
-The grammar and queries are distributed under BSD-2-Clause, included in the
-repository root `LICENSE`.
+The grammar and queries are distributed under BSD-2-Clause; see
+[`LICENSES/BSD-2-Clause.txt`](../../LICENSES/BSD-2-Clause.txt).
 
 ## Build and validate the parser
 

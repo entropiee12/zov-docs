@@ -1,3 +1,8 @@
+<!--
+SPDX-Prose-License-Identifier: CC-BY-4.0
+SPDX-Code-Examples-License-Identifier: BSD-2-Clause
+-->
+
 # Zovi raster assets
 
 These PNGs were generated from the artwork attached to Linear issue [ENT-119](https://linear.app/entropiee/issue/ENT-119/establish-zovi-mascot-and-monochrome-zov-visual-identity).

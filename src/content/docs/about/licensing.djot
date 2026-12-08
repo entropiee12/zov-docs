@@ -1,0 +1,32 @@
+# Documentation licensing
+
+Documentation prose and code examples have separate licenses so each can be
+reused under clear terms.
+
+{#documentation-prose}
+## Documentation prose
+
+Prose on these pages is licensed under
+[CC-BY-4.0](https://github.com/entropiee12/zov-docs/blob/main/LICENSES/CC-BY-4.0.txt).
+Provide appropriate credit, link to the license, and indicate changes. Each
+page's HTML metadata identifies prose as \`CC-BY-4.0\`.
+
+{#code-examples}
+## Code examples
+
+Fenced code blocks and inline command or code snippets are licensed under
+[BSD-2-Clause](https://github.com/entropiee12/zov-docs/blob/main/LICENSES/BSD-2-Clause.txt).
+Each page's HTML metadata identifies code examples as \`BSD-2-Clause\`.
+Third-party material with its own explicit license keeps its original terms.
+
+{#zovi-and-branding}
+## Zovi and official branding
+
+Zovi artwork in the [official assets](/about/assets/) page and the Zovi favicon
+has separate terms under [ZOV Brand Usage License 1.0](https://github.com/entropiee12/zov/blob/master/LICENSES/ZOV-Brand-Usage-1.0.txt).
+The custom identifier is \`LicenseRef-ZOV-Brand-Usage-1.0\`; it is not
+SPDX-listed or OSI-approved. The docs prose license does not grant rights to
+standalone mascot or branding assets.
+
+See the repository's [complete licensing policy](https://github.com/entropiee12/zov-docs/blob/main/LICENSING.md)
+for the file scopes and attribution details.

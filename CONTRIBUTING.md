@@ -1,3 +1,8 @@
+<!--
+SPDX-Prose-License-Identifier: CC-BY-4.0
+SPDX-Code-Examples-License-Identifier: BSD-2-Clause
+-->
+
 # Contributing to zov-docs
 
 Read the [README](README.md) for setup and repository-specific commands. Create a topic branch from `main` and send changes through a pull request. Keep commits focused and include regression coverage for behavior changes.
