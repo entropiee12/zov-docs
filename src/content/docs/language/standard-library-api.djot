@@ -1,0 +1,1204 @@
+# Standard library API
+
+This reference documents **Zov 0.10.0** from the pinned release tag [`v0.10.0`](https://github.com/entropiee12/zov/tree/v0.10.0), source commit [`7c98a8b66dbdf946c119a3621573b1e60694951e`](https://github.com/entropiee12/zov/commit/7c98a8b66dbdf946c119a3621573b1e60694951e).
+
+The API was extracted with syntax view v4 from compiler commit [`b9010b9b36f4cd283a19fab38840a93bf610bee4`](https://github.com/entropiee12/zov/commit/b9010b9b36f4cd283a19fab38840a93bf610bee4), using [`zovdoc`](https://github.com/entropiee12/zovdoc/tree/a06f40fab975063a52c7f4df87dc6bc0ee300ea0) at `a06f40fab975063a52c7f4df87dc6bc0ee300ea0`. CI regenerates this page and checks it for stale output.
+
+## Examples by module
+
+Each example is a complete file and is checked against the pinned compiler and the standard-library source from the release named above.
+
+### `arena`
+
+Use a bounded bump allocator when a group of temporary allocations can be released together.
+
+```zov
+use std::arena as arena;
+
+export fn main() i32 = {
+    let mut scratch = arena::new(64usize);
+    let bytes: *u8 = scratch.allocbytes(8usize);
+    bytes[0usize] = 1u8;
+    scratch.free();
+    return 0;
+};
+```
+
+### `env`
+
+Read process arguments without allocating copies.
+
+```zov
+use std::env as env;
+
+export fn main() i32 = {
+    let count: usize = env::argscount();
+    if (count == 0usize) { return 1; };
+    let program: str = env::argat(0usize);
+    if (program.len == 0usize) { return 1; };
+    return 0;
+};
+```
+
+### `fs`
+
+Read a file into an owned `String` and release it when finished.
+
+```zov
+use std::fs as fs;
+
+export fn main() i32 = {
+    let result = fs::readstr("notes.txt");
+    let text: String = match (result) {
+        case let value: String => value,
+        case fs::FsError => return 1,
+    };
+    let has_text: bool = text.len() > 0usize;
+    text.free();
+    if (has_text) { return 0; };
+    return 1;
+};
+```
+
+### `io`
+
+Print a line to standard output.
+
+```zov
+use std::io as io;
+
+export fn main() i32 = {
+    io::println("Hello from Zov.");
+    return 0;
+};
+```
+
+### `map`
+
+Use a resource map for owned keys and values.
+
+```zov
+use std::map as map;
+
+export fn main() i32 = {
+    let mut names = map::new[String, String]();
+    names.insert(String::from("mascot"), String::from("Zovi"));
+    let found: bool = names.containsstr("mascot");
+    names.free();
+    if (found) { return 0; };
+    return 1;
+};
+```
+
+### `math`
+
+Clamp an integer and use the portable floating-point square root.
+
+```zov
+use std::math as math;
+
+export fn main() i32 = {
+    let level: i32 = math::clamp(12, 0, 10);
+    let root: f64 = math::sqrt(9.0f64);
+    if (level == 10 && root == 3.0f64) { return 0; };
+    return 1;
+};
+```
+
+### `mem`
+
+Allocate a zero-filled typed buffer and free it through the matching type.
+
+```zov
+use std::mem as mem;
+
+export fn main() i32 = {
+    let values: *u32 = mem::alloc[u32](4usize);
+    values[0usize] = 7u32;
+    let first: u32 = values[0usize];
+    mem::freeptr[u32](values);
+    if (first == 7u32) { return 0; };
+    return 1;
+};
+```
+
+### `proc`
+
+Run a child process with an explicit argument slice.
+
+```zov
+use std::proc as proc;
+
+export fn main() i32 = {
+    let args: [1]str = ["--version"];
+    let result = proc::run("zov", args[0..1]);
+    let status: i32 = match (result) {
+        case let code: i32 => code,
+        case proc::ProcError => return 1,
+    };
+    return status;
+};
+```
+
+### `str`
+
+Query and trim borrowed text without allocating.
+
+```zov
+use std::str as text;
+
+export fn main() i32 = {
+    let name: str = text::trim("  zov  ");
+    if (text::startswith(name, "zov") && text::endswith(name, "ov")) {
+        return 0;
+    };
+    return 1;
+};
+```
+
+### `strsplit`
+
+Split borrowed text into slices, then release the vector container.
+
+```zov
+use std::strsplit as split;
+
+export fn main() i32 = {
+    let mut parts = split::splitbyte("one,two", 44u8);
+    let count: usize = parts.len();
+    parts.free();
+    if (count == 2usize) { return 0; };
+    return 1;
+};
+```
+
+### `time`
+
+Pause for a whole number of milliseconds.
+
+```zov
+use std::time as time;
+
+export fn main() i32 = {
+    time::sleepms(1u32);
+    return 0;
+};
+```
+
+### `vec`
+
+Store typed values in a growable resource vector.
+
+```zov
+use std::vec as vec;
+
+export fn main() i32 = {
+    let mut values = vec::new[i32]();
+    values.push(7);
+    let count: usize = values.len();
+    values.free();
+    if (count == 1usize) { return 0; };
+    return 1;
+};
+```
+## Modules
+
+- [`arena`](#api-arena-module)
+- [`env`](#api-env-module)
+- [`fs`](#api-fs-module)
+- [`io`](#api-io-module)
+- [`map`](#api-map-module)
+- [`math`](#api-math-module)
+- [`mem`](#api-mem-module)
+- [`proc`](#api-proc-module)
+- [`str`](#api-str-module)
+- [`strsplit`](#api-strsplit-module)
+- [`time`](#api-time-module)
+- [`vec`](#api-vec-module)
+
+{#api-arena-module}
+## Module `arena`
+
+{#api-arena-Arena}
+### `Arena`
+
+
+
+```zov
+export type Arena = resource struct {
+    buf: nullable *u8,
+    cap: usize,
+    offset: usize,
+};
+```
+
+{#api-arena-new}
+### `new`
+
+
+
+```zov
+export fn new(cap: usize) Arena
+```
+
+{#api-arena-allocbytes}
+### `allocbytes`
+
+
+
+```zov
+export fn (self: &mut Arena) allocbytes(size: usize) *u8
+```
+
+{#api-arena-reset}
+### `reset`
+
+
+
+```zov
+export fn (self: &mut Arena) reset() void
+```
+
+{#api-arena-free}
+### `free`
+
+
+
+```zov
+export fn (self: Arena) free() void
+```
+
+{#api-env-module}
+## Module `env`
+
+{#api-env-EnvNotFound}
+### `EnvNotFound`
+
+
+
+```zov
+export type EnvNotFound = !void;
+```
+
+{#api-env-argscount}
+### `argscount`
+
+
+
+```zov
+export fn argscount() usize
+```
+
+{#api-env-argat}
+### `argat`
+
+
+
+```zov
+export fn argat(idx: usize) str
+```
+
+{#api-env-get}
+### `get`
+
+
+
+```zov
+export fn get(name: str) (str | EnvNotFound)
+```
+
+{#api-env-getstr}
+### `getstr`
+
+
+
+```zov
+export fn getstr(name: str) (String | EnvNotFound)
+```
+
+{#api-env-set}
+### `set`
+
+
+
+```zov
+export fn set(name: str, value: str) bool
+```
+
+{#api-env-unset}
+### `unset`
+
+
+
+```zov
+export fn unset(name: str) bool
+```
+
+{#api-env-cwd}
+### `cwd`
+
+
+
+```zov
+export fn cwd() (String | EnvNotFound)
+```
+
+{#api-env-chdir}
+### `chdir`
+
+
+
+```zov
+export fn chdir(path: str) bool
+```
+
+{#api-fs-module}
+## Module `fs`
+
+{#api-fs-FsError}
+### `FsError`
+
+
+
+```zov
+export type FsError = !i32;
+```
+
+{#api-fs-readstr}
+### `readstr`
+
+
+
+```zov
+export fn readstr(path: str) (String | FsError)
+```
+
+{#api-fs-writestr}
+### `writestr`
+
+
+
+```zov
+export fn writestr(path: str, content: str) (void | FsError)
+```
+
+{#api-fs-exists}
+### `exists`
+
+
+
+```zov
+export fn exists(path: str) bool
+```
+
+{#api-fs-isdir}
+### `isdir`
+
+
+
+```zov
+export fn isdir(path: str) bool
+```
+
+{#api-fs-isfile}
+### `isfile`
+
+
+
+```zov
+export fn isfile(path: str) bool
+```
+
+{#api-fs-remove}
+### `remove`
+
+
+
+```zov
+export fn remove(path: str) bool
+```
+
+{#api-fs-rmdir}
+### `rmdir`
+
+
+
+```zov
+export fn rmdir(path: str) bool
+```
+
+{#api-fs-mkdir}
+### `mkdir`
+
+
+
+```zov
+export fn mkdir(path: str) bool
+```
+
+{#api-fs-rename}
+### `rename`
+
+
+
+```zov
+export fn rename(oldpath: str, newpath: str) bool
+```
+
+{#api-io-module}
+## Module `io`
+
+{#api-io-Eof}
+### `Eof`
+
+
+
+```zov
+export type Eof = !void;
+```
+
+{#api-io-IoError}
+### `IoError`
+
+
+
+```zov
+export type IoError = !i32;
+```
+
+{#api-io-readline}
+### `readline`
+
+
+
+```zov
+export fn readline() (String | Eof | IoError)
+```
+
+{#api-io-print}
+### `print`
+
+
+
+```zov
+export fn print[T](msg: T) void
+```
+
+{#api-io-flush}
+### `flush`
+
+
+
+```zov
+export fn flush() void
+```
+
+{#api-io-println}
+### `println`
+
+
+
+```zov
+export fn println[T](msg: T) void
+```
+
+{#api-map-module}
+## Module `map`
+
+{#api-map-MapNotFound}
+### `MapNotFound`
+
+
+
+```zov
+export type MapNotFound = !void;
+```
+
+{#api-map-Map}
+### `Map`
+
+
+
+```zov
+export type Map[K, V] = resource struct {
+    keys: nullable *K,
+    vals: nullable *V,
+    states: nullable *u8, // 0 empty, 1 occupied, 2 tombstone
+    length: usize,
+    cap: usize,
+};
+```
+
+{#api-map-new}
+### `new`
+
+
+
+```zov
+export fn new[K, V]() Map[K, V]
+```
+
+{#api-map-grow}
+### `grow`
+
+
+
+```zov
+export fn (self: &mut Map[K, V]) grow() void
+```
+
+{#api-map-insert}
+### `insert`
+
+
+
+```zov
+export fn (self: &mut Map[K, V]) insert(key: K, val: V) void
+```
+
+{#api-map-getref}
+### `getref`
+
+
+
+```zov
+export fn (self: &Map[K, V]) getref(key: K) &V
+```
+
+{#api-map-findref}
+### `findref`
+
+
+
+```zov
+export fn (self: &Map[K, V]) findref(key: K) (&V | MapNotFound)
+```
+
+{#api-map-findstr}
+### `findstr`
+
+
+
+```zov
+export fn (self: &Map[String, V]) findstr(key: str) (&V | MapNotFound)
+```
+
+{#api-map-getstrref}
+### `getstrref`
+
+
+
+```zov
+export fn (self: &Map[String, V]) getstrref(key: str) &V
+```
+
+{#api-map-containsstr}
+### `containsstr`
+
+
+
+```zov
+export fn (self: &Map[String, V]) containsstr(key: str) bool
+```
+
+{#api-map-removestr}
+### `removestr`
+
+
+
+```zov
+export fn (self: &mut Map[String, V]) removestr(key: str) bool
+```
+
+{#api-map-takestr}
+### `takestr`
+
+
+
+```zov
+export fn (self: &mut Map[String, V]) takestr(key: str) (V | MapNotFound)
+```
+
+{#api-map-get}
+### `get`
+
+
+
+```zov
+export fn (self: &Map[K, V]) get(key: K) (V | MapNotFound)
+```
+
+{#api-map-contains}
+### `contains`
+
+
+
+```zov
+export fn (self: &Map[K, V]) contains(key: K) bool
+```
+
+{#api-map-remove}
+### `remove`
+
+
+
+```zov
+export fn (self: &mut Map[K, V]) remove(key: K) bool
+```
+
+{#api-map-take}
+### `take`
+
+
+
+```zov
+export fn (self: &mut Map[K, V]) take(key: K) (V | MapNotFound)
+```
+
+{#api-map-len}
+### `len`
+
+
+
+```zov
+export fn (self: &Map[K, V]) len() usize
+```
+
+{#api-map-clear}
+### `clear`
+
+
+
+```zov
+export fn (self: &mut Map[K, V]) clear() void
+```
+
+{#api-map-free}
+### `free`
+
+
+
+```zov
+export fn (self: Map[K, V]) free() void
+```
+
+{#api-map-freestringvalues}
+### `freestringvalues`
+
+
+
+```zov
+export fn freestringvalues[K](m: Map[K, String]) void
+```
+
+{#api-map-freestrings}
+### `freestrings`
+
+
+
+```zov
+export fn freestrings(m: Map[str, String]) void
+```
+
+{#api-math-module}
+## Module `math`
+
+{#api-math-min}
+### `min`
+
+
+
+```zov
+export fn min(a: i32, b: i32) i32
+```
+
+{#api-math-max}
+### `max`
+
+
+
+```zov
+export fn max(a: i32, b: i32) i32
+```
+
+{#api-math-clamp}
+### `clamp`
+
+
+
+```zov
+export fn clamp(val: i32, lo: i32, hi: i32) i32
+```
+
+{#api-math-abs}
+### `abs`
+
+
+
+```zov
+export fn abs(x: i32) i32
+```
+
+{#api-math-randint}
+### `randint`
+
+
+
+```zov
+export fn randint(lo: i32, hi: i32) i32
+```
+
+{#api-math-popcnt}
+### `popcnt`
+
+
+
+```zov
+export fn popcnt(x: u32) i32
+```
+
+{#api-math-nextpow2}
+### `nextpow2`
+
+
+
+```zov
+export fn nextpow2(x: u32) u32
+```
+
+{#api-math-fmin}
+### `fmin`
+
+
+
+```zov
+export fn fmin(a: f64, b: f64) f64
+```
+
+{#api-math-fmax}
+### `fmax`
+
+
+
+```zov
+export fn fmax(a: f64, b: f64) f64
+```
+
+{#api-math-fclamp}
+### `fclamp`
+
+
+
+```zov
+export fn fclamp(val: f64, lo: f64, hi: f64) f64
+```
+
+{#api-math-fabs}
+### `fabs`
+
+
+
+```zov
+export fn fabs(x: f64) f64
+```
+
+{#api-math-sqrt}
+### `sqrt`
+
+
+
+```zov
+export fn sqrt(x: f64) f64
+```
+
+{#api-math-pow}
+### `pow`
+
+
+
+```zov
+export fn pow(x: f64, y: f64) f64
+```
+
+{#api-math-floor}
+### `floor`
+
+
+
+```zov
+export fn floor(x: f64) f64
+```
+
+{#api-math-ceil}
+### `ceil`
+
+
+
+```zov
+export fn ceil(x: f64) f64
+```
+
+{#api-math-round}
+### `round`
+
+
+
+```zov
+export fn round(x: f64) f64
+```
+
+{#api-math-sin}
+### `sin`
+
+
+
+```zov
+export fn sin(x: f64) f64
+```
+
+{#api-math-cos}
+### `cos`
+
+
+
+```zov
+export fn cos(x: f64) f64
+```
+
+{#api-math-tan}
+### `tan`
+
+
+
+```zov
+export fn tan(x: f64) f64
+```
+
+{#api-mem-module}
+## Module `mem`
+
+{#api-mem-drop}
+### `drop`
+
+
+
+```zov
+export fn drop[T](_value: T) void
+```
+
+{#api-mem-alloc}
+### `alloc`
+
+
+
+```zov
+export fn alloc[T](count: usize) *T
+```
+
+{#api-mem-reallocbuf}
+### `reallocbuf`
+
+
+
+```zov
+export fn reallocbuf[T](ptr: *T, new_count: usize) *T
+```
+
+{#api-mem-freeptr}
+### `freeptr`
+
+
+
+```zov
+export fn freeptr[T](ptr: *T) void
+```
+
+{#api-proc-module}
+## Module `proc`
+
+{#api-proc-ProcError}
+### `ProcError`
+
+
+
+```zov
+export type ProcError = !i32;
+```
+
+{#api-proc-run}
+### `run`
+
+
+
+```zov
+export fn run(prog: str, args: []str) (i32 | ProcError)
+```
+
+{#api-str-module}
+## Module `str`
+
+{#api-str-NotFound}
+### `NotFound`
+
+
+
+```zov
+export type NotFound = !void;
+```
+
+{#api-str-eq}
+### `eq`
+
+
+
+```zov
+export fn eq(a: str, b: str) bool
+```
+
+{#api-str-startswith}
+### `startswith`
+
+
+
+```zov
+export fn startswith(s: str, prefix: str) bool
+```
+
+{#api-str-endswith}
+### `endswith`
+
+
+
+```zov
+export fn endswith(s: str, suffix: str) bool
+```
+
+{#api-str-findbyte}
+### `findbyte`
+
+
+
+```zov
+export fn findbyte(s: str, ch: u8) (usize | NotFound)
+```
+
+{#api-str-trim}
+### `trim`
+
+
+
+```zov
+export fn trim(s: str) str
+```
+
+{#api-strsplit-module}
+## Module `strsplit`
+
+{#api-strsplit-splitbyte}
+### `splitbyte`
+
+
+
+```zov
+export fn splitbyte(s: str, delim: u8) vec::Vec[str]
+```
+
+{#api-strsplit-lines}
+### `lines`
+
+
+
+```zov
+export fn lines(s: str) vec::Vec[str]
+```
+
+{#api-time-module}
+## Module `time`
+
+{#api-time-sleep}
+### `sleep`
+
+
+
+```zov
+export fn sleep(secs: f64) void
+```
+
+{#api-time-sleepms}
+### `sleepms`
+
+
+
+```zov
+export fn sleepms(ms: u32) void
+```
+
+{#api-vec-module}
+## Module `vec`
+
+{#api-vec-Vec}
+### `Vec`
+
+
+
+```zov
+export type Vec[T] = resource struct {
+    data: nullable *T,
+    length: usize,
+    cap: usize,
+};
+```
+
+{#api-vec-Empty}
+### `Empty`
+
+
+
+```zov
+export type Empty = !void;
+```
+
+{#api-vec-new}
+### `new`
+
+
+
+```zov
+export fn new[T]() Vec[T]
+```
+
+{#api-vec-reserve}
+### `reserve`
+
+
+
+```zov
+export fn (self: &mut Vec[T]) reserve(extra: usize) void
+```
+
+{#api-vec-push}
+### `push`
+
+
+
+```zov
+export fn (self: &mut Vec[T]) push(val: T) void
+```
+
+{#api-vec-get}
+### `get`
+
+
+
+```zov
+export fn (self: &Vec[T]) get(idx: usize) T
+```
+
+{#api-vec-getref}
+### `getref`
+
+
+
+```zov
+export fn (self: &Vec[T]) getref(idx: usize) &T
+```
+
+{#api-vec-findref}
+### `findref`
+
+
+
+```zov
+export fn (self: &Vec[T]) findref(idx: usize) (&T | Empty)
+```
+
+{#api-vec-set}
+### `set`
+
+
+
+```zov
+export fn (self: &mut Vec[T]) set(idx: usize, val: T) void
+```
+
+{#api-vec-replace}
+### `replace`
+
+
+
+```zov
+export fn (self: &mut Vec[T]) replace(idx: usize, val: T) T
+```
+
+{#api-vec-pop}
+### `pop`
+
+
+
+```zov
+export fn (self: &mut Vec[T]) pop() (T | Empty)
+```
+
+{#api-vec-insert}
+### `insert`
+
+
+
+```zov
+export fn (self: &mut Vec[T]) insert(idx: usize, val: T) void
+```
+
+{#api-vec-remove}
+### `remove`
+
+
+
+```zov
+export fn (self: &mut Vec[T]) remove(idx: usize) T
+```
+
+{#api-vec-clear}
+### `clear`
+
+
+
+```zov
+export fn (self: &mut Vec[T]) clear() void
+```
+
+{#api-vec-len}
+### `len`
+
+
+
+```zov
+export fn (self: &Vec[T]) len() usize
+```
+
+{#api-vec-asslice}
+### `asslice`
+
+
+
+```zov
+export fn (self: &Vec[T]) asslice() []T
+```
+
+{#api-vec-free}
+### `free`
+
+
+
+```zov
+export fn (self: Vec[T]) free() void
+```
+
+{#api-vec-freestrings}
+### `freestrings`
+
+
+
+```zov
+export fn freestrings(v: Vec[String]) void
+```
+

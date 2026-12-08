@@ -1,5 +1,5 @@
 The standard library lives in
-[`lib/std`](https://github.com/entropiee12/zov/tree/master/lib/std) and
+[`lib/std`](https://github.com/entropiee12/zov/tree/v0.10.0/lib/std) and
 compiles from the same sources for hosted programs and `--freestanding`
 kernels — but what each module may depend on decides where it works.
 
@@ -38,14 +38,13 @@ user-facing function in `lib/std` uses underscores.
 {#going-deeper}
 ## Going deeper
 
-- [Module reference](https://github.com/entropiee12/zov/blob/master/docs/stdlib.md) —
+- [Module reference](https://github.com/entropiee12/zov/blob/v0.10.0/docs/stdlib.md) —
   the per-module environment table and dependencies, maintained in the
   compiler repository
 - [Freestanding runtime contract](https://github.com/entropiee12/zov/blob/master/runtime/README.md) —
   what a kernel must provide (`memcmp`, a panic hook) and how to expose
   platform C functions with `use <header.h> as name;`
 
-> **Note.**
->
-> These source links will be replaced with versioned API pages once
->   signatures and examples are checked against a tagged compiler release.
+- [Versioned API reference](../standard-library-api/) — every public API
+  declaration in Zov 0.10.0, with module examples checked against the pinned
+  compiler.
