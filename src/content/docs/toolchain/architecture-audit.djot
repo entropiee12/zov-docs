@@ -5,14 +5,19 @@
 **Compiler revision:** `entropiee12/zov@a9965c5beb405bd4e371639c642a05964ca2fd71`  
 **Language server revision:** `entropiee12/zov-lsp@a685380afdaf68faacfd100c887ed5d05b046496`
 
+> **Historical snapshot.** This audit describes the exact revisions listed
+> above, not current implementation status. For current compiler and tooling
+> platform coverage, see [Status and compatibility](../../status/); check the
+> linked repositories for current implementation details.
+
 This is a Phase T0 audit. It records what the repositories and their CI actually show, then defines the smallest safe path into formatter work. Proposed interfaces below are decisions for future implementation; they are not claims that those interfaces already exist.
 
-> **Status update.** [zovfmt is implemented in Zov and passes its compiler corpus checks on macOS and Ubuntu](https://github.com/entropiee12/zovfmt/pull/1). It currently uses its own lexer and parser. The compiler now offers a [preview lossless token cursor](https://github.com/entropiee12/zov/pull/6). A shared parser with recoverable diagnostics is still future work. The findings below describe the revisions listed above.
+> **Status at publication.** [zovfmt was implemented in Zov and passed its compiler corpus checks on macOS and Ubuntu](https://github.com/entropiee12/zovfmt/pull/1). It used its own lexer and parser. The compiler's [lossless token cursor](https://github.com/entropiee12/zov/pull/6) was in preview, and a shared parser with recoverable diagnostics remained future work. The findings below describe the revisions listed above.
 
 {#executive-summary}
 ## Executive summary
 
-Zov already has a real C99 compiler pipeline with an AST, semantic analysis, borrow checking, module loading, stable diagnostic codes, and a package manager in the same executable. The compiler is distributed through `zov` with `zovc` compatibility naming. Current source and package documentation still retain the historical `sklad` implementation and compatibility identifiers.
+At the audited revision, Zov had a C99 compiler pipeline with an AST, semantic analysis, borrow checking, module loading, stable diagnostic codes, and a package manager in the same executable. The compiler was distributed through `zov` with `zovc` compatibility naming. Source and package documentation still retained the historical `sklad` implementation and compatibility identifiers.
 
 The existing language server is implemented in Zov and supports a small set of editor features: full-document synchronization, compiler diagnostics, static completion, and hover. Its current test is a protocol smoke test, not a complete capability suite.
 
