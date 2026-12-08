@@ -21,8 +21,8 @@ done
 
 find src/content/docs -type f -name '*.djot' -print |
 while IFS= read -r page; do
-  relative=\${page#src/content/docs/}
-  metadata=src/content/meta/\${relative%.djot}.yaml
+  relative=${page#src/content/docs/}
+  metadata=src/content/meta/${relative%.djot}.yaml
   if [ ! -f "$metadata" ]; then
     echo "missing metadata for documentation page: $page" >&2
     exit 1
