@@ -44,21 +44,6 @@ The FreeBSD archive is covered by the FreeBSD VM build and test job. Windows
 and FreeBSD archives are currently available from nightly; pass
 `--version nightly` when installing FreeBSD because the installer defaults
 to the stable release.
-### CI coverage beyond release archives
-
-The regular compiler test suite runs on Linux x86_64 and aarch64, and macOS
-x86_64 and Apple Silicon. Windows CI builds the x86_64 archive and checks its
-installer and basic compiler commands on pull requests; the full Windows test
-suite runs on scheduled and manually dispatched workflows. FreeBSD x86_64 has
-a separate VM job that builds the compiler, runs the test suite, packages the
-archive, and checks installation. It runs on scheduled and manually dispatched
-workflows and default-branch pushes, but is skipped for pull requests. Its
-archive is published in the rolling nightly prerelease, not in tagged stable
-releases.
-
-FreeBSD x86_64 is currently the only BSD target with a native CI build. There
-are no BSD aarch64 or Windows ARM64 archives.
-
 {#backend-targets}
 ## Backend targets
 
