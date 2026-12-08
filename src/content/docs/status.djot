@@ -11,23 +11,33 @@ and backend targets because each has a different verification scope.
 | Distribution | one `zov` executable — compiler and package manager together |
 | Old command names | compatibility `zovc` command (symlink on POSIX, executable copy on Windows) |
 | Default backend | emits C99; TinyCC or a system C toolchain can compile the output where available |
-| Published compiler binaries | Linux x86_64/aarch64; macOS x86_64/aarch64; Windows x86_64 |
+| Published compiler binaries | Latest stable `v0.10.0`: Linux x86_64 and macOS aarch64. Current nightly: Linux x86_64/aarch64; macOS x86_64/aarch64; Windows x86_64; FreeBSD x86_64 |
 
 {#compiler-release-targets}
 ## Compiler release targets
 
-Tagged releases publish archives for these five targets. Each release build
-packages the executable and its runtime files, then checks installation and a
-hello-world compile/run. See the [releases page](https://github.com/entropiee12/zov/releases)
-for archives and `SHA256SUMS`.
+Both currently published stable tags, `v0.9.0` and `v0.10.0`, publish
+binary archives for these same two targets. This describes the current release
+assets; target availability can change between releases. See the
+[releases page](https://github.com/entropiee12/zov/releases) for current
+archives and `SHA256SUMS`.
 
 | Operating system | Architecture | Release archive |
 | --- | --- | --- |
 | Linux | x86_64 | `zov-linux-x86_64.tar.gz` |
-| Linux | aarch64 (ARM64) | `zov-linux-aarch64.tar.gz` |
-| macOS | x86_64 (Intel) | `zov-macos-x86_64.tar.gz` |
 | macOS | aarch64 (Apple Silicon) | `zov-macos-aarch64.tar.gz` |
-| Windows | x86_64 | `zov-windows-x86_64.tar.gz` |
+
+The rolling [nightly prerelease](https://github.com/entropiee12/zov/releases/tag/nightly)
+currently publishes binary archives for Linux x86_64/aarch64, macOS
+x86_64/aarch64, Windows x86_64, and FreeBSD x86_64. The FreeBSD archive is
+built and tested in the FreeBSD VM job. The latest stable tag, `v0.10.0`,
+currently has no Windows or FreeBSD archive. These are the assets available
+right now; later stable releases may add targets. On FreeBSD, select the
+nightly explicitly because the installer defaults to the latest stable tag:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/entropiee12/zov/HEAD/install.sh | sh -s -- --version nightly
+```
 
 ### CI coverage beyond release archives
 
@@ -35,14 +45,14 @@ The regular compiler test suite runs on Linux x86_64 and aarch64, and macOS
 x86_64 and Apple Silicon. Windows CI builds the x86_64 archive and checks its
 installer and basic compiler commands on pull requests; the full Windows test
 suite runs on scheduled and manually dispatched workflows. FreeBSD x86_64 has
-a separate build, test, and packaging job on scheduled runs, manual runs, and
-default-branch pushes. That FreeBSD job is skipped for pull requests and does
-not publish a tagged release archive.
+a separate VM job that builds the compiler, runs the test suite, packages the
+archive, and checks installation. It runs on scheduled and manually dispatched
+workflows and default-branch pushes, but is skipped for pull requests. Its
+archive is published in the rolling nightly prerelease, not in tagged stable
+releases.
 
-The source contains platform handling for FreeBSD, DragonFly BSD, NetBSD, and
-OpenBSD. Of those BSD systems, only FreeBSD x86_64 has the CI verification
-described above. The others should be treated as unverified. There are no
-published Windows ARM64 or BSD archives.
+FreeBSD x86_64 is currently the only BSD target with a native CI build. There
+are no BSD aarch64 or Windows ARM64 archives.
 
 {#backend-targets}
 ## Backend targets
@@ -85,7 +95,7 @@ mean every host platform has been tested.
 
 | Project | Published binaries or packages | CI coverage / boundary |
 | --- | --- | --- |
-| `zov` compiler | Linux x86_64/aarch64; macOS x86_64/aarch64; Windows x86_64 | FreeBSD x86_64 is separately tested outside pull requests; no archive |
+| `zov` compiler | Latest stable `v0.10.0`: Linux x86_64 and macOS aarch64; current nightly: Linux x86_64/aarch64, macOS x86_64/aarch64, Windows x86_64, FreeBSD x86_64 | FreeBSD has a VM build/test job outside pull requests; Windows and FreeBSD binaries are not in the latest stable assets |
 | `zovfmt` | Linux x86_64/aarch64; macOS x86_64/aarch64; Windows x86_64 | Five-target release/build matrix |
 | `zovlint` | Linux x86_64/aarch64; macOS x86_64/aarch64; Windows x86_64 | Five-target release/build matrix |
 | `zov-lsp` | Linux x86_64; macOS Apple Silicon | Release workflow builds these two targets |
