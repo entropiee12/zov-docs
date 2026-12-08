@@ -1,2 +1,4 @@
 title: Zov
 description: A systems language compiling to C99
+spdx-prose: CC-BY-4.0
+spdx-code-examples: BSD-2-Clause

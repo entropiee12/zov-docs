@@ -1,2 +1,4 @@
 title: Developer toolchain architecture audit
 description: Verified compiler, package tooling, and language server findings for the first-party Zov toolchain
+spdx-prose: CC-BY-4.0
+spdx-code-examples: BSD-2-Clause

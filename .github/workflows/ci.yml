@@ -20,7 +20,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Check POSIX shell syntax
-        run: for script in site/*.sh; do sh -n "$script"; done
+        run: for script in site/*.sh .github/scripts/*.sh; do sh -n "$script"; done
+      - name: Check documentation license boundaries
+        run: sh .github/scripts/check-licensing.sh
       - name: Build and validate the static site with pinned Pandoc
         run: PATH=/usr/bin:/bin sh site/cloudflare-build.sh
   examples:

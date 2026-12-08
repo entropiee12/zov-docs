@@ -1,3 +1,8 @@
+<!--
+SPDX-Prose-License-Identifier: CC-BY-4.0
+SPDX-Code-Examples-License-Identifier: BSD-2-Clause
+-->
+
 # Deployment
 
 ## Cloudflare Pages
