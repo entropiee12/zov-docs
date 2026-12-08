@@ -31,8 +31,8 @@ The rolling [nightly prerelease](https://github.com/entropiee12/zov/releases/tag
 currently publishes binary archives for Linux x86_64/aarch64, macOS
 x86_64/aarch64, Windows x86_64, and FreeBSD x86_64. The FreeBSD archive is
 built and tested in the FreeBSD VM job. The latest stable tag, `v0.10.0`,
-currently has no Windows or FreeBSD archive. This describes the present
-release assets, not a permanent nightly-only policy. On FreeBSD, select the
+currently has no Windows or FreeBSD archive. These are the assets available
+right now; later stable releases may add targets. On FreeBSD, select the
 nightly explicitly because the installer defaults to the latest stable tag:
 
 ```sh
