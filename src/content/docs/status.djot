@@ -1,5 +1,7 @@
 Zov **0.10.0** is experimental. Treat every release as a moving target and pin
-exactly what you tested.
+exactly what you tested. This page separates published binaries, CI coverage,
+and backend targets; those are different promises, despite the industry's
+determination to label all three "supported."
 
 {#what-ships-today}
 ## What ships today
@@ -9,63 +11,120 @@ exactly what you tested.
 | Language edition | `2026` |
 | Distribution | one `zov` executable — compiler and package manager together |
 | Old command names | compatibility `zovc` command (symlink on POSIX, executable copy on Windows) |
-| Backend | emits C99; compiles with a native C toolchain or TinyCC where available |
-| Source and release platforms | Linux and macOS, x86_64 and aarch64; Windows x86_64 |
+| Default backend | emits C99; TinyCC or a system C toolchain can compile the output where available |
+| Published compiler binaries | Linux x86_64/aarch64; macOS x86_64/aarch64; Windows x86_64 |
 
-{#release-and-ci-matrix}
-## Release and CI matrix
+{#compiler-release-targets}
+## Compiler release targets
 
-| Target | GitHub Actions runner | Release archive |
+Tagged releases publish archives for these five targets. Each release build
+packages the executable and its runtime files, then checks installation and a
+hello-world compile/run. See the [releases page](https://github.com/entropiee12/zov/releases)
+for archives and `SHA256SUMS`.
+
+| Operating system | Architecture | Release archive |
 | --- | --- | --- |
-| Linux x86_64 | `ubuntu-latest` | `zov-linux-x86_64.tar.gz` |
-| Linux aarch64 | `ubuntu-24.04-arm` | `zov-linux-aarch64.tar.gz` |
-| macOS aarch64 | `macos-latest` | `zov-macos-aarch64.tar.gz` |
-| macOS x86_64 | `macos-15-intel` | `zov-macos-x86_64.tar.gz` |
-| Windows x86_64 | `windows-latest` with MSYS2/MinGW-w64 | `zov-windows-x86_64.tar.gz` |
+| Linux | x86_64 | `zov-linux-x86_64.tar.gz` |
+| Linux | aarch64 (ARM64) | `zov-linux-aarch64.tar.gz` |
+| macOS | x86_64 (Intel) | `zov-macos-x86_64.tar.gz` |
+| macOS | aarch64 (Apple Silicon) | `zov-macos-aarch64.tar.gz` |
+| Windows | x86_64 | `zov-windows-x86_64.tar.gz` |
 
-All five targets build the compiler, run the test suite, package the archive,
-and verify installation, version commands, and a hello-world compile/run.
-Tagged releases use the same matrix. Prebuilt archives are published on the
-[releases page](https://github.com/entropiee12/zov/releases) with
-`SHA256SUMS`; everything else builds from source.
+### CI coverage beyond release archives
 
-{#windows-support-boundaries}
-### Windows support boundaries
+The regular compiler test suite runs on Linux x86_64 and aarch64, and macOS
+x86_64 and Apple Silicon. Windows CI builds the x86_64 archive and checks its
+installer and basic compiler commands on pull requests; the full Windows test
+suite runs on scheduled and manually dispatched workflows. FreeBSD x86_64 has
+a separate build, test, and packaging job on scheduled runs, manual runs, and
+default-branch pushes. That FreeBSD job is skipped for pull requests and does
+not publish a tagged release archive.
 
-Windows archives contain native PE32+ `zov.exe` and `zovc.exe` executables.
-Use an MSYS2 MinGW64 shell with the MinGW-w64 C compiler and Unix utilities on
-`PATH`; `ZOV_CC` can override the C compiler command. TinyCC and MSVC builds
-are not currently supported on Windows, and there is no Windows aarch64
-archive.
+The source contains platform handling for FreeBSD, DragonFly BSD, NetBSD, and
+OpenBSD. Of those BSD systems, only FreeBSD x86_64 has the CI verification
+described above. The others should be treated as unverified. There are no
+published Windows ARM64 or BSD archives.
 
-The compiler and standard library wrap common process, environment, and
-filesystem APIs, including `.exe` names, native paths, and `/tmp` translation.
-Some package and toolchain commands still invoke MSYS2 utilities such as
-`git`, `curl`, `tar`, `sha256sum`, `mkdir`, and `install`. POSIX symbolic-link
-operations are unavailable in the native Windows standard-library wrapper.
+{#backend-targets}
+## Backend targets
 
-> **Caution.**
->
-> Language and package behavior may change between versions. Test the exact
->   revision on your target platform and workload before relying on it.
+The C99 backend is the default and depends on an available C compiler at the
+point where generated C is compiled. The opt-in `--backend=native` backend has
+a smaller hosted scalar feature set and its own target boundary:
 
+| Native target | Object/executable format | Status |
+| --- | --- | --- |
+| Linux x86-64 | ELF64 | Listed as verified |
+| Linux AArch64 | ELF64 | Listed as verified |
+| macOS Intel x86-64 | Mach-O | Listed as verified |
+| macOS Apple Silicon ARM64 | Mach-O | Listed as verified |
+| Windows x86-64 | AMD64 COFF / PE | Listed as verified; requires MinGW-w64 GCC or compatible Clang |
+
+Native output supports a hosted scalar subset, including `i32` arguments and
+returns, integer arithmetic, comparisons, branches, local calls, and fixed C
+calls with `int` parameters and returns. It does not currently support Windows
+ARM64, BSD, aggregates, floating point, variadic calls, or freestanding code.
+The C99 backend remains the route to use when a native target or feature is
+outside this list.
+
+### Windows compiler requirements
+
+Windows compiler releases are native PE32+ x86_64 executables. Use an MSYS2
+MinGW64 environment with MinGW-w64 GCC and the required Unix utilities on
+`PATH`; `ZOV_CC` can select a different C compiler command. TinyCC and MSVC
+builds are not currently supported. Some package and toolchain operations call
+MSYS2 utilities such as `git`, `curl`, `tar`, `sha256sum`, `mkdir`, and
+`install`. POSIX symbolic-link operations are unavailable in the native
+Windows standard-library wrapper.
+
+{#official-tooling}
+## Official toolchain and editor tooling
+
+These are the published or CI-tested targets currently declared by the
+individual official repositories. A tool having a release archive does not
+mean every host platform has been tested.
+
+| Project | Published binaries or packages | CI coverage / boundary |
+| --- | --- | --- |
+| `zov` compiler | Linux x86_64/aarch64; macOS x86_64/aarch64; Windows x86_64 | FreeBSD x86_64 is separately tested outside pull requests; no archive |
+| `zovfmt` | Linux x86_64/aarch64; macOS x86_64/aarch64; Windows x86_64 | Five-target release/build matrix |
+| `zovlint` | Linux x86_64/aarch64; macOS x86_64/aarch64; Windows x86_64 | Five-target release/build matrix |
+| `zov-lsp` | Linux x86_64; macOS Apple Silicon | Release workflow builds these two targets |
+| `zovutils` | Not listed here as compiler release archives | Parity CI covers Linux and macOS, each on x86_64 and aarch64; Windows compatibility is documented separately but is not in that CI matrix |
+| `zov-extensions` | VS Code, IntelliJ/CLion, Zed, and Neovim packages | Current CI jobs run on Ubuntu; there is no complete editor-host OS/architecture matrix |
+
+Editor extensions depend on the editor and its runtime. Their CI status should
+not be read as a compiler platform guarantee. Check each tool's repository for
+installation details and current requirements:
+[zovfmt](https://github.com/entropiee12/zovfmt),
+[zovlint](https://github.com/entropiee12/zovlint),
+[zov-lsp](https://github.com/entropiee12/zov-lsp),
+[zovutils](https://github.com/entropiee12/zovutils), and
+[zov-extensions](https://github.com/entropiee12/zov-extensions).
 
 {#what-the-tests-do-and-dont-prove}
 ## What the tests do and don't prove
 
 The test corpus covers positive and negative language behavior — accepted
-programs run, rejected programs fail with diagnostics. What coverage does
-**not** establish:
+programs run, rejected programs fail with diagnostics. Platform CI and release
+smoke tests show that specified jobs passed; they do not establish:
 
 - compiler soundness
 - memory safety beyond what the ownership checks enforce
 - suitability for critical services
+- support for operating systems, architectures, backends, or features absent
+  from the matrices above
 
-For production experiments: review generated C and native behavior where
+For production experiments, review generated C and native behavior where
 safety matters, and keep a tested fallback.
+
+> **Caution.**
+>
+> Language and package behavior may change between versions. Test the exact
+> revision on your target platform and workload before relying on it.
 
 > **Note.**
 >
 > Found a defect? [Open an issue](https://github.com/entropiee12/zov/issues)
->   with a minimal reproducer — see
->   [Contributing](../about/contributing/) for what to include.
+> with a minimal reproducer — see
+> [Contributing](../about/contributing/) for what to include.
