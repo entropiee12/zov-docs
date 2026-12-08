@@ -1,4 +1,4 @@
-Zov **0.10.0** is experimental. Treat every release as a moving target and pin
+Zov is experimental. Treat every release as a moving target and pin
 exactly what you tested. This page separates published binaries, CI coverage,
 and backend targets because each has a different verification scope.
 
@@ -16,9 +16,8 @@ and backend targets because each has a different verification scope.
 {#compiler-release-targets}
 ## Compiler release targets
 
-Both currently published stable tags, `v0.9.0` and `v0.10.0`, publish
-binary archives for these same two targets. This describes the current release
-assets; target availability can change between releases. See the
+Stable releases currently publish binary archives for these targets. Target
+availability can vary between releases. See the
 [releases page](https://github.com/entropiee12/zov/releases) for current
 archives and `SHA256SUMS`.
 
@@ -41,8 +40,8 @@ currently publishes these archives:
 | Windows | x86_64 | `zov-windows-x86_64.tar.gz` |
 | FreeBSD | x86_64 | `zov-freebsd-x86_64.tar.gz` |
 
-The FreeBSD archive is built and tested in the FreeBSD VM job. Neither
-currently published stable release has a Windows or FreeBSD archive. These
+The FreeBSD archive is built and tested in the FreeBSD VM job. The current
+stable release has no Windows or FreeBSD archive. These
 are the assets available right now; future stable releases may add targets.
 On FreeBSD, select the nightly explicitly because the installer defaults to
 the latest stable tag:
