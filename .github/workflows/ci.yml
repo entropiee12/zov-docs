@@ -60,6 +60,7 @@ jobs:
           ZOV_API_REF: ${{ env.ZOV_API_REF }}
           ZOVDOC_REF: ${{ env.ZOVDOC_REF }}
         run: |
+          export PATH="$GITHUB_WORKSPACE/.tools/bin:$PATH"
           sh .github/scripts/generate-stdlib-api.sh
           git diff --exit-code -- src/content/docs/language/standard-library-api.djot
       - name: Check documentation examples
