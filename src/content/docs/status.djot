@@ -40,10 +40,7 @@ currently publishes these archives:
 | Windows | x86_64 | `zov-windows-x86_64.tar.gz` |
 | FreeBSD | x86_64 | `zov-freebsd-x86_64.tar.gz` |
 
-The FreeBSD archive is covered by the FreeBSD VM build and test job. Windows
-and FreeBSD archives are currently available from nightly; pass
-`--version nightly` when installing FreeBSD because the installer defaults
-to the stable release.
+
 {#backend-targets}
 ## Backend targets
 
