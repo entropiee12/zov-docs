@@ -1,7 +1,6 @@
 Zov **0.10.0** is experimental. Treat every release as a moving target and pin
 exactly what you tested. This page separates published binaries, CI coverage,
-and backend targets; those are different promises, despite the industry's
-determination to label all three "supported."
+and backend targets because each has a different verification scope.
 
 {#what-ships-today}
 ## What ships today
@@ -90,7 +89,7 @@ mean every host platform has been tested.
 | `zovfmt` | Linux x86_64/aarch64; macOS x86_64/aarch64; Windows x86_64 | Five-target release/build matrix |
 | `zovlint` | Linux x86_64/aarch64; macOS x86_64/aarch64; Windows x86_64 | Five-target release/build matrix |
 | `zov-lsp` | Linux x86_64; macOS Apple Silicon | Release workflow builds these two targets |
-| `zovutils` | Not listed here as compiler release archives | Parity CI covers Linux and macOS, each on x86_64 and aarch64; Windows compatibility is documented separately but is not in that CI matrix |
+| `zovutils` | No published platform release matrix | Parity CI covers Linux and macOS, each on x86_64 and aarch64; Windows compatibility is documented separately but is not in that CI matrix |
 | `zov-extensions` | VS Code, IntelliJ/CLion, Zed, and Neovim packages | Current CI jobs run on Ubuntu; there is no complete editor-host OS/architecture matrix |
 
 Editor extensions depend on the editor and its runtime. Their CI status should
