@@ -11,7 +11,7 @@ and backend targets because each has a different verification scope.
 | Distribution | one `zov` executable — compiler and package manager together |
 | Old command names | compatibility `zovc` command (symlink on POSIX, executable copy on Windows) |
 | Default backend | emits C99; TinyCC or a system C toolchain can compile the output where available |
-| Published compiler binaries | Latest stable `v0.10.0`: Linux x86_64 and macOS aarch64. Current nightly: Linux x86_64/aarch64; macOS x86_64/aarch64; Windows x86_64; FreeBSD x86_64 |
+| Published compiler binaries | See [stable and current nightly targets](#compiler-release-targets). |
 
 {#compiler-release-targets}
 ## Compiler release targets
@@ -27,13 +27,25 @@ archives and `SHA256SUMS`.
 | Linux | x86_64 | `zov-linux-x86_64.tar.gz` |
 | macOS | aarch64 (Apple Silicon) | `zov-macos-aarch64.tar.gz` |
 
+### Current nightly artifacts
+
 The rolling [nightly prerelease](https://github.com/entropiee12/zov/releases/tag/nightly)
-currently publishes binary archives for Linux x86_64/aarch64, macOS
-x86_64/aarch64, Windows x86_64, and FreeBSD x86_64. The FreeBSD archive is
-built and tested in the FreeBSD VM job. The latest stable tag, `v0.10.0`,
-currently has no Windows or FreeBSD archive. These are the assets available
-right now; later stable releases may add targets. On FreeBSD, select the
-nightly explicitly because the installer defaults to the latest stable tag:
+currently publishes these archives:
+
+| Operating system | Architecture | Release archive |
+| --- | --- | --- |
+| Linux | x86_64 | `zov-linux-x86_64.tar.gz` |
+| Linux | aarch64 (ARM64) | `zov-linux-aarch64.tar.gz` |
+| macOS | x86_64 (Intel) | `zov-macos-x86_64.tar.gz` |
+| macOS | aarch64 (Apple Silicon) | `zov-macos-aarch64.tar.gz` |
+| Windows | x86_64 | `zov-windows-x86_64.tar.gz` |
+| FreeBSD | x86_64 | `zov-freebsd-x86_64.tar.gz` |
+
+The FreeBSD archive is built and tested in the FreeBSD VM job. Neither
+currently published stable release has a Windows or FreeBSD archive. These
+are the assets available right now; future stable releases may add targets.
+On FreeBSD, select the nightly explicitly because the installer defaults to
+the latest stable tag:
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/entropiee12/zov/HEAD/install.sh | sh -s -- --version nightly
@@ -95,7 +107,7 @@ mean every host platform has been tested.
 
 | Project | Published binaries or packages | CI coverage / boundary |
 | --- | --- | --- |
-| `zov` compiler | Latest stable `v0.10.0`: Linux x86_64 and macOS aarch64; current nightly: Linux x86_64/aarch64, macOS x86_64/aarch64, Windows x86_64, FreeBSD x86_64 | FreeBSD has a VM build/test job outside pull requests; Windows and FreeBSD binaries are not in the latest stable assets |
+| `zov` compiler | See [stable and current nightly targets](#compiler-release-targets) | FreeBSD VM job runs outside pull requests; Windows full test suite runs on schedule and manual dispatch |
 | `zovfmt` | Linux x86_64/aarch64; macOS x86_64/aarch64; Windows x86_64 | Five-target release/build matrix |
 | `zovlint` | Linux x86_64/aarch64; macOS x86_64/aarch64; Windows x86_64 | Five-target release/build matrix |
 | `zov-lsp` | Linux x86_64; macOS Apple Silicon | Release workflow builds these two targets |
