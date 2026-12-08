@@ -7,9 +7,13 @@ on:
 permissions:
   contents: read
 env:
-  # Compiler revision the documentation examples are checked against.
-  # Bump together with content changes; see README.md.
-  ZOV_REF: f4be9b33cdbf75ce4cdabbacf672aad264e61a72
+  # Pinned source release represented by the generated standard-library API.
+  ZOV_RELEASE_REF: v0.10.0
+  ZOV_RELEASE_SHA: 7c98a8b66dbdf946c119a3621573b1e60694951e
+  ZOV_RELEASE_VERSION: 0.10.0
+  # Compiler revision with syntax view v4, and zovdoc implementation revision.
+  ZOV_API_REF: b9010b9b36f4cd283a19fab38840a93bf610bee4
+  ZOVDOC_REF: a06f40fab975063a52c7f4df87dc6bc0ee300ea0
 jobs:
   site:
     runs-on: ubuntu-latest
@@ -26,9 +30,37 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: entropiee12/zov
-          ref: ${{ env.ZOV_REF }}
+          ref: ${{ env.ZOV_API_REF }}
           path: zov
+      - uses: actions/checkout@v4
+        with:
+          repository: entropiee12/zov
+          ref: ${{ env.ZOV_RELEASE_REF }}
+          path: zov-release
+      - uses: actions/checkout@v4
+        with:
+          repository: entropiee12/zovdoc
+          ref: ${{ env.ZOVDOC_REF }}
+          path: zovdoc
       - name: Build the pinned compiler
         run: make -C zov USE_LIBTCC=0 -j4
+      - name: Build zovdoc
+        run: make -C zovdoc ZOVC="$GITHUB_WORKSPACE/zov/zovc"
+      - name: Regenerate API reference and detect stale output
+        env:
+          ZOVDOC: ${{ github.workspace }}/zovdoc/build/zovdoc
+          ZOV_API_COMPILER: ${{ github.workspace }}/zov/zovc
+          ZOV_RELEASE_ROOT: ${{ github.workspace }}/zov-release
+          ZOV_RELEASE_REF: ${{ env.ZOV_RELEASE_REF }}
+          ZOV_RELEASE_SHA: ${{ env.ZOV_RELEASE_SHA }}
+          ZOV_RELEASE_VERSION: ${{ env.ZOV_RELEASE_VERSION }}
+          ZOV_API_REF: ${{ env.ZOV_API_REF }}
+          ZOVDOC_REF: ${{ env.ZOVDOC_REF }}
+        run: |
+          sh .github/scripts/generate-stdlib-api.sh
+          git diff --exit-code -- src/content/docs/language/standard-library-api.djot
       - name: Check documentation examples
+        env:
+          ZOV_BIN: ${{ github.workspace }}/zov/zov
+          ZOV_STD_PATH: ${{ github.workspace }}/zov-release/lib/std
         run: sh .github/scripts/check-examples.sh
