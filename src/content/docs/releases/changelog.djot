@@ -1,18 +1,35 @@
-This changelog records official Zov releases requested by the maintainer. Each
-version has its own page so a release keeps its exact notes as newer versions
-land. The [language specification](../../language/specification/) describes
-current behavior; this changelog records what changed in each released version.
+This changelog indexes official Zov releases requested by the maintainer. Each
+release has its own page so its notes stay fixed as newer versions land. The
+[language specification](../../language/specification/) describes current
+behavior; these pages record what changed in each release.
 
 {#release-history}
-## Release history
+## Stable releases
 
-Newest versions appear first. Each page includes the version’s changes,
-compatibility notes, validation evidence, commit inventory where applicable,
-and contributor credits by GitHub username.
+Stable releases are listed newest first by semantic-version precedence
+(major, then minor, then patch). The latest stable release is labeled in the
+table. Each version links to its own page with changes, compatibility notes,
+validation evidence, commit inventory where applicable, and contributor
+credits by GitHub username.
 
-| Version | Date | Highlights |
-| --- | --- | --- |
-| [`Zov 0.10.0`](../versions/0-10-0/) | 2026-11-29 | Unified compiler tools, expanded language specification, freestanding aggregate portability, and generated-C diagnostic fixes |
+| Version | Status | Date | Highlights |
+| --- | --- | --- | --- |
+| [`Zov 0.10.0`](../versions/0-10-0/) | Latest stable | 2026-11-29 | Unified compiler tools, expanded language specification, freestanding aggregate portability, and generated-C diagnostic fixes |
+
+{#nightly-and-pre-releases}
+## Nightly and pre-releases
+
+The [rolling nightly release](https://github.com/entropiee12/zov/releases/tag/nightly)
+tracks the latest tested commit. Its contents change as new nightly builds are
+published, so it is not part of the stable version history. If Zov publishes a
+versioned pre-release (for example, a release candidate), its notes belong on a
+dedicated version page and in the separate list below; do not place it among
+stable releases.
+
+### Versioned pre-releases
+
+No versioned pre-releases have been published. When one is published, list it
+here by semantic-version precedence, separately from stable releases.
 
 {#release-and-compatibility-policy}
 ## Release and compatibility policy
@@ -25,8 +42,30 @@ and contributor credits by GitHub username.
 - **The specification describes current behavior.** Where a newer version
   changes semantics, the changelog page is the historical record and the
   specification reflects the latest release.
-- **Older versions remain linked.** The release history above keeps prior
+- **Older versions remain linked.** The stable release index keeps prior
   releases reachable even after newer versions are published.
+
+{#adding-a-release}
+## Adding a release
+
+To publish another stable version:
+
+1. Create `src/content/docs/releases/versions/MAJOR-MINOR-PATCH.djot` and its
+   metadata sidecar at `src/content/meta/releases/versions/MAJOR-MINOR-PATCH.yaml`.
+   Follow the existing version page's sections for compatibility, validation,
+   commit inventory, and contributor credits.
+2. Add its row to the stable release table above in descending semantic-version
+   order. Mark the newest stable release `Latest stable` and remove that label
+   from the previous one. Leave older version pages and rows intact.
+3. Add the new page to the Releases group in `site/navigation.html`, with the
+   newest stable page first; keep the Changelog link and all historical routes.
+4. Link the new page from the GitHub release description. Keep versioned
+   pre-releases in their separate list above. Use the rolling nightly link for
+   nightly changes; do not add nightly builds to either version table or rewrite
+   a released version's notes.
+
+Run `sh site/build.sh` before opening the PR so the new route, metadata, links,
+assets, and fragments are checked together.
 
 {#project-repositories}
 ## Project repositories
