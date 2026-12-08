@@ -29,20 +29,34 @@ for archives and `SHA256SUMS`.
 | macOS | aarch64 (Apple Silicon) | `zov-macos-aarch64.tar.gz` |
 | Windows | x86_64 | `zov-windows-x86_64.tar.gz` |
 
+The rolling [nightly prerelease](https://github.com/entropiee12/zov/releases/tag/nightly)
+also publishes `zov-freebsd-x86_64.tar.gz`. It is built and tested in the
+FreeBSD VM job and is not part of tagged stable releases. On FreeBSD, request
+it explicitly because the installer defaults to the latest stable release,
+which has no FreeBSD archive yet:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/entropiee12/zov/HEAD/install.sh | sh -s -- --version nightly
+```
+
 ### CI coverage beyond release archives
 
 The regular compiler test suite runs on Linux x86_64 and aarch64, and macOS
 x86_64 and Apple Silicon. Windows CI builds the x86_64 archive and checks its
 installer and basic compiler commands on pull requests; the full Windows test
 suite runs on scheduled and manually dispatched workflows. FreeBSD x86_64 has
-a separate build, test, and packaging job on scheduled runs, manual runs, and
-default-branch pushes. That FreeBSD job is skipped for pull requests and does
-not publish a tagged release archive.
+a separate VM job that builds the compiler, runs the test suite, packages the
+archive, and checks installation. It runs on scheduled and manually dispatched
+workflows and default-branch pushes, but is skipped for pull requests. Its
+archive is published in the rolling nightly prerelease, not in tagged stable
+releases.
 
-The source contains platform handling for FreeBSD, DragonFly BSD, NetBSD, and
-OpenBSD. Of those BSD systems, only FreeBSD x86_64 has the CI verification
-described above. The others should be treated as unverified. There are no
-published Windows ARM64 or BSD archives.
+The installer recognizes FreeBSD, NetBSD, and OpenBSD names, and the source
+contains platform-specific branches for these BSD families. Only FreeBSD
+x86_64 currently has a CI build and published archive, and that archive is
+nightly-only. The nightly release has no NetBSD or OpenBSD archives, so those
+systems are not verified or supported as prebuilt targets. There are no BSD
+aarch64 or Windows ARM64 archives.
 
 {#backend-targets}
 ## Backend targets
@@ -85,7 +99,7 @@ mean every host platform has been tested.
 
 | Project | Published binaries or packages | CI coverage / boundary |
 | --- | --- | --- |
-| `zov` compiler | Linux x86_64/aarch64; macOS x86_64/aarch64; Windows x86_64 | FreeBSD x86_64 is separately tested outside pull requests; no archive |
+| `zov` compiler | Linux x86_64/aarch64; macOS x86_64/aarch64; Windows x86_64; FreeBSD x86_64 in nightly only | FreeBSD has a VM build/test job outside pull requests; no tagged stable archive; NetBSD/OpenBSD have no published builds |
 | `zovfmt` | Linux x86_64/aarch64; macOS x86_64/aarch64; Windows x86_64 | Five-target release/build matrix |
 | `zovlint` | Linux x86_64/aarch64; macOS x86_64/aarch64; Windows x86_64 | Five-target release/build matrix |
 | `zov-lsp` | Linux x86_64; macOS Apple Silicon | Release workflow builds these two targets |
