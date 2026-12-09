@@ -39,8 +39,6 @@ def classify(base: str, head: str, cwd: str | None = None) -> tuple[bool, bool]:
             # Only these explicitly documented text locations are safe for site-only.
             if path == "README.md":
                 continue
-            if path.startswith("src/content/docs/") and path.endswith(".djot"):
-                continue
             if path.startswith("src/content/meta/") and path.endswith(".yaml"):
                 continue
             return True, True

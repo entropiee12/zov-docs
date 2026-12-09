@@ -25,14 +25,20 @@ with tempfile.TemporaryDirectory() as tmp:
     subprocess.run(["git", "-C", str(repo), "commit", "-qm", "base"], check=True)
     base = subprocess.check_output(["git", "-C", str(repo), "rev-parse", "HEAD"], text=True).strip()
 
-    # README, prose page and metadata are site-only.
+    # README and metadata are site-only.
     (repo / "README.md").write_text("updated\n")
-    (repo / "src/content/docs/page.djot").write_text("updated page\n")
     (repo / "src/content/meta/page.yaml").write_text("title: updated\n")
     subprocess.run(["git", "-C", str(repo), "add", "."], check=True)
-    subprocess.run(["git", "-C", str(repo), "commit", "-qm", "docs"], check=True)
+    subprocess.run(["git", "-C", str(repo), "commit", "-qm", "safe docs"], check=True)
+    safe_docs = subprocess.check_output(["git", "-C", str(repo), "rev-parse", "HEAD"], text=True).strip()
+    assert module.classify(base, safe_docs, cwd=str(repo)) == (True, False)
+
+    # Djot can contain runnable examples, so any page edit runs both jobs.
+    (repo / "src/content/docs/page.djot").write_text("updated page\n")
+    subprocess.run(["git", "-C", str(repo), "add", "."], check=True)
+    subprocess.run(["git", "-C", str(repo), "commit", "-qm", "page edit"], check=True)
     head = subprocess.check_output(["git", "-C", str(repo), "rev-parse", "HEAD"], text=True).strip()
-    assert module.classify(base, head, cwd=str(repo)) == (True, False), module.classify(base, head, cwd=str(repo))
+    assert module.classify(safe_docs, head, cwd=str(repo)) == (True, True)
 
     # Code and unclassified paths trigger both workflows.
     (repo / "main.zov").write_text("changed\n")
