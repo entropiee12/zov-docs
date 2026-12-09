@@ -28,9 +28,9 @@ https://github.com/entropiee12/zov-docs/blob/main/LICENSES/BSD-2-Clause.txt).
 
 ## Separate brand assets
 
-Zovi artwork in \`public/assets/zovi/\` and the Zovi favicon at
-\`public/favicon.svg\` are excluded from both documentation licenses. They
-are covered by ZOV Brand Usage License 1.0, with identifier
+Zovi artwork in \`public/brand/\`, \`public/assets/zovi/\`, and the favicon at
+\`public/favicon.svg\` and \`public/favicon.ico\` are excluded from both
+documentation licenses. They are covered by ZOV Brand Usage License 1.0, with identifier
 \`LicenseRef-ZOV-Brand-Usage-1.0\`. The corresponding
 \`public/assets/zovi/BRANDING-NOTICE.txt\` records the attribution and
 links to the canonical terms. The artwork is not relicensed as documentation

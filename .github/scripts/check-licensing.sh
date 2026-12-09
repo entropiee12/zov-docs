@@ -12,7 +12,7 @@ for license in LICENSES/CC-BY-4.0.txt LICENSES/BSD-2-Clause.txt; do
 done
 
 for marker in "CC-BY-4.0" "BSD-2-Clause" "LicenseRef-ZOV-Brand-Usage-1.0" \
-              "public/assets/zovi/" "public/favicon.svg"; do
+              "public/brand/" "public/assets/zovi/" "public/favicon.svg" "public/favicon.ico"; do
   if ! grep -Fq "$marker" LICENSING.md; then
     echo "LICENSING.md is missing scope marker: $marker" >&2
     exit 1

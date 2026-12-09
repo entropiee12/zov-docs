@@ -3,7 +3,10 @@ This page collects the official visual assets of Zov™ for videos, tutorials, t
 {#zovi-mascot}
 ## Zovi mascot
 
-Each variant is available as a PNG in sizes from 16 px through 1024 px. Choose the version that fits your background, then use the links below to download the 1024 px image or browse every size.
+Download the [editable Zovi SVG](/brand/zovi.svg) for scalable artwork.
+Each raster treatment is available as a PNG from 16 px through 1024 px.
+Choose the version that fits your background, then download the 1024 px image
+or browse every size below.
 
 ````=html
 <div class="asset-grid">
@@ -69,8 +72,8 @@ Attribution is optional for community content that does not redistribute a
 standalone asset. For standalone redistribution, preserve any supplied
 attribution and rights notices; if none is supplied, include **"Zovi is the
 official mascot of The Zov Programming Language"** and a durable link to the license. Identify material
-changes. See the [brand guidelines](/about/brand/). The current small PNG files
-are direct downscales, not optical redraws.
+changes. See the [brand guidelines](/about/brand/). The PNG sizes share the
+same artwork and padding.
 
 Separate written permission is required for commercial merchandise featuring
 Zovi or official branding, adopting branding of The Zov Programming Language as another project's primary
