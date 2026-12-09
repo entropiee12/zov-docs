@@ -5,8 +5,8 @@ SPDX-Code-Examples-License-Identifier: BSD-2-Clause
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://zov-lang.pages.dev/assets/zovi/white-transparent/zovi-white-transparent-64.png">
-    <img src="https://zov-lang.pages.dev/assets/zovi/black-transparent/zovi-black-transparent-64.png" alt="Zovi, the Zov mascot" width="96" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://zov-lang.pages.dev/assets/zovi/white-transparent/zovi-white-transparent-128.png">
+    <img src="https://zov-lang.pages.dev/assets/zovi/black-transparent/zovi-black-transparent-128.png" alt="Zovi, the Zov mascot" width="96" />
   </picture>
 </p>
 
