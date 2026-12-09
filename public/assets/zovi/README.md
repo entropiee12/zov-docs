@@ -18,7 +18,7 @@ The SVG and its exports are covered by [Zov Brand Usage License 1.0](https://git
 
 Each treatment has square PNGs at 16, 24, 32, 48, 64, 128, 256, 512, and 1024 pixels. Transparent exports preserve the artwork's white negative spaces as transparent. The regular raster sizes share the master artwork and padding.
 
-For 16, 24, and 32 px uses, `*-optical.png` files use the same approved path with a tighter, balanced viewBox. This gives the mark more pixels while preserving its contour. Use the regular files when consistent padding across sizes matters. The SVG favicon and ICO use the compact viewBox.
+For 16, 24, and 32 px uses, `*-optical.png` files use the same approved path with a tighter, balanced viewBox. The exporter measures the source drawing and adds a margin around the full contour. This gives the mark more pixels while preserving its contour. Use the regular files when consistent padding across sizes matters. The SVG favicon and ICO use the compact viewBox.
 
 ## Regenerating the exports
 

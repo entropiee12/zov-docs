@@ -31,8 +31,22 @@ trap 'exit 1' HUP INT TERM
 sizes='16 24 32 48 64 128 256 512 1024'
 optical_sizes='16 24 32'
 optical_svg="$tmp_dir/zovi-optical.svg"
-# Keep the approved path unchanged and use a tighter, balanced viewBox for tiny uses.
-sed 's/viewBox="0 0 1024 1024"/viewBox="98 55 920 920"/' "$source_svg" > "$optical_svg"
+# Keep the approved path unchanged and derive a compact square viewBox with a margin.
+drawing_bbox=$(resvg --query-bbox "$source_svg")
+python3 - "$source_svg" "$optical_svg" "$drawing_bbox" <<'PYTHON'
+import sys
+import xml.etree.ElementTree as ET
+
+source, destination, bounds = sys.argv[1:]
+x, y, width, height = map(float, bounds.split(","))
+side = max(width, height) * 1.07
+left = x + (width - side) / 2
+top = y + (height - side) / 2
+tree = ET.parse(source, ET.XMLParser(target=ET.TreeBuilder(insert_comments=True)))
+tree.getroot().set("viewBox", f"{left:.3f} {top:.3f} {side:.3f} {side:.3f}")
+ET.indent(tree, space="  ")
+tree.write(destination, encoding="utf-8", xml_declaration=True)
+PYTHON
 if cmp -s "$source_svg" "$optical_svg"; then
   printf '%s\n' 'error: failed to derive the compact optical viewBox from the SVG master' >&2
   exit 1
