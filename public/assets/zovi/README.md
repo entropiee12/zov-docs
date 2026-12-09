@@ -16,11 +16,14 @@ The SVG and its exports are covered by [Zov Brand Usage License 1.0](https://git
 - `white-transparent/`: inverted white artwork on transparent pixels.
 - `white-on-black/`: inverted white artwork on a solid black background.
 
-Each variant has square PNGs at 16, 24, 32, 48, 64, 128, 256, 512, and 1024 pixels. Transparent exports preserve the artwork's white negative spaces as transparent. The raster sizes share the master artwork and padding.
+Each treatment has square PNGs at 16, 24, 32, 48, 64, 128, 256, 512, and 1024 pixels. Transparent exports preserve the artwork's white negative spaces as transparent. The regular raster sizes share the master artwork and padding.
+
+For 16, 24, and 32 px uses, `*-optical.png` files use the same approved path with a tighter, balanced viewBox. This gives the mark more pixels while preserving its contour. Use the regular files when consistent padding across sizes matters. The SVG favicon and ICO use the compact viewBox.
 
 ## Regenerating the exports
 
 From the repository root, run `sh site/export-zovi.sh` with `resvg` 0.51.0 and
-Python 3.9 or later on your PATH. The script renders all PNGs and regenerates the
-theme-aware SVG favicon and the 16/32 px ICO. These tools are only needed to
-regenerate artwork. The Pandoc site build publishes the checked-in files.
+Python 3.9 or later on your PATH. The script renders all PNGs and compact optical
+sizes, then regenerates the theme-aware SVG favicon and the 16/32 px ICO from the
+same source path. These tools are only needed to regenerate artwork. The Pandoc
+site build publishes the checked-in files.

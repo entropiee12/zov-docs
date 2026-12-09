@@ -26,9 +26,12 @@ The current approved exports are available on the [official assets page](/about/
 * black on white; and
 * white on black.
 
-PNG exports are available from 16 px to 1024 px. Use the editable SVG for
-scalable artwork and choose at least 32 px where space allows so the eyes
-and ribbon remain legible. The standalone mascot has no wordmark. Only assets published in the canonical asset directory are official
+PNG exports are available from 16 px to 1024 px. For 16, 24, and 32 px uses,
+choose the `optical` PNG, which uses the approved contour with less surrounding
+padding. Use the regular PNG sizes when consistent padding across sizes matters.
+Choose at least 32 px where space allows so the eyes and ribbon remain legible.
+Use the editable SVG for scalable artwork. The standalone mascot has no
+wordmark. Only assets published in the canonical asset directory are official
 variants; fan-made variations are not official assets.
 
 {#choosing-and-modifying-assets}

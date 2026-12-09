@@ -29,30 +29,58 @@ tmp_dir=$(mktemp -d "${TMPDIR:-/tmp}/zovi-export.XXXXXX")
 trap 'rm -rf "$tmp_dir"' 0
 trap 'exit 1' HUP INT TERM
 sizes='16 24 32 48 64 128 256 512 1024'
+optical_sizes='16 24 32'
+optical_svg="$tmp_dir/zovi-optical.svg"
+# Keep the approved path unchanged and use a tighter, balanced viewBox for tiny uses.
+sed 's/viewBox="0 0 1024 1024"/viewBox="98 55 920 920"/' "$source_svg" > "$optical_svg"
+if cmp -s "$source_svg" "$optical_svg"; then
+  printf '%s\n' 'error: failed to derive the compact optical viewBox from the SVG master' >&2
+  exit 1
+fi
 
 render_set() {
   treatment=$1
   color=$2
   background=$3
+  svg_source=$4
+  suffix=$5
   style="$tmp_dir/$treatment.css"
   printf 'svg { color: %s !important; } path { fill: %s !important; }\n' "$color" "$color" > "$style"
   out_dir="$output_root/$treatment"
   mkdir -p "$out_dir"
   for size in $sizes; do
-    output="$out_dir/zovi-$treatment-$size.png"
+    output="$out_dir/zovi-$treatment-$size$suffix.png"
     if [ -n "$background" ]; then
-      resvg --stylesheet "$style" --background "$background" --width "$size" --height "$size" "$source_svg" "$output"
+      resvg --stylesheet "$style" --background "$background" --width "$size" --height "$size" "$svg_source" "$output"
     else
-      resvg --stylesheet "$style" --width "$size" --height "$size" "$source_svg" "$output"
+      resvg --stylesheet "$style" --width "$size" --height "$size" "$svg_source" "$output"
     fi
   done
 }
 
-render_set black-transparent '#000000' ''
-render_set white-transparent '#ffffff' ''
-render_set black-on-white '#000000' '#ffffff'
-render_set white-on-black '#ffffff' '#000000'
-python3 - "$source_svg" "$public_root" <<'PYTHON'
+render_set black-transparent '#000000' '' "$source_svg" ''
+render_set white-transparent '#ffffff' '' "$source_svg" ''
+render_set black-on-white '#000000' '#ffffff' "$source_svg" ''
+render_set white-on-black '#ffffff' '#000000' "$source_svg" ''
+for size in $optical_sizes; do
+  for treatment in black-transparent white-transparent black-on-white white-on-black; do
+    case "$treatment" in
+      black-transparent) color='#000000'; background='' ;;
+      white-transparent) color='#ffffff'; background='' ;;
+      black-on-white) color='#000000'; background='#ffffff' ;;
+      white-on-black) color='#ffffff'; background='#000000' ;;
+    esac
+    style="$tmp_dir/$treatment.css"
+    printf 'svg { color: %s !important; } path { fill: %s !important; }\n' "$color" "$color" > "$style"
+    output="$output_root/$treatment/zovi-$treatment-$size-optical.png"
+    if [ -n "$background" ]; then
+      resvg --stylesheet "$style" --background "$background" --width "$size" --height "$size" "$optical_svg" "$output"
+    else
+      resvg --stylesheet "$style" --width "$size" --height "$size" "$optical_svg" "$output"
+    fi
+  done
+done
+python3 - "$optical_svg" "$public_root" <<'PYTHON'
 from pathlib import Path
 import struct
 import sys
@@ -74,7 +102,7 @@ directory = bytearray(struct.pack("<HHH", 0, 1, len(sizes)))
 offset = len(directory) + 16 * len(sizes)
 images = []
 for size in sizes:
-    png = (public / "assets/zovi/black-on-white" / f"zovi-black-on-white-{size}.png").read_bytes()
+    png = (public / "assets/zovi/black-on-white" / f"zovi-black-on-white-{size}-optical.png").read_bytes()
     directory.extend(struct.pack("<BBBBHHII", size, size, 0, 0, 1, 32, len(png), offset))
     offset += len(png)
     images.append(png)

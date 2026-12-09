@@ -6,7 +6,8 @@ This page collects the official visual assets of Zov™ for videos, tutorials, t
 Download the [editable Zovi SVG](/brand/zovi.svg) for scalable artwork.
 Each raster treatment is available as a PNG from 16 px through 1024 px.
 Choose the version that fits your background, then download the 1024 px image
-or browse every size below.
+or browse every size below. At 16, 24, and 32 px, use the `-optical` PNG for a
+tighter crop that gives the approved artwork more pixels.
 
 ````=html
 <div class="asset-grid">
@@ -56,7 +57,7 @@ or browse every size below.
 </div>
 ````
 
-Transparent versions have no baked-in background. White cutouts in the artwork are transparent so the mark works over different video backgrounds. The solid-background versions are separate presentation files.
+Transparent versions have no baked-in background. White cutouts in the artwork are transparent so the mark works over different video backgrounds. The solid-background versions are separate presentation files. Optical PNGs preserve the approved contour and reduce only the surrounding padding for small displays.
 
 {#usage-and-attribution}
 ## Usage and attribution
@@ -72,8 +73,9 @@ Attribution is optional for community content that does not redistribute a
 standalone asset. For standalone redistribution, preserve any supplied
 attribution and rights notices; if none is supplied, include **"Zovi is the
 official mascot of The Zov Programming Language"** and a durable link to the license. Identify material
-changes. See the [brand guidelines](/about/brand/). The PNG sizes share the
-same artwork and padding.
+changes. See the [brand guidelines](/about/brand/). Regular PNG sizes share the
+same artwork and padding; the small-size optical files use less padding while
+preserving the approved contour.
 
 Separate written permission is required for commercial merchandise featuring
 Zovi or official branding, adopting branding of The Zov Programming Language as another project's primary
