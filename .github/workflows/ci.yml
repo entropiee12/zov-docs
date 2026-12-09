@@ -97,3 +97,34 @@ jobs:
           ZOV_BIN: ${{ github.workspace }}/zov/zov
           ZOV_STD_PATH: ${{ github.workspace }}/zov-release/lib/std
         run: sh .github/scripts/check-examples.sh
+
+  documentation-ci-gate:
+    name: Documentation CI gate
+    if: always()
+    needs: [changes, site, examples]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require expected documentation checks
+        env:
+          CLASSIFICATION_RESULT: ${{ needs.changes.result }}
+          SITE_REQUIRED: ${{ needs.changes.outputs.site }}
+          EXAMPLES_REQUIRED: ${{ needs.changes.outputs.examples }}
+          SITE_RESULT: ${{ needs.site.result }}
+          EXAMPLES_RESULT: ${{ needs.examples.result }}
+        run: |
+          set -eu
+          [ "$CLASSIFICATION_RESULT" = success ]
+          case "$SITE_REQUIRED:$EXAMPLES_REQUIRED" in
+            true:false)
+              [ "$SITE_RESULT" = success ]
+              [ "$EXAMPLES_RESULT" = skipped ]
+              ;;
+            true:true)
+              [ "$SITE_RESULT" = success ]
+              [ "$EXAMPLES_RESULT" = success ]
+              ;;
+            *)
+              echo "Invalid or missing CI classification: site=$SITE_REQUIRED examples=$EXAMPLES_REQUIRED" >&2
+              exit 1
+              ;;
+          esac
