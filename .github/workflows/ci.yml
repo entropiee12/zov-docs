@@ -15,7 +15,32 @@ env:
   ZOV_API_REF: 11fcdf6b65ff661976ffd182265e4bc98798605b
   ZOVDOC_REF: 28112620bcd0656b2da2e4a970ac3b94e2f4f78d
 jobs:
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      site: ${{ steps.classify.outputs.site }}
+      examples: ${{ steps.classify.outputs.examples }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Classify changed paths conservatively
+        id: classify
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" != pull_request ]; then
+            echo "site=true" >> "$GITHUB_OUTPUT"
+            echo "examples=true" >> "$GITHUB_OUTPUT"
+          else
+            python3 .github/scripts/classify-changes.py "$BASE_SHA" "$HEAD_SHA" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Test path classifier
+        run: python3 .github/scripts/test-classify-changes.py
   site:
+    needs: changes
+    if: needs.changes.outputs.site == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -26,6 +51,8 @@ jobs:
       - name: Build and validate the static site with pinned Pandoc
         run: PATH=/usr/bin:/bin sh site/cloudflare-build.sh
   examples:
+    needs: changes
+    if: needs.changes.outputs.examples == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
