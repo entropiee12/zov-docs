@@ -4,12 +4,10 @@ SPDX-Code-Examples-License-Identifier: BSD-2-Clause
 -->
 
 <p align="center">
-  <a href="https://zov-lang.pages.dev/about/brand/">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://zov-lang.pages.dev/assets/zovi/white-transparent/zovi-white-transparent-64.png">
-      <img src="https://zov-lang.pages.dev/assets/zovi/black-transparent/zovi-black-transparent-64.png" alt="Zovi, the Zov mascot" width="96" />
-    </picture><br />View the Zovi brand guide
-  </a>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://zov-lang.pages.dev/assets/zovi/white-transparent/zovi-white-transparent-64.png">
+    <img src="https://zov-lang.pages.dev/assets/zovi/black-transparent/zovi-black-transparent-64.png" alt="Zovi, the Zov mascot" width="96" />
+  </picture>
 </p>
 
 # Zov documentation
@@ -38,3 +36,5 @@ See [CONTRIBUTING.md](CONTRIBUTING.md), [DEPLOYMENT.md](DEPLOYMENT.md), and the 
 ## Licensing
 
 Documentation prose is licensed under CC-BY-4.0, and documentation code examples are licensed under BSD-2-Clause. Each published page exposes these scopes in its generated metadata. See [LICENSING.md](LICENSING.md) and the [CC-BY-4.0](LICENSES/CC-BY-4.0.txt) and [BSD-2-Clause](LICENSES/BSD-2-Clause.txt) texts. Zovi artwork and the favicon use the separate [ZOV Brand Usage License 1.0 (ZBUL-1.0)](https://github.com/entropiee12/zov/blob/master/LICENSES/ZOV-Brand-Usage-1.0.txt), with identifier `LicenseRef-ZOV-Brand-Usage-1.0`; it is not SPDX-listed or OSI-approved.
+
+[Zovi brand guide](https://zov-lang.pages.dev/about/brand/)
