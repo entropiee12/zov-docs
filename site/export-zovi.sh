@@ -26,7 +26,8 @@ if [ ! -f "$source_svg" ]; then
 fi
 
 tmp_dir=$(mktemp -d "${TMPDIR:-/tmp}/zovi-export.XXXXXX")
-trap 'rm -rf "$tmp_dir"' 0
+social_card_tmp="$repo_root/public/brand/zov-social-card-generated.png"
+trap 'rm -rf "$tmp_dir"; rm -f "$social_card_tmp"' 0
 trap 'exit 1' HUP INT TERM
 sizes='16 24 32 48 64 128 256 512 1024'
 optical_sizes='16 24 32'
@@ -76,6 +77,8 @@ render_set black-transparent '#000000' '' "$source_svg" ''
 render_set white-transparent '#ffffff' '' "$source_svg" ''
 render_set black-on-white '#000000' '#ffffff' "$source_svg" ''
 render_set white-on-black '#ffffff' '#000000' "$source_svg" ''
+resvg --width 1200 --height 630 "$repo_root/public/brand/zovi-social-card.svg" "$social_card_tmp"
+mv "$social_card_tmp" "$output_root/zov-social-card.png"
 for size in $optical_sizes; do
   for treatment in black-transparent white-transparent black-on-white white-on-black; do
     case "$treatment" in
