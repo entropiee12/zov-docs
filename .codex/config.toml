@@ -1,0 +1,34 @@
+# Optional defaults for trusted Codex checkouts. No model, permissions, MCP,
+# or hook settings are imposed on contributors.
+
+[agents]
+enabled = true
+max_concurrent_threads_per_session = 6
+
+[agents.explorer]
+description = "Read-only exploration of site pages, navigation, build scripts, links, and contributor guidance."
+config_file = "agents/explorer.toml"
+
+[agents.implementer]
+description = "Implement repository maintenance or supporting tooling outside site pages, routes, navigation, or build behavior; those tasks belong to the site role."
+config_file = "agents/implementer.toml"
+
+[agents.tester]
+description = "Add or run focused site and content checks without weakening expected behavior."
+config_file = "agents/tester.toml"
+
+[agents.reviewer]
+description = "Independently review a documentation or site change for accuracy, navigation, accessibility, and regressions."
+config_file = "agents/reviewer.toml"
+
+[agents.documentation]
+description = "Update site content and contributor docs only after verifying behavior and preserving the existing documentation structure."
+config_file = "agents/documentation.toml"
+
+[agents.ci]
+description = "Diagnose site build and CI failures while preserving required checks and portability."
+config_file = "agents/ci.toml"
+
+[agents.site]
+description = "Specialist for the Pandoc/Djot site, metadata sidecars, routes, navigation, assets, and POSIX shell build."
+config_file = "agents/site.toml"
