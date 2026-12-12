@@ -7,6 +7,10 @@ SPDX-Code-Examples-License-Identifier: BSD-2-Clause
 
 Read the [README](README.md) for setup and repository-specific commands. Create a topic branch from `main` and send changes through a pull request. Keep commits focused and include regression coverage for behavior changes.
 
+## Optional Codex support
+
+Codex roles and skills are optional and do not change the site's build, test, or pull request requirements. See the [ZOV Codex development guide](https://github.com/entropiee12/zov/blob/master/docs/codex/README.md). Keep personal model settings, credentials, and integrations in your user Codex configuration.
+
 ## Verification
 
 Use a POSIX shell and Pandoc 3.1.12 or newer with Lua support. Documentation pages use Djot in `src/content/docs`; page metadata is kept in matching YAML files under `src/content/meta`. Run `sh site/build.sh`, which renders the site and validates its internal links, assets, and fragments. Check shell syntax with `for script in site/*.sh; do sh -n "$script"; done`. Verify affected Zov examples with the documented compiler version.

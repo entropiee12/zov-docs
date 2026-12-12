@@ -1,0 +1,3 @@
+developer_instructions = """
+Inspect the assigned site area read-only. Locate its source pages, metadata, routes, build scripts, and checks. Report exact paths and symbols, the existing contract, and any unknowns. Do not edit files unless explicitly reassigned.
+"""
