@@ -47,6 +47,37 @@ Dependency kinds behave differently:
 The project manifest is `zov.toml`; its `zovc` field pins the minimum
 compiler version and is enforced on every build.
 
+## Native package manager build and runtime requirements
+
+The native package manager uses libgit2 for Git dependencies and libcurl for
+HTTP(S) archive downloads. Building Zov from source requires `pkg-config` (or
+`pkgconf`) and the development headers for both libraries. The documented API
+baselines are libgit2 1.1.0 or newer and libcurl 7.81.0 or newer. A dedicated
+Ubuntu 22.04 CI job asserts these exact versions before running native package
+integration, including live public HTTPS fetches. A passing job therefore
+verifies the stated minimums; a newer distro package does not independently
+verify the minimum.
+
+Official release archives bundle the non-system shared-library dependencies
+they need, along with license notices. Installed releases do not need the
+development packages used to build Zov. The TLS backend and certificate trust
+configuration still depend on the libraries included for each platform:
+
+- **Windows:** the release build uses libgit2's WinHTTP backend and libcurl's
+  WinSSL backend, which use Windows TLS and trust services.
+- **macOS:** the Git adapter honors the standard CA override variables and
+  falls back to `/etc/ssl/cert.pem` when no override is set. This covers
+  Homebrew OpenSSL builds with no configured CA path. Other TLS and trust
+  behavior follows the backend and configuration of the bundled libraries.
+- **Linux and BSD:** the TLS backend and certificate source follow the bundled
+  libraries' build configuration and the host's certificate trust setup. Zov
+  does not currently document a single backend or CA path for these platforms.
+
+libgit2 is licensed under GPL-2.0 with a linking exception; libcurl uses its
+curl license, an MIT/X11-style license. Transitive TLS and compression
+libraries retain their own licenses. Release archives include notices for
+each distributed library under `share/licenses/zov/native-pkg`.
+
 ## All package subcommands
 
 `zov pkg` exposes: `init`, `install`, `fetch`, `add`, `check`, `build`,
