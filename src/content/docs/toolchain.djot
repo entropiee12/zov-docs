@@ -46,19 +46,23 @@ compiler version and is enforced on every build.
 {#native-package-manager-build-and-runtime-requirements}
 ## Native package manager build and runtime requirements
 
-The native package manager uses libgit2 for Git dependencies and libcurl for
-HTTP(S) archive downloads. Building Zov from source requires `pkg-config` (or
-`pkgconf`) and the development headers for both libraries. The documented API
-baselines are libgit2 1.1.0 or newer and libcurl 7.81.0 or newer. A dedicated
+The native package manager is available in current source builds. Zov 0.10.0
+predates it: the 0.10.0 release archives do not include the native package
+manager or its bundled libraries. The native package manager uses libgit2 for
+Git dependencies and libcurl for HTTP(S) archive downloads. Building Zov from
+source requires `pkg-config` (or `pkgconf`) and the development headers for
+both libraries. The documented API baselines are libgit2 1.1.0 or newer and
+libcurl 7.81.0 or newer. A dedicated
 Ubuntu 22.04 CI job asserts these exact versions before running native package
 integration, including live public HTTPS fetches. A passing job therefore
 verifies the stated minimums; a newer distro package does not independently
 verify the minimum.
 
-Official release archives bundle the non-system shared-library dependencies
-they need, along with license notices. Installed releases do not need the
-development packages used to build Zov. The TLS backend and certificate trust
-configuration still depend on the libraries included for each platform:
+Release archives that include the native package manager bundle the
+non-system shared-library dependencies it needs, along with license notices.
+Installed archives that include it do not need the development packages used
+to build Zov. The TLS backend and certificate trust configuration still
+depend on the libraries included for each platform:
 
 - **Windows:** the release build uses libgit2's WinHTTP backend and libcurl's
   WinSSL backend, which use Windows TLS and trust services.
