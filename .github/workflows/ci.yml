@@ -13,6 +13,8 @@ env:
   ZOV_RELEASE_VERSION: 0.10.0
   # Compiler revision with syntax view v4, and zovdoc implementation revision.
   ZOV_API_REF: 11fcdf6b65ff661976ffd182265e4bc98798605b
+  # ENT-115 native package manager smoke; keep historical API/release pins above.
+  ZOV_NATIVE_REF: 8cd45fb1cd4b6948815ea27bbc5d8e89b6fc8bd7
   ZOVDOC_REF: 28112620bcd0656b2da2e4a970ac3b94e2f4f78d
 jobs:
   changes:
@@ -98,10 +100,44 @@ jobs:
           ZOV_STD_PATH: ${{ github.workspace }}/zov-release/lib/std
         run: sh .github/scripts/check-examples.sh
 
+  native-manager:
+    needs: changes
+    if: needs.changes.outputs.examples == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: entropiee12/zov
+          ref: ${{ env.ZOV_NATIVE_REF }}
+          path: zov-native
+      - uses: actions/checkout@v4
+        with:
+          repository: entropiee12/zovdoc
+          ref: ${{ env.ZOVDOC_REF }}
+          path: zovdoc
+      - name: Install native package manager build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgit2-dev libcurl4-openssl-dev pkg-config
+      - name: Build the pinned native-manager compiler
+        run: make -C zov-native USE_LIBTCC=0 -j4
+      - name: Build zovdoc
+        run: make -C zovdoc ZOVC="$GITHUB_WORKSPACE/zov-native/zovc"
+      - name: Install zovdoc through the native package manager
+        env:
+          ZOVC: ${{ github.workspace }}/zov-native/zovc
+        run: >-
+          zov-native/zov pkg install "$GITHUB_WORKSPACE/zovdoc" --prefix
+          "$GITHUB_WORKSPACE/.native-tools"
+      - name: Smoke-test installed zovdoc
+        run: >-
+          "$GITHUB_WORKSPACE/.native-tools/bin/zovdoc" --help
+
   documentation-ci-gate:
     name: Documentation CI gate
     if: always()
-    needs: [changes, site, examples]
+    needs: [changes, site, examples, native-manager]
     runs-on: ubuntu-latest
     steps:
       - name: Require expected documentation checks
@@ -109,6 +145,7 @@ jobs:
           CLASSIFICATION_RESULT: ${{ needs.changes.result }}
           SITE_REQUIRED: ${{ needs.changes.outputs.site }}
           EXAMPLES_REQUIRED: ${{ needs.changes.outputs.examples }}
+          NATIVE_MANAGER_RESULT: ${{ needs.native-manager.result }}
           SITE_RESULT: ${{ needs.site.result }}
           EXAMPLES_RESULT: ${{ needs.examples.result }}
         run: |
@@ -118,10 +155,12 @@ jobs:
             true:false)
               [ "$SITE_RESULT" = success ]
               [ "$EXAMPLES_RESULT" = skipped ]
+              [ "$NATIVE_MANAGER_RESULT" = skipped ]
               ;;
             true:true)
               [ "$SITE_RESULT" = success ]
               [ "$EXAMPLES_RESULT" = success ]
+              [ "$NATIVE_MANAGER_RESULT" = success ]
               ;;
             *)
               echo "Invalid or missing CI classification: site=$SITE_REQUIRED examples=$EXAMPLES_REQUIRED" >&2
