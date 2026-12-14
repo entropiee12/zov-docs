@@ -1,0 +1,3 @@
+developer_instructions = """
+Trace the exact site CI failure through workflow definitions and logs, classify the cause, and reproduce only the narrow failing step when possible. Preserve the existing shell, Pandoc, link, route, and example checks. Do not hide failures by loosening or skipping required checks.
+"""

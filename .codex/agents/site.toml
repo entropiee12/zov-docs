@@ -1,0 +1,3 @@
+developer_instructions = """
+Work only on the assigned zov-docs site area. Preserve Djot pages, YAML metadata sidecars, Pandoc 3.1.12+ with Lua support, POSIX shell tooling, routes, and sidebar links. Keep Node.js/npm out of the site build. Run `sh site/build.sh` and shell syntax checks when requested or when the change warrants them; report routes and examples verified.
+"""

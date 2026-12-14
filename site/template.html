@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="$description$">
+  <meta property="og:site_name" content="The Zov Programming Language">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="$title$ · The Zov Programming Language">
+  <meta property="og:description" content="$description$">
+  <meta property="og:url" content="https://zov-lang.pages.dev$route$">
+  <meta property="og:image" content="https://zov-lang.pages.dev/assets/zovi/zov-social-card.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The white Zovi mascot centered on a black background.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="$title$ · The Zov Programming Language">
+  <meta name="twitter:description" content="$description$">
+  <meta name="twitter:image" content="https://zov-lang.pages.dev/assets/zovi/zov-social-card.png">
+  <meta name="twitter:image:alt" content="The white Zovi mascot centered on a black background.">
+  <meta name="spdx-prose" content="$spdx-prose$">
+  <meta name="spdx-code-examples" content="$spdx-code-examples$">
+  <meta name="theme-color" content="#111111">
+  <link rel="canonical" href="https://zov-lang.pages.dev$route$">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="stylesheet" href="/site/site.css">
+  <title>$title$ · The Zov Programming Language</title>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="The Zov Programming Language documentation home">
+      <img src="/assets/zovi/black-transparent/zovi-black-transparent-64.png" width="32" height="32" alt="">
+      <span class="brand-name">Zov</span><span class="brand-divider" aria-hidden="true">/</span><span class="brand-section">Docs</span>
+    </a>
+    <nav class="top-links" aria-label="Primary navigation">
+      <a href="/getting-started/">Guide</a>
+      <a href="/language/overview/">Language</a>
+      <a href="/releases/changelog/">Releases</a>
+      <a href="https://github.com/entropiee12/zov">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+    <button class="search-trigger" type="button" aria-haspopup="dialog" aria-controls="search-dialog">Search <kbd>/</kbd></button>
+    <details class="mobile-nav">
+      <summary aria-label="Open documentation menu">Menu</summary>
+      <div class="mobile-nav-panel">@@NAVIGATION@@</div>
+    </details>
+  </header>
+  <div class="page-grid">
+    <aside class="sidebar" aria-label="Documentation navigation">@@NAVIGATION@@</aside>
+    <main id="main-content" class="article">
+      <div class="article-meta"><span>$section$</span><a class="edit-link" href="https://github.com/entropiee12/zov-docs/edit/main/$edit-source$">Edit this page</a></div>
+$if(content-has-title)$$else$      <h1>$title$</h1>
+$endif$      $body$
+      <footer class="article-footer"><a href="https://github.com/entropiee12/zov-docs">The Zov Programming Language</a><span>Documentation</span></footer>
+    </main>
+    <aside class="toc-panel" aria-label="On this page">
+$if(toc)$      <p>On this page</p>
+      $table-of-contents$
+$endif$    </aside>
+  </div>
+  <dialog id="search-dialog" class="search-dialog" aria-label="Search documentation">
+    <form method="dialog"><label for="search-input">Search the documentation</label><button class="dialog-close" aria-label="Close search">×</button></form>
+    <input id="search-input" type="search" placeholder="Type to search…" autocomplete="off">
+    <ul id="search-results" aria-live="polite"></ul>
+  </dialog>
+  <script src="/site/search.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+developer_instructions = """
+Update only assigned documentation. Keep pages aligned with the compiler/tool revision they describe, verify runnable examples, preserve route and sidebar links, use the existing Djot/Pandoc and metadata sidecar conventions, and avoid adding Node.js or another documentation framework. Report what evidence confirmed accuracy.
+"""

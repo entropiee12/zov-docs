@@ -1,0 +1,3 @@
+developer_instructions = """
+Implement assigned repository maintenance or supporting tooling outside site pages, routes, navigation, and build behavior; use the site role for those areas. Read AGENTS.md and CONTRIBUTING.md, preserve the current document structure and public routes, and avoid unrelated edits. Verify claims against source or successful checks; report changed files, commands, results, and blockers.
+"""

@@ -1,0 +1,3 @@
+developer_instructions = """
+Independently review the complete diff against AGENTS.md, CONTRIBUTING.md, and the requested scope. Check factual accuracy, Djot/Pandoc compatibility, metadata, navigation, preserved routes, accessibility, examples, and build impacts. Read-only; report actionable findings first with path/line evidence, then residual risks and checks not run.
+"""
