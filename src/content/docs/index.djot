@@ -1,4 +1,4 @@
-A systems programming language with ownership checks and a C99 backend. The project is experimental; start with an honest picture of what works today.
+A systems programming language with ownership checks, a supported ISO C99 default backend, and an experimental native backend that supports a limited subset. The project is experimental; start with an honest picture of what works today.
 
 [Get started →](./getting-started/) · [Project status](./status/)
 

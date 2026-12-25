@@ -4,10 +4,8 @@ SPDX-Code-Examples-License-Identifier: BSD-2-Clause
 -->
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://zov-lang.pages.dev/assets/zovi/white-transparent/zovi-white-transparent-128.png">
-    <img src="https://zov-lang.pages.dev/assets/zovi/black-transparent/zovi-black-transparent-128.png" alt="Zovi, the Zov mascot" width="96" />
-  </picture>
+  <img src="https://zov-lang.pages.dev/assets/zovi/black-transparent/zovi-black-transparent-128.png#gh-light-mode-only" alt="Zovi, the Zov mascot" width="96" />
+  <img src="https://zov-lang.pages.dev/assets/zovi/white-transparent/zovi-white-transparent-128.png#gh-dark-mode-only" alt="Zovi, the Zov mascot" width="96" />
 </p>
 
 # Zov documentation
