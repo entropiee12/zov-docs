@@ -8,7 +8,8 @@ Zov is experimental.
 | Language edition | `2026` |
 | Distribution | one `zov` executable — compiler and package manager together |
 | Old command names | compatibility `zovc` command (symlink on POSIX, executable copy on Windows) |
-| Default backend | emits C99; TinyCC or a system C toolchain can compile the output where available |
+| C99 backend | Supported default; TinyCC or a system C toolchain can compile the output where available |
+| Native backend | Experimental and incomplete; supports a limited hosted subset on the targets listed below |
 
 {#compiler-release-targets}
 ## Compiler release targets
@@ -20,7 +21,10 @@ Zov is experimental.
 | Operating system | Architecture | Release archive |
 | --- | --- | --- |
 | Linux | `x86_64` | `zov-linux-x86_64.tar.gz` |
+| Linux | aarch64 (ARM64) | `zov-linux-aarch64.tar.gz` |
+| macOS | `x86_64` (Intel) | `zov-macos-x86_64.tar.gz` |
 | macOS | aarch64 (Apple Silicon) | `zov-macos-aarch64.tar.gz` |
+| Windows | `x86_64` | `zov-windows-x86_64.tar.gz` |
 
 ### Current nightly artifacts
 
