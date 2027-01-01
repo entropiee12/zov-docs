@@ -3,6 +3,12 @@ release has its own page so its notes stay fixed as newer versions land. The
 [language specification](../../language/specification/) describes current
 behavior; these pages record what changed in each release.
 
+{#upcoming}
+## Upcoming release
+
+[Zov 0.11.0](../versions/0-11-0/) introduces experimental native code
+generation, checked byte regions and native package management.
+
 {#release-history}
 ## Stable releases
 

@@ -2,13 +2,13 @@
 # The Zov language specification
 
 **Spec revision:** v0.2 draft (edition 2026)
-**Describes:** compiler 0.10.0
+**Describes:** compiler 0.11.0
 
 {#0-status-and-authority}
 ## 0. Status and authority
 
 This document is a **draft**, not a completed standard. It records the language
-behavior that the 0.10.0 compiler implements today, with references to the
+behavior that the 0.11.0 compiler implements today, with references to the
 regression tests that pin each rule. Until this document reaches 1.0, the
 compiler and its tests remain the source of truth; where this draft and the
 compiler disagree, the compiler wins and the draft must be fixed.
@@ -17,6 +17,30 @@ A normative "may/must" reading applies only to sections marked stable. The
 [Formalization status](#16-formalization-status) section lists what is not yet
 specified. See `docs/production-readiness.md` for how this specification
 relates to the production-ready release gate.
+
+{#release-0110}
+### Changes in 0.11.0
+
+The default backend still emits C99. The experimental `--backend=native`
+option accepts a hosted subset, including scalar `i32` functions, branches
+and direct calls. It uses the system C driver to link. Unsupported constructs
+and freestanding native builds produce diagnostics. The C99 representation
+table below describes the C backend only. Signed overflow equivalence across
+backends remains unspecified. See the [native target matrix](https://github.com/entropiee12/zov/blob/0c25e6e2db6b7556f140ef61151f4b992e7cc07b/docs/native-backend-targets.md).
+
+Hosted programs can use `std::arena::fixed(cap)` or `std::arena::heap()`
+to create a movable `Region`. These are library calls using existing syntax.
+`tryalloc(size, alignment)` reports failure with `false`, including invalid
+alignment or insufficient fixed capacity. Growth can relocate heap storage.
+A view returned by `bytes()` borrows the region. End its last use before
+growing, resetting, moving or freeing the owner. A deferred read extends
+the loan through cleanup. A helper can return a subview borrowed from its
+caller, but a view into a local region cannot escape.
+See the [region fixture](https://github.com/entropiee12/zov/blob/0c25e6e2db6b7556f140ef61151f4b992e7cc07b/tests/69_region.zov).
+
+Borrow checking now tracks more aliases through slices, reborrows and
+aggregates. Code that mutates backing storage while a derived view remains
+live can fail to compile even if an earlier compiler accepted it.
 
 {#1-lexical-structure}
 ## 1. Lexical structure
@@ -143,7 +167,7 @@ test "descriptive name" { assert(...); };
 {#7-ownership-and-borrows-normative-rules}
 ## 7. Ownership and borrows (normative rules)
 
-The prose reference lives in [`docs/ownership.md`](https://github.com/entropiee12/zov/blob/v0.10.0/docs/ownership.md); this section
+The prose reference lives in [`docs/ownership.md`](https://github.com/entropiee12/zov/blob/0c25e6e2db6b7556f140ef61151f4b992e7cc07b/docs/ownership.md); this section
 states the rules as the specification version pins them. Every rule carries
 the diagnostic that enforces it and the negative test that pins it. Rule
 prefixes: OWN = ownership/borrow checking.
@@ -220,7 +244,7 @@ checker enforces):
 ## 8. Representation and ABI
 
 Zov values lower to C99 types deterministically. This section records the
-mapping the 0.10.0 backend emits; it is the first draft of the ABI contract
+mapping the 0.11.0 backend emits; it is the first draft of the ABI contract
 the production-readiness gate requires.
 
 | Zov type | C99 representation | Notes |
@@ -305,7 +329,7 @@ tested by `tests/23_eval_order.zov` and `tests/15_capstone_interpreter.zov`:
   kernel-provided primitives documented in `runtime/README.md`
   (currently `memcmp`; `zov_panic` is the platform hook).
 - Panics print `error[Ecode]` with source location and exit 101.
-- **Concurrency: none.** Zov 0.10.0 has no threads, no atomics, no locks,
+- **Concurrency: none.** Zov 0.11.0 has no threads, no atomics, no locks,
   and no async; a program is single-threaded. `std::proc::run` starts an
   external OS process and returns its exit code — process spawning, not
   in-language concurrency. A concurrency design is not part of this
@@ -334,9 +358,9 @@ tested by `tests/23_eval_order.zov` and `tests/15_capstone_interpreter.zov`:
 
 - Ownership rules: [Ownership and borrowing](../ownership/)
 - Standard library modules: [Standard library](../standard-library/)
-- Package model: [`docs/packages.md`](https://github.com/entropiee12/zov/blob/v0.10.0/docs/packages.md)
-- Syntax tooling protocol: [`docs/syntax-view.md`](https://github.com/entropiee12/zov/blob/v0.10.0/docs/syntax-view.md)
-- Regression corpus: [`tests/`](https://github.com/entropiee12/zov/tree/v0.10.0/tests) (positive) and [`tests/neg/`](https://github.com/entropiee12/zov/tree/v0.10.0/tests/neg) (rejected)
+- Package model: [`docs/packages.md`](https://github.com/entropiee12/zov/blob/0c25e6e2db6b7556f140ef61151f4b992e7cc07b/docs/packages.md)
+- Syntax tooling protocol: [`docs/syntax-view.md`](https://github.com/entropiee12/zov/blob/0c25e6e2db6b7556f140ef61151f4b992e7cc07b/docs/syntax-view.md)
+- Regression corpus: [`tests/`](https://github.com/entropiee12/zov/tree/0c25e6e2db6b7556f140ef61151f4b992e7cc07b/tests) (positive) and [`tests/neg/`](https://github.com/entropiee12/zov/tree/0c25e6e2db6b7556f140ef61151f4b992e7cc07b/tests/neg) (rejected)
 
 {#14-grammar-ebnf}
 ## 14. Grammar (EBNF)

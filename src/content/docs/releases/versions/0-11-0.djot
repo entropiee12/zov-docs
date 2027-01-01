@@ -1,0 +1,586 @@
+{#zov-0110}
+## Zov 0.11.0 — in preparation
+
+[Language specification](../../../language/specification/#release-0110) ·
+[Compare with 0.10.0](https://github.com/entropiee12/zov/compare/v0.10.0...0c25e6e2db6b7556f140ef61151f4b992e7cc07b)
+
+### Compiler and language
+
+- Try `--backend=native` on supported hosted programs. The compiler writes
+  a relocatable object and uses the system C driver for linking. C99 remains
+  the default and supports the wider language, including freestanding builds.
+- The optimizer can eliminate storage for local arrays that do not escape
+  and simplify copies when it can prove the bounds. Other cases retain the
+  ordinary implementation.
+- Use `arena::fixed(cap)` for bounded scratch storage or `arena::heap()`
+  for a growing buffer. Check the result of `tryalloc` before reading the
+  new bytes. Both storage policies expose the same borrowed view.
+
+### Compatibility and migration
+
+- Review borrow errors involving slices, nested aggregates and deferred
+  reads. Finish using derived views before modifying their backing owner.
+- Source builds of the native package manager require pkg-config or pkgconf,
+  libgit2 and libcurl development files. See the [toolchain requirements](../../../toolchain/#native-package-manager-build-and-runtime-requirements).
+  Fetch remote dependencies before building offline.
+- The CLI dispatches `zov fmt`, `zov lint` and `zov doc` to separate tools.
+  Install the corresponding tool before using its command.
+
+### Validation
+
+The [master CI run](https://github.com/entropiee12/zov/actions/runs/52229463253)
+passed before the version bump. Release builds and archive checks are pending.
+
+### Commit inventory
+
+The following comparison covers the compiler through
+[`0c25e6e2`](https://github.com/entropiee12/zov/commit/0c25e6e2db6b7556f140ef61151f4b992e7cc07b).
+
+| Commit | Subject |
+| --- | --- |
+| [`2c800081843c5dd2eb283f15820d5f58adaff686`](https://github.com/entropiee12/zov/commit/2c800081843c5dd2eb283f15820d5f58adaff686) | Emit a single parenthesis group around C control-flow conditions |
+| [`6ae2938b82d6ac85c384b77abe57ee7553a11ae3`](https://github.com/entropiee12/zov/commit/6ae2938b82d6ac85c384b77abe57ee7553a11ae3) | Sync E0515 tests with portable fixtures, security policy and release checks |
+| [`970705f42d2be3809f4d0e62ddde750253ad6eab`](https://github.com/entropiee12/zov/commit/970705f42d2be3809f4d0e62ddde750253ad6eab) | Bring the language spec and grammar checker into the E0515 test branch |
+| [`b4c5d5492cda384f43083b47823301abcfa68116`](https://github.com/entropiee12/zov/commit/b4c5d5492cda384f43083b47823301abcfa68116) | Sync the E0515 test branch with simplified readiness instructions |
+| [`6e35a4a0026b485acb70b418ee297bdebdce3786`](https://github.com/entropiee12/zov/commit/6e35a4a0026b485acb70b418ee297bdebdce3786) | Sync license attribution with the language spec and contributor guidance |
+| [`709e49455724a7723c8682d69abca894dead7751`](https://github.com/entropiee12/zov/commit/709e49455724a7723c8682d69abca894dead7751) | Merge pull request \#15 from entropiee12/test/defer-conflict-e0515 |
+| [`4baed4a2cc70ad26b94dc3c82a9f70a84940fee2`](https://github.com/entropiee12/zov/commit/4baed4a2cc70ad26b94dc3c82a9f70a84940fee2) | Merge the E0515 regression and ownership clarification into license attribution |
+| [`ae92fae829ac89fbb3040828f11ac8bd1c28a7e1`](https://github.com/entropiee12/zov/commit/ae92fae829ac89fbb3040828f11ac8bd1c28a7e1) | Merge pull request \#19 from entropiee12/docs/ent-35-native-architecture |
+| [`ededd66dfdbc3772bcd08fd5ecf8a2c657b49453`](https://github.com/entropiee12/zov/commit/ededd66dfdbc3772bcd08fd5ecf8a2c657b49453) | Merge pull request \#17 from entropiee12/docs/license-attribution |
+| [`85520594e2c0cc3c78bbcbd7ac2f2020836141fb`](https://github.com/entropiee12/zov/commit/85520594e2c0cc3c78bbcbd7ac2f2020836141fb) | Merge master into fix/emitted-condition-parens |
+| [`d49dd30954d02f85045da013f24d409e30447751`](https://github.com/entropiee12/zov/commit/d49dd30954d02f85045da013f24d409e30447751) | Register union constructor types and normalize emitted C conditions |
+| [`a6d3facc5576f9650f7d3bbda0ce0edb04c02268`](https://github.com/entropiee12/zov/commit/a6d3facc5576f9650f7d3bbda0ce0edb04c02268) | fix: keep freestanding aggregates free of libc memset |
+| [`fc2eb80c2f63c0f62d8e124c56be865f15c74208`](https://github.com/entropiee12/zov/commit/fc2eb80c2f63c0f62d8e124c56be865f15c74208) | docs: define maintainer releases and thank contributors |
+| [`0d942de5da5b47cb6e0b55d07ed14e851c9731d0`](https://github.com/entropiee12/zov/commit/0d942de5da5b47cb6e0b55d07ed14e851c9731d0) | chore: bump zovc to 0.10.0 |
+| [`2056f151407d323792e522d02700de6c053336f5`](https://github.com/entropiee12/zov/commit/2056f151407d323792e522d02700de6c053336f5) | Add typed scalar native IR and structural verifier |
+| [`557979cf44e765635beed6ad45263d1bf2baf9ca`](https://github.com/entropiee12/zov/commit/557979cf44e765635beed6ad45263d1bf2baf9ca) | Merge pull request \#20 from entropiee12/fix/emitted-condition-parens |
+| [`54d04f1d087dbfaaa34a57782ac1deecd7d247e2`](https://github.com/entropiee12/zov/commit/54d04f1d087dbfaaa34a57782ac1deecd7d247e2) | Merge master into chore/pr-ready-hygiene |
+| [`230ab9a4761d9b58ea10c1dbf5b09036897b879e`](https://github.com/entropiee12/zov/commit/230ab9a4761d9b58ea10c1dbf5b09036897b879e) | Merge pull request \#22 from entropiee12/chore/pr-ready-hygiene |
+| [`b11dfcaa228eb1ebf3a5545d70fa333dc5533fab`](https://github.com/entropiee12/zov/commit/b11dfcaa228eb1ebf3a5545d70fa333dc5533fab) | Pass typed values across native IR blocks |
+| [`f170170c9d3d0e2149806a12bade554c58ebcba8`](https://github.com/entropiee12/zov/commit/f170170c9d3d0e2149806a12bade554c58ebcba8) | Lower checked scalar Zov functions to verified IR |
+| [`c3f55797cba226656ab932038c11754fcc4be4b3`](https://github.com/entropiee12/zov/commit/c3f55797cba226656ab932038c11754fcc4be4b3) | Summarize PR readiness checks as a Markdown table |
+| [`9adc93b01d7380f28a37ec427d90c80b73618407`](https://github.com/entropiee12/zov/commit/9adc93b01d7380f28a37ec427d90c80b73618407) | Exercise valid and invalid native IR in compiler tests |
+| [`7062d6a94adb66f6053135b9375c566cf47fcab9`](https://github.com/entropiee12/zov/commit/7062d6a94adb66f6053135b9375c566cf47fcab9) | Merge pull request \#23 from entropiee12/feat/pr-ready-markdown |
+| [`2efa45053099f71a0b57c8ad229bb4b34dd97d0e`](https://github.com/entropiee12/zov/commit/2efa45053099f71a0b57c8ad229bb4b34dd97d0e) | Merge pull request \#21 from entropiee12/feat/ent-36-native-ir |
+| [`79076ced4f764969816598239e92c2ed72403f95`](https://github.com/entropiee12/zov/commit/79076ced4f764969816598239e92c2ed72403f95) | Merge remote-tracking branch \'origin/master\' into fix/condition-parens-codegen |
+| [`9e530bac24aea31b588e7d32e92e164539c197e2`](https://github.com/entropiee12/zov/commit/9e530bac24aea31b588e7d32e92e164539c197e2) | Merge pull request \#10 from entropiee12/fix/condition-parens-codegen |
+| [`41977b230df26ea1721a9b7248de8e82a7705b85`](https://github.com/entropiee12/zov/commit/41977b230df26ea1721a9b7248de8e82a7705b85) | Update first-party copyright attribution |
+| [`afb63de5bfac6f14b6001ad16dbf1b623741e460`](https://github.com/entropiee12/zov/commit/afb63de5bfac6f14b6001ad16dbf1b623741e460) | Merge pull request \#24 from entropiee12/chore/entropiee-contributors |
+| [`cfd59e9278fc56b8e8b0c89645388c606178724c`](https://github.com/entropiee12/zov/commit/cfd59e9278fc56b8e8b0c89645388c606178724c) | Propose deterministic ownership and automatic cleanup |
+| [`1e1f04efedf0b97cf13bdc0618e9fb01ac900e77`](https://github.com/entropiee12/zov/commit/1e1f04efedf0b97cf13bdc0618e9fb01ac900e77) | Specify custom destructor receiver and defer ordering |
+| [`1a0b51ee4c66db21a0c8dae5d5c2b0ad3bf6ca11`](https://github.com/entropiee12/zov/commit/1a0b51ee4c66db21a0c8dae5d5c2b0ad3bf6ca11) | Define automatic memory boundaries for raw allocation and FFI |
+| [`e6eebe955f298b198150354e07e321ffbbad7729`](https://github.com/entropiee12/zov/commit/e6eebe955f298b198150354e07e321ffbbad7729) | Merge pull request \#25 from entropiee12/docs/ent-49-automatic-memory |
+| [`be52ba07d62794443a5c55b506d4a15591c42d52`](https://github.com/entropiee12/zov/commit/be52ba07d62794443a5c55b506d4a15591c42d52) | docs: use a committed circular contributor avatar |
+| [`1237a3924283e46105cf2f2dd6f050a0434215b2`](https://github.com/entropiee12/zov/commit/1237a3924283e46105cf2f2dd6f050a0434215b2) | Merge pull request \#27 from entropiee12/docs/contributor-avatars |
+| [`76195a635d4a9a0153ef753a2388d321ef7ab52e`](https://github.com/entropiee12/zov/commit/76195a635d4a9a0153ef753a2388d321ef7ab52e) | feat: add ARM64 Linux and Intel macOS release targets |
+| [`fc3e9d15987f46fe0b2f630c03f21ad68eef8e46`](https://github.com/entropiee12/zov/commit/fc3e9d15987f46fe0b2f630c03f21ad68eef8e46) | fix: include TinyCC runtime in Linux release archives |
+| [`ec7a6cabfdbe8141e7783cca56251f8d468c5213`](https://github.com/entropiee12/zov/commit/ec7a6cabfdbe8141e7783cca56251f8d468c5213) | fix: use red-zone flags only on x86_64 test hosts |
+| [`2abb92dacebf9cdf08a0e4ffb3ba5358f7f97ce5`](https://github.com/entropiee12/zov/commit/2abb92dacebf9cdf08a0e4ffb3ba5358f7f97ce5) | Merge pull request \#28 from entropiee12/feat/ent-60-release-targets |
+| [`5763792dbf70b5d90b9a3d4e52ac4f54f5f6b13d`](https://github.com/entropiee12/zov/commit/5763792dbf70b5d90b9a3d4e52ac4f54f5f6b13d) | ENT-50: Emit cleanup for proven hosted String owners (\#26) |
+| [`a5e052303a9055da6905de8fdb702475c40de9f0`](https://github.com/entropiee12/zov/commit/a5e052303a9055da6905de8fdb702475c40de9f0) | Document component-specific licensing boundaries |
+| [`341ea54a0e2a557d9dba8c4bab20831da3b633f5`](https://github.com/entropiee12/zov/commit/341ea54a0e2a557d9dba8c4bab20831da3b633f5) | Document canonical license text directory |
+| [`1fbc9f9b78a39f850f4c7c76ecd5758c8539272c`](https://github.com/entropiee12/zov/commit/1fbc9f9b78a39f850f4c7c76ecd5758c8539272c) | Add canonical BSD-2-Clause license text |
+| [`eeea7bce4c3095f44b7c787bf0c718d8e536a559`](https://github.com/entropiee12/zov/commit/eeea7bce4c3095f44b7c787bf0c718d8e536a559) | Add canonical GPL-3.0-only license text |
+| [`7c360f46cc2f6beee2f3309b5a4b6ef1b7493ad9`](https://github.com/entropiee12/zov/commit/7c360f46cc2f6beee2f3309b5a4b6ef1b7493ad9) | Clarify compiler and generated program license boundaries |
+| [`fcdfc6e7d8d245a2494113b4eda9210913337dac`](https://github.com/entropiee12/zov/commit/fcdfc6e7d8d245a2494113b4eda9210913337dac) | Update release license packaging in Makefile |
+| [`47e1f296871611cbc890026224bb1fcf17e3d96f`](https://github.com/entropiee12/zov/commit/47e1f296871611cbc890026224bb1fcf17e3d96f) | Clarify component boundaries in LICENSING.md |
+| [`eb65967eac90880c796564277e086fb4aa711b48`](https://github.com/entropiee12/zov/commit/eb65967eac90880c796564277e086fb4aa711b48) | Correct license references in docs/licensing.md |
+| [`144d96618178871a04e92cea706ad088f99fddc7`](https://github.com/entropiee12/zov/commit/144d96618178871a04e92cea706ad088f99fddc7) | Clarify license notices in LICENSES/README.md |
+| [`d4b262c611ae3fa0a5b8ae722f3b6765470a892a`](https://github.com/entropiee12/zov/commit/d4b262c611ae3fa0a5b8ae722f3b6765470a892a) | Add CC-BY-4.0 license notice |
+| [`7a7131b242ea3dee701ad148618f78d2d7772a0d`](https://github.com/entropiee12/zov/commit/7a7131b242ea3dee701ad148618f78d2d7772a0d) | Mark src/ast.c as GPL-3.0-only |
+| [`24e0f0d253401489832c479e51ab673b15399168`](https://github.com/entropiee12/zov/commit/24e0f0d253401489832c479e51ab673b15399168) | Mark src/borrow.c as GPL-3.0-only |
+| [`bd16f3104f517a52b3b464e43d736bc61f343627`](https://github.com/entropiee12/zov/commit/bd16f3104f517a52b3b464e43d736bc61f343627) | Mark src/cimport.c as GPL-3.0-only |
+| [`52df5c064f8e65ba7fb3329e0f71ee223674150f`](https://github.com/entropiee12/zov/commit/52df5c064f8e65ba7fb3329e0f71ee223674150f) | Mark src/codegen.c as GPL-3.0-only |
+| [`06d75faca4072b21cd7bf92a4904b46220aa8de4`](https://github.com/entropiee12/zov/commit/06d75faca4072b21cd7bf92a4904b46220aa8de4) | Mark src/diag.c as GPL-3.0-only |
+| [`0dec468fde7f8b317c2746a855120ec5e893235d`](https://github.com/entropiee12/zov/commit/0dec468fde7f8b317c2746a855120ec5e893235d) | Mark src/driver.c as GPL-3.0-only |
+| [`12a7597a1fc6787ca7e02a49f3de8f6b7543cdfe`](https://github.com/entropiee12/zov/commit/12a7597a1fc6787ca7e02a49f3de8f6b7543cdfe) | Mark src/frontend.c as GPL-3.0-only |
+| [`3decfe97825f98d80b131a4316df1e856e1dac3c`](https://github.com/entropiee12/zov/commit/3decfe97825f98d80b131a4316df1e856e1dac3c) | Mark src/lexer.c as GPL-3.0-only |
+| [`71b2450018eb454267d90060e1fdbc2f26ee8cf3`](https://github.com/entropiee12/zov/commit/71b2450018eb454267d90060e1fdbc2f26ee8cf3) | Mark src/main.c as GPL-3.0-only |
+| [`85180bae6de69b1173f509291e4baae1d65c38e7`](https://github.com/entropiee12/zov/commit/85180bae6de69b1173f509291e4baae1d65c38e7) | Mark src/modules.c as GPL-3.0-only |
+| [`0821e7739449ace01c45608756f39fd06a51584f`](https://github.com/entropiee12/zov/commit/0821e7739449ace01c45608756f39fd06a51584f) | Mark src/native_ir.c as GPL-3.0-only |
+| [`00bd6354f0a0386b29ecd6ced00be57515f34c9d`](https://github.com/entropiee12/zov/commit/00bd6354f0a0386b29ecd6ced00be57515f34c9d) | Mark src/native_lower.c as GPL-3.0-only |
+| [`9e28380eadc7b0503cbe4244541379c9cf5a484e`](https://github.com/entropiee12/zov/commit/9e28380eadc7b0503cbe4244541379c9cf5a484e) | Mark src/parser.c as GPL-3.0-only |
+| [`7ae7a2bbedb95d978da799e5ee7d168f107e415b`](https://github.com/entropiee12/zov/commit/7ae7a2bbedb95d978da799e5ee7d168f107e415b) | Mark src/pkg.c as GPL-3.0-only |
+| [`7d034fed290f88b2bba2c069602603626afb4064`](https://github.com/entropiee12/zov/commit/7d034fed290f88b2bba2c069602603626afb4064) | Mark src/sema.c as GPL-3.0-only |
+| [`80e1cf06adf9e2d85ad4cb9e6a2fbaa49316d612`](https://github.com/entropiee12/zov/commit/80e1cf06adf9e2d85ad4cb9e6a2fbaa49316d612) | Mark include/ast.h as GPL-3.0-only |
+| [`9720658739411b62e28dd05df4887e100feb1fb5`](https://github.com/entropiee12/zov/commit/9720658739411b62e28dd05df4887e100feb1fb5) | Mark include/borrow.h as GPL-3.0-only |
+| [`85b9036c837eeb8ae8a3843aa9ddc07c2ae4b2c1`](https://github.com/entropiee12/zov/commit/85b9036c837eeb8ae8a3843aa9ddc07c2ae4b2c1) | Mark include/cimport.h as GPL-3.0-only |
+| [`d4712428df4cab3e4f62abd7010a86ca3c1e022d`](https://github.com/entropiee12/zov/commit/d4712428df4cab3e4f62abd7010a86ca3c1e022d) | Mark include/codegen.h as GPL-3.0-only |
+| [`9ad3ebccaf4d6b27556af04a95516bc61c60b44b`](https://github.com/entropiee12/zov/commit/9ad3ebccaf4d6b27556af04a95516bc61c60b44b) | Mark include/common.h as GPL-3.0-only |
+| [`04534ec44691fa81da942cee9c2a2b999baeb548`](https://github.com/entropiee12/zov/commit/04534ec44691fa81da942cee9c2a2b999baeb548) | Mark include/diag.h as GPL-3.0-only |
+| [`4e318dec1e68f7f32de599fc8eed654d02cd8255`](https://github.com/entropiee12/zov/commit/4e318dec1e68f7f32de599fc8eed654d02cd8255) | Mark include/driver.h as GPL-3.0-only |
+| [`eaaf318ce32ae11042aa7950ee542e9b3439fa0b`](https://github.com/entropiee12/zov/commit/eaaf318ce32ae11042aa7950ee542e9b3439fa0b) | Mark include/frontend.h as GPL-3.0-only |
+| [`1997b4e5d9c9671ac493ad8c203a06aa5eb1885b`](https://github.com/entropiee12/zov/commit/1997b4e5d9c9671ac493ad8c203a06aa5eb1885b) | Mark include/modules.h as GPL-3.0-only |
+| [`c084494e7881cc95159645766437363f483caf42`](https://github.com/entropiee12/zov/commit/c084494e7881cc95159645766437363f483caf42) | Mark include/native_ir.h as GPL-3.0-only |
+| [`d398f01d3d44c2f256e34311275a0058cd91c993`](https://github.com/entropiee12/zov/commit/d398f01d3d44c2f256e34311275a0058cd91c993) | Mark include/native_lower.h as GPL-3.0-only |
+| [`80382f8f32a27c3a9b35f7a027904c94cb3cd7c8`](https://github.com/entropiee12/zov/commit/80382f8f32a27c3a9b35f7a027904c94cb3cd7c8) | Mark include/parser.h as GPL-3.0-only |
+| [`e91bbe2f2d1d0386b8e3d1b2276cf90faa94a617`](https://github.com/entropiee12/zov/commit/e91bbe2f2d1d0386b8e3d1b2276cf90faa94a617) | Mark include/pkg.h as GPL-3.0-only |
+| [`266c23f4701aa90c7c2497aeaa508dc8545c4c47`](https://github.com/entropiee12/zov/commit/266c23f4701aa90c7c2497aeaa508dc8545c4c47) | Mark include/sema.h as GPL-3.0-only |
+| [`581c94b3b099c38bd4eca32c9d16d5e87782c2b0`](https://github.com/entropiee12/zov/commit/581c94b3b099c38bd4eca32c9d16d5e87782c2b0) | Mark include/token.h as GPL-3.0-only |
+| [`70a0d99a6225f21e22b56a5ca517e9d4378a3fad`](https://github.com/entropiee12/zov/commit/70a0d99a6225f21e22b56a5ca517e9d4378a3fad) | Clarify SPDX licensing in LICENSING.md |
+| [`8e26a62d7903a9027b39025b261665b48dc9f58e`](https://github.com/entropiee12/zov/commit/8e26a62d7903a9027b39025b261665b48dc9f58e) | Clarify SPDX licensing in docs/licensing.md |
+| [`4143b34f1fb1acf70c7a2d4cdd1e121c8136102f`](https://github.com/entropiee12/zov/commit/4143b34f1fb1acf70c7a2d4cdd1e121c8136102f) | Fix license packaging recipe line breaks |
+| [`49872368c7f0256e52e391f1932db7294ae7ef3f`](https://github.com/entropiee12/zov/commit/49872368c7f0256e52e391f1932db7294ae7ef3f) | Merge pull request \#31 from entropiee12/docs/component-licensing |
+| [`fddb5ff8af61a54cc35257614af7c8a1d78c1bbe`](https://github.com/entropiee12/zov/commit/fddb5ff8af61a54cc35257614af7c8a1d78c1bbe) | Use Zov names for package locks, cache and tooling (\#32) |
+| [`7f5a0a4a6b2cdc9c7a334df93cb9752d4f0bb134`](https://github.com/entropiee12/zov/commit/7f5a0a4a6b2cdc9c7a334df93cb9752d4f0bb134) | Add Windows support with MinGW-w64 (\#30) |
+| [`7544cfdf54e14731ff1a0507ff7bf972c5665f4f`](https://github.com/entropiee12/zov/commit/7544cfdf54e14731ff1a0507ff7bf972c5665f4f) | chore: remove temporary package diagnostics (\#33) |
+| [`7cb2ba36acbf5599054377459f2da3e77ac5c31d`](https://github.com/entropiee12/zov/commit/7cb2ba36acbf5599054377459f2da3e77ac5c31d) | feat: add BSD portability groundwork for FreeBSD, NetBSD, and OpenBSD (\#34) |
+| [`5b1b65bc41b0a6798d3383f76ef59579dd770d72`](https://github.com/entropiee12/zov/commit/5b1b65bc41b0a6798d3383f76ef59579dd770d72) | Require pinned zovfmt in PR readiness |
+| [`9edfe5f7f084e663f4fdf689aa606ab4ea0b72ff`](https://github.com/entropiee12/zov/commit/9edfe5f7f084e663f4fdf689aa606ab4ea0b72ff) | Format the standard library during PR readiness |
+| [`5134084768229feb2de867049a575e624e775815`](https://github.com/entropiee12/zov/commit/5134084768229feb2de867049a575e624e775815) | fix: use sshfs sync for the FreeBSD CI VM (\#36) |
+| [`d5ca0421e6475125c01eced68e59c7b22329080b`](https://github.com/entropiee12/zov/commit/d5ca0421e6475125c01eced68e59c7b22329080b) | Merge pull request \#35 from entropiee12/codex/require-zovfmt |
+| [`6ac4e61b20267694425297e3222492f39d0bdb38`](https://github.com/entropiee12/zov/commit/6ac4e61b20267694425297e3222492f39d0bdb38) | fix: run the FreeBSD CI VM on the Intel macOS runner (\#37) |
+| [`990ba75e70a661982bcc9b9c466a7b3463d38fb9`](https://github.com/entropiee12/zov/commit/990ba75e70a661982bcc9b9c466a7b3463d38fb9) | ENT-62: Mount the FreeBSD CI workspace with sshfs (\#38) |
+| [`6b9fa6cfb094d95a2bf6f25b618f6b9d48ed73d4`](https://github.com/entropiee12/zov/commit/6b9fa6cfb094d95a2bf6f25b618f6b9d48ed73d4) | ENT-62: Dump the cimport view of stdlib.h in the FreeBSD job (\#39) |
+| [`a09484fdcda0c7bcfaf7c55cf52961e02990655e`](https://github.com/entropiee12/zov/commit/a09484fdcda0c7bcfaf7c55cf52961e02990655e) | Add compiler formatting and static analysis checks (\#40) |
+| [`350c20a0c78dfa5271c5cd80808171db300177b6`](https://github.com/entropiee12/zov/commit/350c20a0c78dfa5271c5cd80808171db300177b6) | ENT-62: Repair the FreeBSD cimport diagnostic upload (\#42) |
+| [`4aec2cb8138fe56e798e2cac74001626842d1a47`](https://github.com/entropiee12/zov/commit/4aec2cb8138fe56e798e2cac74001626842d1a47) | ENT-62: Recognize the C11 _Noreturn keyword in the cimport parser (\#43) |
+| [`41167a4a0350d80c51d8271f2b7a959f7eda285c`](https://github.com/entropiee12/zov/commit/41167a4a0350d80c51d8271f2b7a959f7eda285c) | ENT-62: Point the FreeBSD CI guest\'s make at gmake (\#44) |
+| [`da5ab87ef1649207d1c591aad24b624d6a79ee9e`](https://github.com/entropiee12/zov/commit/da5ab87ef1649207d1c591aad24b624d6a79ee9e) | fix: implement zov_usleep with POSIX nanosleep instead of usleep (\#45) |
+| [`d0f30cd65d155c1d5cc1fad9bd2ca1e8b92e93a4`](https://github.com/entropiee12/zov/commit/d0f30cd65d155c1d5cc1fad9bd2ca1e8b92e93a4) | feat: accept the BSD release targets in the install check (\#46) |
+| [`994d86cfe26edf5934db8cd8c4c56e1987fc4ece`](https://github.com/entropiee12/zov/commit/994d86cfe26edf5934db8cd8c4c56e1987fc4ece) | ENT-62: Upload the FreeBSD dist archive for nightly publishing (\#47) |
+| [`d601283a4fe8d967bf4ed5926d94b8929167b6a5`](https://github.com/entropiee12/zov/commit/d601283a4fe8d967bf4ed5926d94b8929167b6a5) | Run the FreeBSD build on scheduled nightlies (\#48) |
+| [`b7805842b5adfdd71b1b05b9756e2be9c3393d57`](https://github.com/entropiee12/zov/commit/b7805842b5adfdd71b1b05b9756e2be9c3393d57) | Run Uncrustify, zovfmt, and Cppcheck in CI (\#49) |
+| [`69018924122e349ca56fc0226fb6cec6089a6f13`](https://github.com/entropiee12/zov/commit/69018924122e349ca56fc0226fb6cec6089a6f13) | ENT-37: Emit x86-64 scalar operations, branches and direct calls (\#29) |
+| [`f969025cca53f1de564cb9aa98f3c39bf42d3a16`](https://github.com/entropiee12/zov/commit/f969025cca53f1de564cb9aa98f3c39bf42d3a16) | ENT-38: Add native external C calls and ELF relocations |
+| [`a9f273a176cb7b636d275d347ead480304930bea`](https://github.com/entropiee12/zov/commit/a9f273a176cb7b636d275d347ead480304930bea) | Apply Uncrustify and zovfmt formatting |
+| [`75c761a0c7567a76dc3d90f843429d238c10a0f7`](https://github.com/entropiee12/zov/commit/75c761a0c7567a76dc3d90f843429d238c10a0f7) | Avoid integer pointer sentinel in sema module walk |
+| [`fed3a8f944cf737a3b2b4b4a48e5357a015d3928`](https://github.com/entropiee12/zov/commit/fed3a8f944cf737a3b2b4b4a48e5357a015d3928) | Guard missing generic struct after diagnostic |
+| [`b2b1da213a6bf68f18e27dc86c8cd80f0375ffbb`](https://github.com/entropiee12/zov/commit/b2b1da213a6bf68f18e27dc86c8cd80f0375ffbb) | Bound Windows runtime test execution |
+| [`2ca1fc0ed45ba38508fc2999e611d3fc1a148b19`](https://github.com/entropiee12/zov/commit/2ca1fc0ed45ba38508fc2999e611d3fc1a148b19) | Speed up Windows CI setup |
+| [`311d7209aacc05b3f461e44367ce08a8083e38b3`](https://github.com/entropiee12/zov/commit/311d7209aacc05b3f461e44367ce08a8083e38b3) | Add native Windows installer and fast PR check |
+| [`d0a23d09639cd42b9cf8ac63bf0560ea6311f7f1`](https://github.com/entropiee12/zov/commit/d0a23d09639cd42b9cf8ac63bf0560ea6311f7f1) | Fix Windows installer smoke test PATH |
+| [`406f2909aeb3d4972bbe03ddc8bf84074009c104`](https://github.com/entropiee12/zov/commit/406f2909aeb3d4972bbe03ddc8bf84074009c104) | Run full Windows suite nightly |
+| [`e44668e41d787df354c38a96cbec45f3f599d589`](https://github.com/entropiee12/zov/commit/e44668e41d787df354c38a96cbec45f3f599d589) | Merge pull request \#50 from entropiee12/feat/ent-38-elf |
+| [`0ca02de6a255fe1c5d42654357ddfd2b7f004d7c`](https://github.com/entropiee12/zov/commit/0ca02de6a255fe1c5d42654357ddfd2b7f004d7c) | ENT-39: Add AArch64 and Mach-O native targets |
+| [`2cf4f55c127897033d9be7711877f86ed2e20db9`](https://github.com/entropiee12/zov/commit/2cf4f55c127897033d9be7711877f86ed2e20db9) | Fix corrupted test runner on ENT-39 |
+| [`7737ccdaadf3d53e35fa890180abd2f8772187f6`](https://github.com/entropiee12/zov/commit/7737ccdaadf3d53e35fa890180abd2f8772187f6) | Accept Apple ARM64 relocation names in test |
+| [`330fa3f8b77110a3137685423513e711b2ebaa94`](https://github.com/entropiee12/zov/commit/330fa3f8b77110a3137685423513e711b2ebaa94) | Match Apple otool relocation labels |
+| [`09af4d3e946851cc8714a35913a2778e0fbd7985`](https://github.com/entropiee12/zov/commit/09af4d3e946851cc8714a35913a2778e0fbd7985) | Report Mach-O execution status on failure |
+| [`4a4f0528c41b16c9b1d61de6190ab71ba19e652b`](https://github.com/entropiee12/zov/commit/4a4f0528c41b16c9b1d61de6190ab71ba19e652b) | Print Intel Mach-O disassembly when execution fails |
+| [`6c9a3cca5ba58a7cd04931561c826e817fbae1d1`](https://github.com/entropiee12/zov/commit/6c9a3cca5ba58a7cd04931561c826e817fbae1d1) | Print Mach-O x86 relocation metadata during CI |
+| [`1a376e717b8327a6a9cf3258a6cf01a9466cf78f`](https://github.com/entropiee12/zov/commit/1a376e717b8327a6a9cf3258a6cf01a9466cf78f) | Add Mach-O dynamic symbol table metadata |
+| [`a46aadb9f4a65c14f444c5ba464aeed5cd23b4da`](https://github.com/entropiee12/zov/commit/a46aadb9f4a65c14f444c5ba464aeed5cd23b4da) | Keep section relocations out of Mach-O dysymtab arrays |
+| [`abf74bc50532e1b17f8ac77883a402cf3a014e6a`](https://github.com/entropiee12/zov/commit/abf74bc50532e1b17f8ac77883a402cf3a014e6a) | Use Mach-O symbol table without an ELF-style null entry |
+| [`8a95b459d2217ab04d1a36e0bdd043207a5e0773`](https://github.com/entropiee12/zov/commit/8a95b459d2217ab04d1a36e0bdd043207a5e0773) | Use zero implicit addends for x86-64 Mach-O branches |
+| [`89b33b6cb0b049bcdcaaeda0edebc4b67c828b37`](https://github.com/entropiee12/zov/commit/89b33b6cb0b049bcdcaaeda0edebc4b67c828b37) | Record verified native backend target matrix |
+| [`9172735dde42e8f4657101b241b6f8fc6f51b7fa`](https://github.com/entropiee12/zov/commit/9172735dde42e8f4657101b241b6f8fc6f51b7fa) | docs: mark ENT-39 target matrix verified |
+| [`057a6a8a42881bd914cf2645254b4cffd3112443`](https://github.com/entropiee12/zov/commit/057a6a8a42881bd914cf2645254b4cffd3112443) | Merge pull request \#51 from entropiee12/entropiee/ent-39-add-native-aarch64-and-mach-o-support |
+| [`396f397872678b2bcbe529bdbbf2158cd7fb491d`](https://github.com/entropiee12/zov/commit/396f397872678b2bcbe529bdbbf2158cd7fb491d) | ENT-40: Add native debug info and safe optimization (\#52) |
+| [`86a0ae8eda20e5c8e2a8b42310fe983a551889b2`](https://github.com/entropiee12/zov/commit/86a0ae8eda20e5c8e2a8b42310fe983a551889b2) | ENT-41: Qualify native backend against C99 |
+| [`5c70793ae8958c95b732af1be99a659277d8cf81`](https://github.com/entropiee12/zov/commit/5c70793ae8958c95b732af1be99a659277d8cf81) | ENT-42: Add Windows x86_64 native target |
+| [`12e6852a9e07a951f0089ec509696eaa7895bcd4`](https://github.com/entropiee12/zov/commit/12e6852a9e07a951f0089ec509696eaa7895bcd4) | native: qualify scalar std module calls |
+| [`841f7015b349a2082c86d9ba1e295d4e02feb680`](https://github.com/entropiee12/zov/commit/841f7015b349a2082c86d9ba1e295d4e02feb680) | Apply Uncrustify and zovfmt formatting |
+| [`302870606724dd8016826e62929957e1a3ed1839`](https://github.com/entropiee12/zov/commit/302870606724dd8016826e62929957e1a3ed1839) | test: expose pkg add output on failure |
+| [`dffaa8578ce325cc5bde380743d9b2eb1507cf07`](https://github.com/entropiee12/zov/commit/dffaa8578ce325cc5bde380743d9b2eb1507cf07) | docs: clarify native target qualification coverage |
+| [`20dd249acb7065bdbe0a099122d840a317f53a47`](https://github.com/entropiee12/zov/commit/20dd249acb7065bdbe0a099122d840a317f53a47) | Merge pull request \#56 from entropiee12/entropiee/ent-41-stdlib-native-qualification |
+| [`f156e727f1628b78aca5b2d010fee9296390bf59`](https://github.com/entropiee12/zov/commit/f156e727f1628b78aca5b2d010fee9296390bf59) | ENT-43: Inventory stdlib C dependencies and migration boundary (\#55) |
+| [`c4f7e366ed3d2ceae34ae91e9bc5d36e8b71727f`](https://github.com/entropiee12/zov/commit/c4f7e366ed3d2ceae34ae91e9bc5d36e8b71727f) | test: capture allocator contract for ENT-44 |
+| [`24ebf574b953e622e30c2d238330df21df74553a`](https://github.com/entropiee12/zov/commit/24ebf574b953e622e30c2d238330df21df74553a) | fix: restore complete test runner |
+| [`49776ca2d55d1d39b61d9d9fd86b74f387312fe5`](https://github.com/entropiee12/zov/commit/49776ca2d55d1d39b61d9d9fd86b74f387312fe5) | ENT-111: Add report-only CES and POSIX checkers |
+| [`ae576e7b30562e950bb7a5795b005ba8d0a67679`](https://github.com/entropiee12/zov/commit/ae576e7b30562e950bb7a5795b005ba8d0a67679) | ENT-111: Build the compiler with POSIX make and sh |
+| [`7043fa780bc0c47e11e36b1d6939127dfe86d42b`](https://github.com/entropiee12/zov/commit/7043fa780bc0c47e11e36b1d6939127dfe86d42b) | Apply Uncrustify and zovfmt formatting |
+| [`7a53ee76fe5553b6582d23382a0b913aee81c237`](https://github.com/entropiee12/zov/commit/7a53ee76fe5553b6582d23382a0b913aee81c237) | Make BSD recursion and Windows bootstrap tracking incremental |
+| [`4138c851d130d15f96251b128aa1ee54ecae7e37`](https://github.com/entropiee12/zov/commit/4138c851d130d15f96251b128aa1ee54ecae7e37) | Verify release installs against the selected compiler backend |
+| [`415233d580d8cf038fcddd789ab19fa666387577`](https://github.com/entropiee12/zov/commit/415233d580d8cf038fcddd789ab19fa666387577) | refactor: route owned allocations through runtime adapter |
+| [`198a7a02a2177fbda015b4dd335da29cc3c3e7fd`](https://github.com/entropiee12/zov/commit/198a7a02a2177fbda015b4dd335da29cc3c3e7fd) | test: cover allocator adapter failure semantics |
+| [`6bfad370ffa9cbd63e75cc03b3b057601690abfc`](https://github.com/entropiee12/zov/commit/6bfad370ffa9cbd63e75cc03b3b057601690abfc) | ENT-111: Declare POSIX host feature macros before headers (\#59) |
+| [`4fbab0f84fca454beac2cb1730624347cb184d2d`](https://github.com/entropiee12/zov/commit/4fbab0f84fca454beac2cb1730624347cb184d2d) | Merge pull request \#62 from entropiee12/feat/ent-111-ces-checkers |
+| [`57b654b10a1c37d776979b3117c2e91cf38c74dc`](https://github.com/entropiee12/zov/commit/57b654b10a1c37d776979b3117c2e91cf38c74dc) | ENT-111: Report CES findings in the existing PR bot (\#63) |
+| [`282347511e8a5ccae8884d8a76718ddf9a0c4e0b`](https://github.com/entropiee12/zov/commit/282347511e8a5ccae8884d8a76718ddf9a0c4e0b) | ENT-111: Prepare stable branch migration (\#60) |
+| [`ba6b873fbb97639eba8d7c3e853f4864340b107d`](https://github.com/entropiee12/zov/commit/ba6b873fbb97639eba8d7c3e853f4864340b107d) | Expose TinyCC build diagnostics and bound the FreeBSD VM step |
+| [`7108d764e392c9dae14045ceb22430f3b62d221a`](https://github.com/entropiee12/zov/commit/7108d764e392c9dae14045ceb22430f3b62d221a) | fix: preserve distinct field loans from returned views |
+| [`2a07cfc7756271b89b7959430f1a7cc6061956dd`](https://github.com/entropiee12/zov/commit/2a07cfc7756271b89b7959430f1a7cc6061956dd) | ENT-111: Establish Zov Compiler Engineering Standards (\#58) |
+| [`95014a27321074098d70078d38bf819b5e644156`](https://github.com/entropiee12/zov/commit/95014a27321074098d70078d38bf819b5e644156) | Merge remote-tracking branch \'origin/master\' into refactor/ent-111-posix-build |
+| [`3248eb53164df3906477ad49e21faf71e878fb01`](https://github.com/entropiee12/zov/commit/3248eb53164df3906477ad49e21faf71e878fb01) | fix: retain loans across returned reborrows |
+| [`e8eebaba160d67a004feeee946bac431858fd942`](https://github.com/entropiee12/zov/commit/e8eebaba160d67a004feeee946bac431858fd942) | Allow time for the FreeBSD TinyCC build |
+| [`6de20ea00052c058cd0a5abd0d2a6256601c633c`](https://github.com/entropiee12/zov/commit/6de20ea00052c058cd0a5abd0d2a6256601c633c) | fix: reject references escaping parameter storage |
+| [`3d8737cae5fd4cae1748369975531c21e9e46e98`](https://github.com/entropiee12/zov/commit/3d8737cae5fd4cae1748369975531c21e9e46e98) | Apply Uncrustify and zovfmt formatting |
+| [`ad339d8316b96e58d5b0de26c9783fa1cf26b985`](https://github.com/entropiee12/zov/commit/ad339d8316b96e58d5b0de26c9783fa1cf26b985) | fix: track calls returning aliases of mutable refs |
+| [`649a93e8cdfa77e5baf92cef4eeeecc97f331ee0`](https://github.com/entropiee12/zov/commit/649a93e8cdfa77e5baf92cef4eeeecc97f331ee0) | Apply Uncrustify and zovfmt formatting |
+| [`fe398257b66d758f7e34d5e03547da784371f482`](https://github.com/entropiee12/zov/commit/fe398257b66d758f7e34d5e03547da784371f482) | docs: clarify reference escape and reborrow rules |
+| [`cd0a287833c8abd97014fc147f61f16833808f53`](https://github.com/entropiee12/zov/commit/cd0a287833c8abd97014fc147f61f16833808f53) | Apply Uncrustify and zovfmt formatting |
+| [`daffdbb8d6d4137d890618ddc74e269d1f87940c`](https://github.com/entropiee12/zov/commit/daffdbb8d6d4137d890618ddc74e269d1f87940c) | fix: track returned references to view elements |
+| [`30a4ca1f453640979175c5d05ce254f28f8108ea`](https://github.com/entropiee12/zov/commit/30a4ca1f453640979175c5d05ce254f28f8108ea) | fix: reject aliased mutable call arguments |
+| [`454e716ffa50f2f842db9a9402d0ed339415437f`](https://github.com/entropiee12/zov/commit/454e716ffa50f2f842db9a9402d0ed339415437f) | fix: preserve borrow roots through nested calls |
+| [`36ec7addaa45113cc72480dc82072c643c8c26a5`](https://github.com/entropiee12/zov/commit/36ec7addaa45113cc72480dc82072c643c8c26a5) | fix: preserve borrow roots through nested calls |
+| [`3bce8c368dfae5dd40bf612d2c440d88131d5b9e`](https://github.com/entropiee12/zov/commit/3bce8c368dfae5dd40bf612d2c440d88131d5b9e) | fix: preserve borrow roots through nested calls |
+| [`cbf3060287812a56b5b03fc4ae831dd02cf20dcf`](https://github.com/entropiee12/zov/commit/cbf3060287812a56b5b03fc4ae831dd02cf20dcf) | fix: preserve borrow roots through nested calls |
+| [`a4ead68c4886c8b02de3f9acebc6091681e9907b`](https://github.com/entropiee12/zov/commit/a4ead68c4886c8b02de3f9acebc6091681e9907b) | Merge pull request \#61 from entropiee12/refactor/ent-111-posix-build |
+| [`db156af7232e785602a43b51c5f66cb58bd6ce8d`](https://github.com/entropiee12/zov/commit/db156af7232e785602a43b51c5f66cb58bd6ce8d) | fix: preserve borrow roots through nested calls |
+| [`875a2f11a6efb40e88877020cd71549af89d6afb`](https://github.com/entropiee12/zov/commit/875a2f11a6efb40e88877020cd71549af89d6afb) | fix: reject resource release in loops |
+| [`1ea3b034697e7dc3c86dbf4c7dc07569fc82437e`](https://github.com/entropiee12/zov/commit/1ea3b034697e7dc3c86dbf4c7dc07569fc82437e) | fix: reject resource release in loops |
+| [`1bbbfb12564891bac888315744fbcd4ec0e90423`](https://github.com/entropiee12/zov/commit/1bbbfb12564891bac888315744fbcd4ec0e90423) | fix: reject resource release in loops |
+| [`13ca0b6a0acbbb72aaf9235f46e231b69c85b56e`](https://github.com/entropiee12/zov/commit/13ca0b6a0acbbb72aaf9235f46e231b69c85b56e) | fix: reject resource release in loops |
+| [`f2d0d45ac942a3148b62a1d1dfebc874eb98730c`](https://github.com/entropiee12/zov/commit/f2d0d45ac942a3148b62a1d1dfebc874eb98730c) | fix: reject resource release in loops |
+| [`fb468eb4afcaf1ceb2dbb738112b335e71a9b59f`](https://github.com/entropiee12/zov/commit/fb468eb4afcaf1ceb2dbb738112b335e71a9b59f) | fix: reject resource release in loops |
+| [`b1fefccbe7a9d9c0184a4b353072af9b259bdc3e`](https://github.com/entropiee12/zov/commit/b1fefccbe7a9d9c0184a4b353072af9b259bdc3e) | fix: reject resource release in loops |
+| [`acf2413eb5ac1c0e4a39c9e93ee135dea9b77f60`](https://github.com/entropiee12/zov/commit/acf2413eb5ac1c0e4a39c9e93ee135dea9b77f60) | fix: reject resource release in loops |
+| [`10a196a0e2a1cc4cb5c1eb27ad4c3075ae12cfd5`](https://github.com/entropiee12/zov/commit/10a196a0e2a1cc4cb5c1eb27ad4c3075ae12cfd5) | fix: reject resource release in loops |
+| [`729f6d571220e802b296e271612573ce48870649`](https://github.com/entropiee12/zov/commit/729f6d571220e802b296e271612573ce48870649) | ENT-112: Replace root license files with symlinks |
+| [`ed3840bc5e04675603654310c3d597b4b4a4a72c`](https://github.com/entropiee12/zov/commit/ed3840bc5e04675603654310c3d597b4b4a4a72c) | fix: merge loop ownership exit states |
+| [`c84e62422da320592b9e83bf95c5ae3d49f93cda`](https://github.com/entropiee12/zov/commit/c84e62422da320592b9e83bf95c5ae3d49f93cda) | fix: restore complete loop ownership checker |
+| [`584ef9b9acf70dfa377b4c0785a2d4060c7951a7`](https://github.com/entropiee12/zov/commit/584ef9b9acf70dfa377b4c0785a2d4060c7951a7) | fix: merge loop ownership exit states |
+| [`9824576918dd39de82ecb5ac448e42c8e35dce58`](https://github.com/entropiee12/zov/commit/9824576918dd39de82ecb5ac448e42c8e35dce58) | fix: merge loop ownership exit states |
+| [`74be6037ea6460a6a3acc216b83d71add31c31e7`](https://github.com/entropiee12/zov/commit/74be6037ea6460a6a3acc216b83d71add31c31e7) | fix: merge loop ownership exit states |
+| [`e7ae9ac451f6213cd21527cfb6c4aa86d01aa8e4`](https://github.com/entropiee12/zov/commit/e7ae9ac451f6213cd21527cfb6c4aa86d01aa8e4) | fix: merge loop ownership exit states |
+| [`0de26784f898a6344518d0f6a6c6aec428afabba`](https://github.com/entropiee12/zov/commit/0de26784f898a6344518d0f6a6c6aec428afabba) | fix: merge loop ownership exit states |
+| [`248abf65dadf2de41d18c7904b8a84a4a8077ca0`](https://github.com/entropiee12/zov/commit/248abf65dadf2de41d18c7904b8a84a4a8077ca0) | docs: define unchecked FFI ownership contract |
+| [`2bb2d8fd35ac1693901240efcdbed4237496af07`](https://github.com/entropiee12/zov/commit/2bb2d8fd35ac1693901240efcdbed4237496af07) | docs: define unchecked FFI ownership contract |
+| [`73952928dacf8014d049426b322488ea64578133`](https://github.com/entropiee12/zov/commit/73952928dacf8014d049426b322488ea64578133) | fix: reject dropping partially freed owners |
+| [`b66e625ff779e68ab00ca7020a8b02ead4cca769`](https://github.com/entropiee12/zov/commit/b66e625ff779e68ab00ca7020a8b02ead4cca769) | fix: reject dropping partially freed owners |
+| [`eda44e4f38ab914b63614bfe6572bfd64b22e49c`](https://github.com/entropiee12/zov/commit/eda44e4f38ab914b63614bfe6572bfd64b22e49c) | fix: reject dropping partially freed owners |
+| [`3019cd6b39cf183e11e8c3c21e3523a75c0f6040`](https://github.com/entropiee12/zov/commit/3019cd6b39cf183e11e8c3c21e3523a75c0f6040) | fix: reject dropping partially freed owners |
+| [`7bd972d7d60ced056b10ce1f4a9c0954b5da83da`](https://github.com/entropiee12/zov/commit/7bd972d7d60ced056b10ce1f4a9c0954b5da83da) | fix: reject dropping partially freed owners |
+| [`ea0aab8347ec8fc863ef45b808292f3043c287b7`](https://github.com/entropiee12/zov/commit/ea0aab8347ec8fc863ef45b808292f3043c287b7) | Merge pull request \#65 from entropiee12/entropiee/ent-112-replace-root-zov-license-files-with |
+| [`835b5090f547daf7d3cd670093513ba6e8a5b548`](https://github.com/entropiee12/zov/commit/835b5090f547daf7d3cd670093513ba6e8a5b548) | Centralize Zov product version |
+| [`dcc8f637399294e116ddc927ddba283d178aafec`](https://github.com/entropiee12/zov/commit/dcc8f637399294e116ddc927ddba283d178aafec) | Document downstream version constraints |
+| [`571da86082b851639390c3df82f9e31ba1c1249e`](https://github.com/entropiee12/zov/commit/571da86082b851639390c3df82f9e31ba1c1249e) | fix: fail closed on partial-field tracking overflow |
+| [`c1fe1946cffc267852ab75640644870c95b2cc6e`](https://github.com/entropiee12/zov/commit/c1fe1946cffc267852ab75640644870c95b2cc6e) | docs: document partial-field tracking bound |
+| [`49a86e0b561773aeec9bb035ca437058ebad7063`](https://github.com/entropiee12/zov/commit/49a86e0b561773aeec9bb035ca437058ebad7063) | docs: include field overflow regression |
+| [`2d93c6ebeb991cad4eac0fa211f0454177925c13`](https://github.com/entropiee12/zov/commit/2d93c6ebeb991cad4eac0fa211f0454177925c13) | test: expect field tracking overflow rejection |
+| [`59bff48063bdfc1135b2bdad608f9501616d2889`](https://github.com/entropiee12/zov/commit/59bff48063bdfc1135b2bdad608f9501616d2889) | test: cover partial-field tracking overflow |
+| [`c469a1578c1d988aa8a9735f66499f187295da84`](https://github.com/entropiee12/zov/commit/c469a1578c1d988aa8a9735f66499f187295da84) | Restore complete portable test runner |
+| [`de1ddb0ce9e496f2491746b3115ba5ed0e7509e1`](https://github.com/entropiee12/zov/commit/de1ddb0ce9e496f2491746b3115ba5ed0e7509e1) | docs: clarify partial-field tracking bounds |
+| [`e4b41ac0a7ea907ff6c51e217cc151e65a5f6a6d`](https://github.com/entropiee12/zov/commit/e4b41ac0a7ea907ff6c51e217cc151e65a5f6a6d) | docs: include moved-field overflow regression |
+| [`08671eeb6e9287b2d011bf25f9ea59d962d465b4`](https://github.com/entropiee12/zov/commit/08671eeb6e9287b2d011bf25f9ea59d962d465b4) | test: expect moved-field overflow rejection |
+| [`ed8663d8981704e7373d82890554851aca996812`](https://github.com/entropiee12/zov/commit/ed8663d8981704e7373d82890554851aca996812) | test: cover moved-field tracking overflow |
+| [`b46f001e726e65240a36aca9b0696e601655691a`](https://github.com/entropiee12/zov/commit/b46f001e726e65240a36aca9b0696e601655691a) | ENT-111: Refresh dependency and branch migration audit (\#66) |
+| [`850ee84b25cb3f75d5372c9f1777ce0960a72f7c`](https://github.com/entropiee12/zov/commit/850ee84b25cb3f75d5372c9f1777ce0960a72f7c) | fix: reject borrows of partially moved owners |
+| [`1ce75352b7f3eb677412b35f4f3d38a8eddf0ac7`](https://github.com/entropiee12/zov/commit/1ce75352b7f3eb677412b35f4f3d38a8eddf0ac7) | docs: document partial-owner borrow restrictions |
+| [`dcf466a9cb5d54596631643a0c3b08dc02f9e5cc`](https://github.com/entropiee12/zov/commit/dcf466a9cb5d54596631643a0c3b08dc02f9e5cc) | docs: specify partial-owner borrow restrictions |
+| [`9ece0ce260e7c71b64750566e53457f57d9197a8`](https://github.com/entropiee12/zov/commit/9ece0ce260e7c71b64750566e53457f57d9197a8) | test: expect invalid partial-owner borrows |
+| [`1c4866f9b22613c8b354d92502a9be013c90dfe4`](https://github.com/entropiee12/zov/commit/1c4866f9b22613c8b354d92502a9be013c90dfe4) | test: reject unsafe partial-owner borrows |
+| [`021168c391f65be4047f8e4c00333af8e70fafe2`](https://github.com/entropiee12/zov/commit/021168c391f65be4047f8e4c00333af8e70fafe2) | test: reject unsafe partial-owner borrows |
+| [`893317056d587b5e58f769302adc3938e38477ca`](https://github.com/entropiee12/zov/commit/893317056d587b5e58f769302adc3938e38477ca) | Merge pull request \#67 from entropiee12/fix/ent-113-114-centralize-product-version |
+| [`c5cd89e3bd8810b97dab567e89a5fb05d82bff42`](https://github.com/entropiee12/zov/commit/c5cd89e3bd8810b97dab567e89a5fb05d82bff42) | fix: consume arrays released with mem::drop |
+| [`96bf159f1f4f02a30426c72c1d5657701226a1e7`](https://github.com/entropiee12/zov/commit/96bf159f1f4f02a30426c72c1d5657701226a1e7) | docs: document consuming array drop |
+| [`ea7c569e9f831bd92dc9c40275c21306498bbd6e`](https://github.com/entropiee12/zov/commit/ea7c569e9f831bd92dc9c40275c21306498bbd6e) | docs: specify mem::drop consumption |
+| [`212cd8cd86b449fdc894f3e9ce196066b5a1ff3e`](https://github.com/entropiee12/zov/commit/212cd8cd86b449fdc894f3e9ce196066b5a1ff3e) | test: expect array use-after-drop errors |
+| [`563c5ae1dc0662b6b807e472b93865e644d25f0d`](https://github.com/entropiee12/zov/commit/563c5ae1dc0662b6b807e472b93865e644d25f0d) | test: reject reuse after dropping owned arrays |
+| [`ec782d01be1f1f98da718f0409ed3754df7d372d`](https://github.com/entropiee12/zov/commit/ec782d01be1f1f98da718f0409ed3754df7d372d) | test: reject reuse after dropping owned arrays |
+| [`f87078aa760b43a656113fab234d35b1855baaf3`](https://github.com/entropiee12/zov/commit/f87078aa760b43a656113fab234d35b1855baaf3) | fix: respect owner borrows in slice writes |
+| [`c6fd0494980c7aba6d6ebb5d68c676f1caada099`](https://github.com/entropiee12/zov/commit/c6fd0494980c7aba6d6ebb5d68c676f1caada099) | docs: document slice write alias checks |
+| [`9018d1893153b6d4221bc6f1456b65f727452e4f`](https://github.com/entropiee12/zov/commit/9018d1893153b6d4221bc6f1456b65f727452e4f) | docs: include slice writes in alias rule |
+| [`8a753cec403b51fa1f65113999134f309fe9b453`](https://github.com/entropiee12/zov/commit/8a753cec403b51fa1f65113999134f309fe9b453) | test: allow mutation through a unique slice |
+| [`fcc5b13a9f010a2ea5690aca67c72726d66dacf2`](https://github.com/entropiee12/zov/commit/fcc5b13a9f010a2ea5690aca67c72726d66dacf2) | test: expect unique slice mutation output |
+| [`b186377f765d032fe5827980f8dc1e86bc0b0de4`](https://github.com/entropiee12/zov/commit/b186377f765d032fe5827980f8dc1e86bc0b0de4) | test: expect slice mutation alias rejection |
+| [`13882c5c51f9fc7fe3ad17c168890bacb6f57aac`](https://github.com/entropiee12/zov/commit/13882c5c51f9fc7fe3ad17c168890bacb6f57aac) | test: reject slice mutation under owner alias |
+| [`4ac396c6319b676272a7f08621c2538377bed836`](https://github.com/entropiee12/zov/commit/4ac396c6319b676272a7f08621c2538377bed836) | docs: document ownership concurrency limits |
+| [`d523776ffa4e318203828cbedb7afb0d54e45e7d`](https://github.com/entropiee12/zov/commit/d523776ffa4e318203828cbedb7afb0d54e45e7d) | docs: specify unchecked concurrency boundary |
+| [`375d3231307660aeb6bc981579b4623ba0948003`](https://github.com/entropiee12/zov/commit/375d3231307660aeb6bc981579b4623ba0948003) | fix borrow analysis for deeply nested views |
+| [`958b4519e4f217ca0b1c6eb3e2fa290817f44000`](https://github.com/entropiee12/zov/commit/958b4519e4f217ca0b1c6eb3e2fa290817f44000) | test deeply nested reference escape |
+| [`a512593385fd032ff28fb2b08944ad426b7eb7f4`](https://github.com/entropiee12/zov/commit/a512593385fd032ff28fb2b08944ad426b7eb7f4) | test deep view escape rejection |
+| [`716e28c6ef39cfdf6542ce4984a91e491d251e56`](https://github.com/entropiee12/zov/commit/716e28c6ef39cfdf6542ce4984a91e491d251e56) | fail closed on deep ownership type scans |
+| [`b4e30175eb11bbcc24eb0ed13403fb7d534b0cba`](https://github.com/entropiee12/zov/commit/b4e30175eb11bbcc24eb0ed13403fb7d534b0cba) | test deep array destruction tracking |
+| [`d98d7ca00d0ab45c40bc398f767e078051dbe108`](https://github.com/entropiee12/zov/commit/d98d7ca00d0ab45c40bc398f767e078051dbe108) | test deep nested owner moves |
+| [`3a37d471d50526521990b418ab3d44fb51f74fb5`](https://github.com/entropiee12/zov/commit/3a37d471d50526521990b418ab3d44fb51f74fb5) | register deep ownership regressions |
+| [`35bf965158dfb8389258301446957a688af39603`](https://github.com/entropiee12/zov/commit/35bf965158dfb8389258301446957a688af39603) | fail closed on deep reference classification |
+| [`ca5b6d944995f9525ab888126679e8b73ebf2995`](https://github.com/entropiee12/zov/commit/ca5b6d944995f9525ab888126679e8b73ebf2995) | docs: update documentation site URLs (\#71) |
+| [`38c98b942a08901ad85a659ed0edaa695e3035b7`](https://github.com/entropiee12/zov/commit/38c98b942a08901ad85a659ed0edaa695e3035b7) | preserve all holder borrow provenance |
+| [`718695d9d78e0e86944b9a217498ca724bbc3ba9`](https://github.com/entropiee12/zov/commit/718695d9d78e0e86944b9a217498ca724bbc3ba9) | test aggregate copies preserve all loans |
+| [`c2a64006d0e9b696e88037a75ec6e6320d5ad431`](https://github.com/entropiee12/zov/commit/c2a64006d0e9b696e88037a75ec6e6320d5ad431) | register aggregate loan regression |
+| [`204c1506f8765c1d611b345ad2e4d2d6befe3b94`](https://github.com/entropiee12/zov/commit/204c1506f8765c1d611b345ad2e4d2d6befe3b94) | retain owner loans through returned references |
+| [`4b2e429b825cbc61307e0af7b608b828d476602b`](https://github.com/entropiee12/zov/commit/4b2e429b825cbc61307e0af7b608b828d476602b) | test returned reborrow retains owner |
+| [`2e3b9471859477f22f5795c2dadd5e3b04959d61`](https://github.com/entropiee12/zov/commit/2e3b9471859477f22f5795c2dadd5e3b04959d61) | test reference copies retain all origins |
+| [`27dff926a2711f37bb27c55dcf26a50d8f21da84`](https://github.com/entropiee12/zov/commit/27dff926a2711f37bb27c55dcf26a50d8f21da84) | register multi-origin borrow regressions |
+| [`acafb860b7ac0fb8ac30cf0b7542a07695a6c8b3`](https://github.com/entropiee12/zov/commit/acafb860b7ac0fb8ac30cf0b7542a07695a6c8b3) | retain provenance through active reborrows |
+| [`ac937fcd3899525ed180644a491f1baa3e7fb78a`](https://github.com/entropiee12/zov/commit/ac937fcd3899525ed180644a491f1baa3e7fb78a) | correct nested-view fixture location |
+| [`efb6a01ccf0396623c76ef962bb45eda593debb8`](https://github.com/entropiee12/zov/commit/efb6a01ccf0396623c76ef962bb45eda593debb8) | import std io for reference test |
+| [`234abd5b566936fecc5db3770cb155b4edf0cc56`](https://github.com/entropiee12/zov/commit/234abd5b566936fecc5db3770cb155b4edf0cc56) | test explicit reborrow retains owner |
+| [`780182368b1366d8dcc33cc1c9d03a6ce6710595`](https://github.com/entropiee12/zov/commit/780182368b1366d8dcc33cc1c9d03a6ce6710595) | register explicit reborrow regression |
+| [`3158827fd61965ada9aa7f3a9a2bc292549fc3d9`](https://github.com/entropiee12/zov/commit/3158827fd61965ada9aa7f3a9a2bc292549fc3d9) | retain backing owners for indexed view borrows |
+| [`45236df6b2ffd5c212744fd4529cbc1f8abc1bb6`](https://github.com/entropiee12/zov/commit/45236df6b2ffd5c212744fd4529cbc1f8abc1bb6) | test slice element keeps backing owner |
+| [`222a3637554d8cfde4a560cab58514d146e6458f`](https://github.com/entropiee12/zov/commit/222a3637554d8cfde4a560cab58514d146e6458f) | register slice backing owner regression |
+| [`22bea6ef016a0b259f9b1bc1245f3b7f55e23f79`](https://github.com/entropiee12/zov/commit/22bea6ef016a0b259f9b1bc1245f3b7f55e23f79) | inherit source loans in direct reference lets |
+| [`47bb8258f9b0e225d539e0203701c4c8adf0235d`](https://github.com/entropiee12/zov/commit/47bb8258f9b0e225d539e0203701c4c8adf0235d) | correct borrow regression expectations |
+| [`2c954b7da0c796ef60df836b8e8eeed962890800`](https://github.com/entropiee12/zov/commit/2c954b7da0c796ef60df836b8e8eeed962890800) | check slice reborrows against backing aliases |
+| [`3e3d5d1e0e281ef87e2ddefadec1a5a6deb1202d`](https://github.com/entropiee12/zov/commit/3e3d5d1e0e281ef87e2ddefadec1a5a6deb1202d) | test mutable slice element aliasing |
+| [`479e3bddcfb11d8dfb858be3b4c6c82998d7db1d`](https://github.com/entropiee12/zov/commit/479e3bddcfb11d8dfb858be3b4c6c82998d7db1d) | register mutable slice alias regression |
+| [`9b175f36c090e5ec79f55229069035e184f45abf`](https://github.com/entropiee12/zov/commit/9b175f36c090e5ec79f55229069035e184f45abf) | correct explicit reborrow diagnostic |
+| [`a407f334b8f33941a6dc808dd9c3f6fefbf751f6`](https://github.com/entropiee12/zov/commit/a407f334b8f33941a6dc808dd9c3f6fefbf751f6) | Limit backing alias checks to direct views |
+| [`ee4b49ef51a420030afc9d4837d5be7d6277ea76`](https://github.com/entropiee12/zov/commit/ee4b49ef51a420030afc9d4837d5be7d6277ea76) | Clarify slice element borrow limits |
+| [`b026df8778637cdfb5fd3fefb81d959ed051c37d`](https://github.com/entropiee12/zov/commit/b026df8778637cdfb5fd3fefb81d959ed051c37d) | Document slice element borrow checks |
+| [`18ba34e97eb63eea8566d66caa9d76f760bd9ecb`](https://github.com/entropiee12/zov/commit/18ba34e97eb63eea8566d66caa9d76f760bd9ecb) | Clarify slice element borrow limits |
+| [`8bd50488de30df8fa92df0045e6d9cf33c06ef27`](https://github.com/entropiee12/zov/commit/8bd50488de30df8fa92df0045e6d9cf33c06ef27) | Clarify raw pointer ownership boundary |
+| [`457e94870c2e8172a3cfcaa4271da769e6a96d74`](https://github.com/entropiee12/zov/commit/457e94870c2e8172a3cfcaa4271da769e6a96d74) | Specify raw pointer safety boundary |
+| [`024c8c6333e3dd37ac91be6b586f4645b54a113d`](https://github.com/entropiee12/zov/commit/024c8c6333e3dd37ac91be6b586f4645b54a113d) | Cover raw pointer derived slices |
+| [`2796d1129b6214071ff56db4607499bb08728514`](https://github.com/entropiee12/zov/commit/2796d1129b6214071ff56db4607499bb08728514) | Include raw pointer derived slices in boundary |
+| [`009256a61bff58cfdb5a5df6db3de5532873fbb4`](https://github.com/entropiee12/zov/commit/009256a61bff58cfdb5a5df6db3de5532873fbb4) | Revise CES for portability-first tiers (\#72) |
+| [`53938f4995de21184ead4120de41e38792250d3e`](https://github.com/entropiee12/zov/commit/53938f4995de21184ead4120de41e38792250d3e) | Center the Zovi masthead in the compiler README |
+| [`414b4bd8c4d63b46714b36df63d71abef0bd8abd`](https://github.com/entropiee12/zov/commit/414b4bd8c4d63b46714b36df63d71abef0bd8abd) | Remove duplicate README badges |
+| [`4b90a38b1822c631dc37097736e65413c40ea363`](https://github.com/entropiee12/zov/commit/4b90a38b1822c631dc37097736e65413c40ea363) | Track receiver loans for returned method views |
+| [`bf74421f856300e1e013fcecf0d7f9c8d3f2609d`](https://github.com/entropiee12/zov/commit/bf74421f856300e1e013fcecf0d7f9c8d3f2609d) | Apply Uncrustify and zovfmt formatting |
+| [`75138b5c9f6fc3b4f53c7800071b78a6809f9cc1`](https://github.com/entropiee12/zov/commit/75138b5c9f6fc3b4f53c7800071b78a6809f9cc1) | Track local aliases of receiver views |
+| [`1dee10f11be8e7e6d474d7091feb0d4d60b3d72c`](https://github.com/entropiee12/zov/commit/1dee10f11be8e7e6d474d7091feb0d4d60b3d72c) | docs: use GitHub-maintained contributor list |
+| [`cea96a36410290139361db8cafb49723cbff70bf`](https://github.com/entropiee12/zov/commit/cea96a36410290139361db8cafb49723cbff70bf) | Apply Uncrustify and zovfmt formatting |
+| [`0bd0252fa25bfde43beded0c02467b6861cd505a`](https://github.com/entropiee12/zov/commit/0bd0252fa25bfde43beded0c02467b6861cd505a) | Track assigned receiver view aliases |
+| [`d579ce8281da33f4b43db93fa41d028af9ec2f78`](https://github.com/entropiee12/zov/commit/d579ce8281da33f4b43db93fa41d028af9ec2f78) | Apply Uncrustify and zovfmt formatting |
+| [`d79c8642bc224e04e8d85cd2f035e162b58799c8`](https://github.com/entropiee12/zov/commit/d79c8642bc224e04e8d85cd2f035e162b58799c8) | Speed up FreeBSD CI package setup (\#76) |
+| [`1a9bba61c366489b81f55a5f0deb59659aac670b`](https://github.com/entropiee12/zov/commit/1a9bba61c366489b81f55a5f0deb59659aac670b) | docs: show dynamic GitHub contributor avatars |
+| [`d8ba1fed77810b117db14dd51ab37baf47860a02`](https://github.com/entropiee12/zov/commit/d8ba1fed77810b117db14dd51ab37baf47860a02) | Merge pull request \#57 from entropiee12/entropiee/ent-44-rewrite-core-std-primitives |
+| [`611efe73199266c59434a2defd483bc7db204b69`](https://github.com/entropiee12/zov/commit/611efe73199266c59434a2defd483bc7db204b69) | Update README.md (\#80) |
+| [`072a799798ba06c79611d602a4d4e6cc317efd1e`](https://github.com/entropiee12/zov/commit/072a799798ba06c79611d602a4d4e6cc317efd1e) | Record hosted CI action license snapshots (\#70) |
+| [`21623136ba4a8df6f160aeae42b47d175e91727a`](https://github.com/entropiee12/zov/commit/21623136ba4a8df6f160aeae42b47d175e91727a) | Specify compact GitHub release format (\#69) |
+| [`79c6add684328f12718a8169701f7cd384d1909e`](https://github.com/entropiee12/zov/commit/79c6add684328f12718a8169701f7cd384d1909e) | Complete ENT-44 std collection contracts |
+| [`a0303b639adf62c7138e98999cb7576a9a57f716`](https://github.com/entropiee12/zov/commit/a0303b639adf62c7138e98999cb7576a9a57f716) | Document allocator unsafe boundaries |
+| [`b20204e42eb812dc4b7e3bbe630f5f0ca594c10e`](https://github.com/entropiee12/zov/commit/b20204e42eb812dc4b7e3bbe630f5f0ca594c10e) | docs: reduce contributor avatar strip size |
+| [`1fca9d8050328a8f6bdb7493046f9d5cc0abaff1`](https://github.com/entropiee12/zov/commit/1fca9d8050328a8f6bdb7493046f9d5cc0abaff1) | Update README.md (\#83) |
+| [`a401fb85c11775c06ddb79da3c081bc686e913db`](https://github.com/entropiee12/zov/commit/a401fb85c11775c06ddb79da3c081bc686e913db) | Merge pull request \#82 from entropiee12/entropiee/ent-44-std-collections-contracts |
+| [`b3bb6588a435d1ea2ef9500efacc82b0f01a1d45`](https://github.com/entropiee12/zov/commit/b3bb6588a435d1ea2ef9500efacc82b0f01a1d45) | ENT-111: finish POSIX portability findings and exceptions (\#68) |
+| [`92518c8dd8dcca7d0806e1a3342d270cfda58d31`](https://github.com/entropiee12/zov/commit/92518c8dd8dcca7d0806e1a3342d270cfda58d31) | Establish ZOV Brand Usage License 1.0 and guidelines (\#78) |
+| [`1e700fd07f8440607eb65843a560eedd447654bf`](https://github.com/entropiee12/zov/commit/1e700fd07f8440607eb65843a560eedd447654bf) | Merge current master into ENT-51 audit |
+| [`bbe9e1bfe917c3ee0f6172496dd760762febd24d`](https://github.com/entropiee12/zov/commit/bbe9e1bfe917c3ee0f6172496dd760762febd24d) | Change contributor image width in README (\#84) |
+| [`2bc2455b7a07ea144c058737c12f0956fcf047d4`](https://github.com/entropiee12/zov/commit/2bc2455b7a07ea144c058737c12f0956fcf047d4) | Add Zov trademark notice to brand license (\#85) |
+| [`99c5ab7f3beb01acab23cbfefd47e39a8cc26768`](https://github.com/entropiee12/zov/commit/99c5ab7f3beb01acab23cbfefd47e39a8cc26768) | Print LLDB backtraces for macOS compiler crashes |
+| [`f6648b6bf445cbcbae4927cf5ea33f20978169b3`](https://github.com/entropiee12/zov/commit/f6648b6bf445cbcbae4927cf5ea33f20978169b3) | Capture macOS registers for compiler crash diagnosis |
+| [`040e69bdf3850e919fcc71e5d22d7e739827fdcd`](https://github.com/entropiee12/zov/commit/040e69bdf3850e919fcc71e5d22d7e739827fdcd) | Merge pull request \#64 from entropiee12/entropiee/ent-51-complete-ownership-and-borrow-soundness |
+| [`993c150502f6673128626f649ee965ca62be86f2`](https://github.com/entropiee12/zov/commit/993c150502f6673128626f649ee965ca62be86f2) | Fix ownership propagation through arrays in aggregates |
+| [`86062386bf43841e6cbf5940ef37df92f6a01bf8`](https://github.com/entropiee12/zov/commit/86062386bf43841e6cbf5940ef37df92f6a01bf8) | ENT-51: Treat aggregates with owned arrays as linear |
+| [`c10823d42a078044b2246c8cd6eb8e5fb29f862e`](https://github.com/entropiee12/zov/commit/c10823d42a078044b2246c8cd6eb8e5fb29f862e) | Clarify BSD prebuilt installation support (\#88) |
+| [`495c42ae5256ffe9f4f88548d4d6fd710cd9dd64`](https://github.com/entropiee12/zov/commit/495c42ae5256ffe9f4f88548d4d6fd710cd9dd64) | ENT-7: Add recoverable syntax view v3 |
+| [`c7aae876ef2493795d3c494c3f0466d53b690aed`](https://github.com/entropiee12/zov/commit/c7aae876ef2493795d3c494c3f0466d53b690aed) | fix(sema): keep generic template declaration stable (\#90) |
+| [`ca25a8ade0aacf01303ee1f4caa8c17b53d030c1`](https://github.com/entropiee12/zov/commit/ca25a8ade0aacf01303ee1f4caa8c17b53d030c1) | Simplify platform install instructions (\#89) |
+| [`0d63351b89bc1257b04ef769123add4837ac035c`](https://github.com/entropiee12/zov/commit/0d63351b89bc1257b04ef769123add4837ac035c) | ENT-8: Add shared semantic queries and diagnostics |
+| [`b9010b9b36f4cd283a19fab38840a93bf610bee4`](https://github.com/entropiee12/zov/commit/b9010b9b36f4cd283a19fab38840a93bf610bee4) | ENT-21: define public API documentation contract |
+| [`11fcdf6b65ff661976ffd182265e4bc98798605b`](https://github.com/entropiee12/zov/commit/11fcdf6b65ff661976ffd182265e4bc98798605b) | Add zov doc subcommand dispatch (\#93) |
+| [`d01b430b38c8ebb440a76b7a684984f8122eb558`](https://github.com/entropiee12/zov/commit/d01b430b38c8ebb440a76b7a684984f8122eb558) | ENT-119: Link the compiler README to the Zovi brand guide (\#94) |
+| [`fa66ca4a8e8befdfa3b4ef4136a48a086ecbdad7`](https://github.com/entropiee12/zov/commit/fa66ca4a8e8befdfa3b4ef4136a48a086ecbdad7) | Add repository Codex agent defaults (\#95) |
+| [`0a53abba01f4f3cb8f375710852c264859112cdd`](https://github.com/entropiee12/zov/commit/0a53abba01f4f3cb8f375710852c264859112cdd) | ENT-156: gate CI matrix with changed-path detection (\#96) |
+| [`5174b3bbbdb5273e7502cdedf7784e50de6f4190`](https://github.com/entropiee12/zov/commit/5174b3bbbdb5273e7502cdedf7784e50de6f4190) | ENT-157: Add optional Codex development setup |
+| [`45c2e993a7b286017f5038b49c0e3e0d9841accb`](https://github.com/entropiee12/zov/commit/45c2e993a7b286017f5038b49c0e3e0d9841accb) | CI: Validate Codex support-only changes |
+| [`84f8c439cec636a89bcd76e0c7fc8deb93a10013`](https://github.com/entropiee12/zov/commit/84f8c439cec636a89bcd76e0c7fc8deb93a10013) | Remove contributor policy-file edit |
+| [`4d790023ae1b156e958a7ba5061843efaffe8d58`](https://github.com/entropiee12/zov/commit/4d790023ae1b156e958a7ba5061843efaffe8d58) | Merge pull request \#97 from entropiee12/codex/ent-157-codex-infra |
+| [`ffcb5b89536a31c6edc85096513ab6610a09bb34`](https://github.com/entropiee12/zov/commit/ffcb5b89536a31c6edc85096513ab6610a09bb34) | \[ENT-17\] Test stable release upgrades (\#99) |
+| [`f67471dcc2b53eba919fe741d995b9099316bcd1`](https://github.com/entropiee12/zov/commit/f67471dcc2b53eba919fe741d995b9099316bcd1) | ENT-17: verify checksums in release installers (\#100) |
+| [`30e81c03ea63ddfcd70108ad62732fa019bda7b0`](https://github.com/entropiee12/zov/commit/30e81c03ea63ddfcd70108ad62732fa019bda7b0) | Add fmt and lint tool dispatch (\#98) |
+| [`c37c9e628afb95cb536813168c2be3679fe90307`](https://github.com/entropiee12/zov/commit/c37c9e628afb95cb536813168c2be3679fe90307) | ENT-17: run forward upgrade fixture in CI (\#101) |
+| [`8ff7478b182fa909e830dc4550bc71355c278987`](https://github.com/entropiee12/zov/commit/8ff7478b182fa909e830dc4550bc71355c278987) | refactor(pkg): keep lock writes in package manager (\#102) |
+| [`8fa937ac7a1fcd0db203f822925793c7c2ddf5a4`](https://github.com/entropiee12/zov/commit/8fa937ac7a1fcd0db203f822925793c7c2ddf5a4) | refactor(pkg): move manifest API into pkg component (\#103) |
+| [`94382636a1e11d5f8e95e0a4f2bf4b16b8127c94`](https://github.com/entropiee12/zov/commit/94382636a1e11d5f8e95e0a4f2bf4b16b8127c94) | test(pkg): cover manifest API fields and dependency forms (\#104) |
+| [`5b7fd8db0c5d0a686ac0ddbd8c7c96149a314321`](https://github.com/entropiee12/zov/commit/5b7fd8db0c5d0a686ac0ddbd8c7c96149a314321) | refactor(pkg): model dependency source kind (\#105) |
+| [`bb6b21ba958fb213b9f4867d3b14eb27d5cbdd2e`](https://github.com/entropiee12/zov/commit/bb6b21ba958fb213b9f4867d3b14eb27d5cbdd2e) | fix(pkg): return structured manifest parse errors (\#106) |
+| [`e7eebef7b707c1f8c2ec78a89d9a59c49f2d1fc1`](https://github.com/entropiee12/zov/commit/e7eebef7b707c1f8c2ec78a89d9a59c49f2d1fc1) | fix(pkg): validate manifest dependency tables (\#107) |
+| [`2e956516e85cd27f41b8c8d1dd85f7a8967ce76f`](https://github.com/entropiee12/zov/commit/2e956516e85cd27f41b8c8d1dd85f7a8967ce76f) | feat(pkg): add canonical lockfile API (\#108) |
+| [`9f183ebd4cb70a54a76ee0238de8577a2ac7d1e6`](https://github.com/entropiee12/zov/commit/9f183ebd4cb70a54a76ee0238de8577a2ac7d1e6) | feat(pkg): resolve dependency graph in C99 (\#109) |
+| [`9293df46073aba0e793718a1f339bb5ad5cdf778`](https://github.com/entropiee12/zov/commit/9293df46073aba0e793718a1f339bb5ad5cdf778) | feat(pkg): use canonical lock for local fetch and lock |
+| [`1af22aabc1e3b5e41b91951b43b07061dbc574b5`](https://github.com/entropiee12/zov/commit/1af22aabc1e3b5e41b91951b43b07061dbc574b5) | test(pkg): cover lock writer failure and remote fallback |
+| [`e93c0a78ffb5f4bb739a5d645fea4c000bfe3b6c`](https://github.com/entropiee12/zov/commit/e93c0a78ffb5f4bb739a5d645fea4c000bfe3b6c) | feat(pkg): add native Git and HTTP adapters |
+| [`4529eed4d494748f379f23c12f1fc89928d75ad6`](https://github.com/entropiee12/zov/commit/4529eed4d494748f379f23c12f1fc89928d75ad6) | test(pkg): use absolute Windows file URL fixture |
+| [`c39e448b92b7428fc0fcd76a97ea8a860c02b905`](https://github.com/entropiee12/zov/commit/c39e448b92b7428fc0fcd76a97ea8a860c02b905) | fix(pkg): preserve downloaded bytes on Windows |
+| [`a63a2f82f2594e6ca5355854bf5f94c2a1190e2a`](https://github.com/entropiee12/zov/commit/a63a2f82f2594e6ca5355854bf5f94c2a1190e2a) | ci: scope full shell suite to supported runners |
+| [`965bc091e355f61d0677411e22e0898c2c0105e6`](https://github.com/entropiee12/zov/commit/965bc091e355f61d0677411e22e0898c2c0105e6) | test(pkg): cover CRLF manifests in native CI gate |
+| [`3e67dc97daf425d64d9b92f520f50d3e11335a5c`](https://github.com/entropiee12/zov/commit/3e67dc97daf425d64d9b92f520f50d3e11335a5c) | feat(pkg): add opt-in native Git fetch CLI |
+| [`e427c44e39d56f78de804931d569a111308d6c07`](https://github.com/entropiee12/zov/commit/e427c44e39d56f78de804931d569a111308d6c07) | feat(pkg): fetch verified URL archives natively |
+| [`6392550ba1c756bd96e2849ce24fb956dbc34765`](https://github.com/entropiee12/zov/commit/6392550ba1c756bd96e2849ce24fb956dbc34765) | feat(pkg): add project tree and check adapters |
+| [`8b772d75e33bc87e495f1ab957c6a74171804a22`](https://github.com/entropiee12/zov/commit/8b772d75e33bc87e495f1ab957c6a74171804a22) | fix(pkg): reject tree without resolved paths |
+| [`7bf33c236096c646dc6c8b82a9da2c545985e372`](https://github.com/entropiee12/zov/commit/7bf33c236096c646dc6c8b82a9da2c545985e372) | feat(pkg): add native build and run adapters |
+| [`bed401d7bd12280b3ff5f3ad1d119061074a28f1`](https://github.com/entropiee12/zov/commit/bed401d7bd12280b3ff5f3ad1d119061074a28f1) | feat(pkg): add native install and toolchain commands |
+| [`2f57f67333bc3af4533bfc71f6e23932084ea3ac`](https://github.com/entropiee12/zov/commit/2f57f67333bc3af4533bfc71f6e23932084ea3ac) | fix(pkg): handle admin paths and list toolchain directories |
+| [`da1e4ed28e75600c15cd636268f4d29824f89f1f`](https://github.com/entropiee12/zov/commit/da1e4ed28e75600c15cd636268f4d29824f89f1f) | fix(pkg): exclude symlinked toolchain entries |
+| [`aa1246666e582836f0da85bea2b23d516cd6aff2`](https://github.com/entropiee12/zov/commit/aa1246666e582836f0da85bea2b23d516cd6aff2) | feat(pkg): implement native init and add commands |
+| [`d49068a717c3e8d32b41d1c5323521719e9b789f`](https://github.com/entropiee12/zov/commit/d49068a717c3e8d32b41d1c5323521719e9b789f) | feat(pkg): expose resolved dependency directories |
+| [`9ddb3fd7756c36534b6f66e1355381be75bc914d`](https://github.com/entropiee12/zov/commit/9ddb3fd7756c36534b6f66e1355381be75bc914d) | fix(pkg): harden install staging and prefix paths |
+| [`a73bed6fa4f1035099ff831fbaa4174740240e2b`](https://github.com/entropiee12/zov/commit/a73bed6fa4f1035099ff831fbaa4174740240e2b) | fix(pkg): normalize manifest line boundaries |
+| [`d936adb57ccd249653ead77d9f39e1daf2af9b99`](https://github.com/entropiee12/zov/commit/d936adb57ccd249653ead77d9f39e1daf2af9b99) | test(pkg): cover native command helpers |
+| [`b83995dfb312c70200c492f9e1cb176a9e97a358`](https://github.com/entropiee12/zov/commit/b83995dfb312c70200c492f9e1cb176a9e97a358) | fix(pkg): serialize native dependency additions |
+| [`b7c15b50c31f9c87c21dbb1ea8eee0961e6fda60`](https://github.com/entropiee12/zov/commit/b7c15b50c31f9c87c21dbb1ea8eee0961e6fda60) | feat(pkg): wire native package commands |
+| [`6bdf1df058f56571c2dd1e6cdc28a57d319dae34`](https://github.com/entropiee12/zov/commit/6bdf1df058f56571c2dd1e6cdc28a57d319dae34) | fix(pkg): normalize manifest line boundaries |
+| [`822b5f127c28c800310b33721ce5966278ddf085`](https://github.com/entropiee12/zov/commit/822b5f127c28c800310b33721ce5966278ddf085) | ci: test native package build from source archive |
+| [`6be824535ee974110a0fa590a18b3dd7c385185b`](https://github.com/entropiee12/zov/commit/6be824535ee974110a0fa590a18b3dd7c385185b) | fix(pkg): scale command argv with dependency count |
+| [`db9f8c8d4c2cdf6a98c42ef37b0e4f7fcde671a9`](https://github.com/entropiee12/zov/commit/db9f8c8d4c2cdf6a98c42ef37b0e4f7fcde671a9) | style(pkg): apply CI C formatting |
+| [`5f1a1593ede6888c1b7c17db5cbd0948fc124293`](https://github.com/entropiee12/zov/commit/5f1a1593ede6888c1b7c17db5cbd0948fc124293) | fix(pkg): reject mixed lock source fields |
+| [`131fda916a846f9655db0277e441adc0d434739d`](https://github.com/entropiee12/zov/commit/131fda916a846f9655db0277e441adc0d434739d) | fix(pkg): bound diagnostics for portable builds |
+| [`d5cd1de79abc619b1b4df44c9aea9c4244c6c102`](https://github.com/entropiee12/zov/commit/d5cd1de79abc619b1b4df44c9aea9c4244c6c102) | fix(sema): initialize diagnostic suggestion buffers |
+| [`26b92ed36c6829e2852d7c359cb16470443b350f`](https://github.com/entropiee12/zov/commit/26b92ed36c6829e2852d7c359cb16470443b350f) | feat(pkg): install verified native toolchains |
+| [`989840c321e505da9a801c010142e2e3f4773d41`](https://github.com/entropiee12/zov/commit/989840c321e505da9a801c010142e2e3f4773d41) | feat(pkg): restrict toolchain downloads to HTTPS |
+| [`4f1ad409f234f5b5c26ef78420fd17762b23f57f`](https://github.com/entropiee12/zov/commit/4f1ad409f234f5b5c26ef78420fd17762b23f57f) | fix(pkg): enforce HTTPS for toolchain installs |
+| [`caa393024805905484987470712361ec871e8ce4`](https://github.com/entropiee12/zov/commit/caa393024805905484987470712361ec871e8ce4) | ci: install Python for HTTPS redirect fixtures |
+| [`0dd18a44d19cc1e12d379087ba70f0582819a341`](https://github.com/entropiee12/zov/commit/0dd18a44d19cc1e12d379087ba70f0582819a341) | test(pkg): allow local toolchain archive fixtures |
+| [`850f9e625ad8f1343ac6e64a9dc981f5c0cb6e6d`](https://github.com/entropiee12/zov/commit/850f9e625ad8f1343ac6e64a9dc981f5c0cb6e6d) | fix(pkg): initialize unsupported toolchain target |
+| [`971d0d475faf07b07a067d9d9c72f4bff2443a3d`](https://github.com/entropiee12/zov/commit/971d0d475faf07b07a067d9d9c72f4bff2443a3d) | style(pkg): format toolchain modules |
+| [`6be07d618017215a5e31f6ed71a1736327338035`](https://github.com/entropiee12/zov/commit/6be07d618017215a5e31f6ed71a1736327338035) | docs: use neutral toolchain version example |
+| [`864440585ffd9dea1a00bbfc906da1832c66eb07`](https://github.com/entropiee12/zov/commit/864440585ffd9dea1a00bbfc906da1832c66eb07) | ci: run compiler suite with native package mode |
+| [`b630087149e9ca2abaac49fdc0d0e245da19aefa`](https://github.com/entropiee12/zov/commit/b630087149e9ca2abaac49fdc0d0e245da19aefa) | test(pkg): assert native canonical lock format |
+| [`2b70921e4178a9f473406819fe1e017220243ad2`](https://github.com/entropiee12/zov/commit/2b70921e4178a9f473406819fe1e017220243ad2) | ci: enable native test fixtures in full suite |
+| [`ccbd272427c3ab62a64239d914b644419d3927ad`](https://github.com/entropiee12/zov/commit/ccbd272427c3ab62a64239d914b644419d3927ad) | test(pkg): accept native checksum error diagnostics |
+| [`4cf59152b1d71f9cf5f9665cbaa545c03bc8f157`](https://github.com/entropiee12/zov/commit/4cf59152b1d71f9cf5f9665cbaa545c03bc8f157) | ci: keep native mode for sanitizer sweep |
+| [`547bbad00b91d039cd77b6a3c81029b35b5f8db5`](https://github.com/entropiee12/zov/commit/547bbad00b91d039cd77b6a3c81029b35b5f8db5) | fix(pkg): resolve native suite portability gaps |
+| [`cf7c45810d7aba446488d510f39e6bcd5f47910b`](https://github.com/entropiee12/zov/commit/cf7c45810d7aba446488d510f39e6bcd5f47910b) | fix(pkg): clear CI portability checks |
+| [`b49bbd21a5bd49d0d153079166f7e75b2040ad73`](https://github.com/entropiee12/zov/commit/b49bbd21a5bd49d0d153079166f7e75b2040ad73) | test(pkg): keep Windows archive paths below limit |
+| [`e9d23c72be1f4e6c39526fcdee4d2d63c10b2fe8`](https://github.com/entropiee12/zov/commit/e9d23c72be1f4e6c39526fcdee4d2d63c10b2fe8) | fix(pkg): close archive path and native test gaps |
+| [`63dd90ebb8992c84e7bd57bd9cce28d495a54cdb`](https://github.com/entropiee12/zov/commit/63dd90ebb8992c84e7bd57bd9cce28d495a54cdb) | test(pkg): model Windows installed executable |
+| [`ea46f5b8b31eda5b627d4ea2f7324cb65dd1dc33`](https://github.com/entropiee12/zov/commit/ea46f5b8b31eda5b627d4ea2f7324cb65dd1dc33) | test(pkg): normalize Windows manifest fixture reads |
+| [`4e3d0b89f7de40ec214d2b9d5d1a21d25e4e7275`](https://github.com/entropiee12/zov/commit/4e3d0b89f7de40ec214d2b9d5d1a21d25e4e7275) | fix(pkg): preserve Windows temporary file bytes |
+| [`a7656201b24b82c21311976e38eee2b537ebf44e`](https://github.com/entropiee12/zov/commit/a7656201b24b82c21311976e38eee2b537ebf44e) | fix(pkg): retry Windows cache rename collisions |
+| [`26a5b3e8a30c7900d348abc04680d48c33543a26`](https://github.com/entropiee12/zov/commit/26a5b3e8a30c7900d348abc04680d48c33543a26) | ci: install diffutils for Windows package tests |
+| [`9217938c0fd1e026f0caebe004eabcf40bc30340`](https://github.com/entropiee12/zov/commit/9217938c0fd1e026f0caebe004eabcf40bc30340) | test(pkg): normalize Windows archive fixture URLs |
+| [`7a150b8d11c9f3112bc28fcc971c4f1883615919`](https://github.com/entropiee12/zov/commit/7a150b8d11c9f3112bc28fcc971c4f1883615919) | fix(pkg): refuse unsafe legacy lock reuse |
+| [`13ed93a0d78e00ffd2cce93bd1305d1760038351`](https://github.com/entropiee12/zov/commit/13ed93a0d78e00ffd2cce93bd1305d1760038351) | test(pkg): cover native add adapters |
+| [`2e7957aaf935b2b0be9d70470b64b49b7396e39b`](https://github.com/entropiee12/zov/commit/2e7957aaf935b2b0be9d70470b64b49b7396e39b) | fix(test): preserve shell script modes |
+| [`362abe94a9ed825b13164781729c9aea28d5b84f`](https://github.com/entropiee12/zov/commit/362abe94a9ed825b13164781729c9aea28d5b84f) | test(release): report upgrade version probe failures |
+| [`20b1adfe59aaba4a30b9151b278dcacd807f6ec1`](https://github.com/entropiee12/zov/commit/20b1adfe59aaba4a30b9151b278dcacd807f6ec1) | docs(pkg): assess native library release options |
+| [`2598a65d22f922f297b26d434012381a503c2272`](https://github.com/entropiee12/zov/commit/2598a65d22f922f297b26d434012381a503c2272) | docs(pkg): document offline fetch help flags |
+| [`70dc0edbb020a32b022d045170092207d751bab9`](https://github.com/entropiee12/zov/commit/70dc0edbb020a32b022d045170092207d751bab9) | feat(release): publish FreeBSD x86_64 archive |
+| [`be7dea6dfbc1dcd4c16d081f3ee8cbf30d5bf339`](https://github.com/entropiee12/zov/commit/be7dea6dfbc1dcd4c16d081f3ee8cbf30d5bf339) | feat(pkg): use canonical lock for path fetch and lock (\#110) |
+| [`9ab42d1f76fe919f897066cba0ae27b71e6e1431`](https://github.com/entropiee12/zov/commit/9ab42d1f76fe919f897066cba0ae27b71e6e1431) | docs: add missing package component SPDX notices |
+| [`9094601dfc473a8998e1a442236cec102782d67d`](https://github.com/entropiee12/zov/commit/9094601dfc473a8998e1a442236cec102782d67d) | fix(pkg): render transitive dependencies in pkg tree |
+| [`d38cc18ee192852fc5d03fa12db6ea8945b9f720`](https://github.com/entropiee12/zov/commit/d38cc18ee192852fc5d03fa12db6ea8945b9f720) | build(pkg): omit embedded manager in native mode |
+| [`82d580de5e41b6855bf60198760cc1ed809a19b9`](https://github.com/entropiee12/zov/commit/82d580de5e41b6855bf60198760cc1ed809a19b9) | ci: exercise native package manager in formatter job |
+| [`a7fe441b9a58cafd1386b1d6e5d684fad6f6784c`](https://github.com/entropiee12/zov/commit/a7fe441b9a58cafd1386b1d6e5d684fad6f6784c) | test(pkg): normalize CLI output newlines |
+| [`fd363962f9fb899fe5e69a24b2350466c5a2aeb4`](https://github.com/entropiee12/zov/commit/fd363962f9fb899fe5e69a24b2350466c5a2aeb4) | test(pkg): preserve CLI command failures |
+| [`0f105e5e178bcf32b5eefa34b6bde7bcaab33383`](https://github.com/entropiee12/zov/commit/0f105e5e178bcf32b5eefa34b6bde7bcaab33383) | Merge pull request \#111 from entropiee12/refactor/ent115-native-fetch |
+| [`07a9dac33413f4607d5c06d4ed354b4c1ac7c874`](https://github.com/entropiee12/zov/commit/07a9dac33413f4607d5c06d4ed354b4c1ac7c874) | ci: parse native formatter lock records |
+| [`470475af318c1cdb4a2f3e13d4978b2a09a480c1`](https://github.com/entropiee12/zov/commit/470475af318c1cdb4a2f3e13d4978b2a09a480c1) | docs(pkg): select bundled native libraries |
+| [`64cc2c7c03769f91f41bdb594a257547395e4bdc`](https://github.com/entropiee12/zov/commit/64cc2c7c03769f91f41bdb594a257547395e4bdc) | feat(pkg): bundle native shared runtimes |
+| [`92c5363977f858b95aa56ff0f4499673762fc46b`](https://github.com/entropiee12/zov/commit/92c5363977f858b95aa56ff0f4499673762fc46b) | ci: pin Linux package test runner |
+| [`9e8ba31de66aaa65c2d04422b48750be165d1457`](https://github.com/entropiee12/zov/commit/9e8ba31de66aaa65c2d04422b48750be165d1457) | ci: pin quality runner to Ubuntu 24.04 |
+| [`e3e31c8e81c16bcac1efc0b45afb67d33debccf5`](https://github.com/entropiee12/zov/commit/e3e31c8e81c16bcac1efc0b45afb67d33debccf5) | fix(codegen): separate stack and heap formatting paths |
+| [`f1d22d3693200ab6c3192e9d094a678431698e66`](https://github.com/entropiee12/zov/commit/f1d22d3693200ab6c3192e9d094a678431698e66) | test: suppress Cppcheck noreturn false positive |
+| [`18b09dce1609e9709f3826f2bde0f224f019be7a`](https://github.com/entropiee12/zov/commit/18b09dce1609e9709f3826f2bde0f224f019be7a) | ci(pkg): test native package archives |
+| [`0bc30c608b4362c3d9ffc125c7d8ec3723d542ac`](https://github.com/entropiee12/zov/commit/0bc30c608b4362c3d9ffc125c7d8ec3723d542ac) | test(pkg): cover pinned Git and URL caches |
+| [`2e2c781c18707fb471c492350c2e68ac920346da`](https://github.com/entropiee12/zov/commit/2e2c781c18707fb471c492350c2e68ac920346da) | ci(pkg): verify native Windows package bundles |
+| [`c7c40bfe77503e291bd640dad699e9dd69e4eec8`](https://github.com/entropiee12/zov/commit/c7c40bfe77503e291bd640dad699e9dd69e4eec8) | test(pkg): cover manifest build settings |
+| [`51a3c8f1a8e3045f2fdcf489e1cadd10a80cbd24`](https://github.com/entropiee12/zov/commit/51a3c8f1a8e3045f2fdcf489e1cadd10a80cbd24) | feat(pkg): make native package manager default |
+| [`13b3abf76a7a1c63185740b4ee85e30802e1d3b6`](https://github.com/entropiee12/zov/commit/13b3abf76a7a1c63185740b4ee85e30802e1d3b6) | ci(pkg): set up native upgrade smoke tests |
+| [`cd738ab851a2fa2eaafcce8e05dc1a6273dab3f9`](https://github.com/entropiee12/zov/commit/cd738ab851a2fa2eaafcce8e05dc1a6273dab3f9) | refactor(pkg): remove embedded package manager |
+| [`eda6fab3045299f41340bddbe786c31aee91f190`](https://github.com/entropiee12/zov/commit/eda6fab3045299f41340bddbe786c31aee91f190) | ci(pkg): verify native release packages on all targets |
+| [`8a20616347e9b998730f59830db4b976fee9b3ef`](https://github.com/entropiee12/zov/commit/8a20616347e9b998730f59830db4b976fee9b3ef) | fix(pkg): honor system Git CA trust paths |
+| [`e131801b3a27ba8e44f6451549e58ab67b111092`](https://github.com/entropiee12/zov/commit/e131801b3a27ba8e44f6451549e58ab67b111092) | ci(windows): expose MinGW runtime for native test |
+| [`db27b6e89c9170d9d53887a9471ac76425a45529`](https://github.com/entropiee12/zov/commit/db27b6e89c9170d9d53887a9471ac76425a45529) | ci(windows): fetch libidn2 notices from GitHub |
+| [`cd86e046bf6dce5dede110cbb596a15835f8d152`](https://github.com/entropiee12/zov/commit/cd86e046bf6dce5dede110cbb596a15835f8d152) | ci(macos): skip Homebrew auto-update |
+| [`8246df824b5cc34104774c65aedb16f6e5cc1d88`](https://github.com/entropiee12/zov/commit/8246df824b5cc34104774c65aedb16f6e5cc1d88) | test(pkg): verify HTTPS and minimum dependency support |
+| [`1a7ee4b8b36b8ab305edefb42cfb0289efba4a12`](https://github.com/entropiee12/zov/commit/1a7ee4b8b36b8ab305edefb42cfb0289efba4a12) | fix: accept bundled native libraries in readiness checks |
+| [`1e94d944337d553375693402a953d1c2f4e33cc4`](https://github.com/entropiee12/zov/commit/1e94d944337d553375693402a953d1c2f4e33cc4) | fix(pkg): build with minimum supported libcurl |
+| [`8a2be9827ddd1f1b0ad21ea7ad03125c2efe74c2`](https://github.com/entropiee12/zov/commit/8a2be9827ddd1f1b0ad21ea7ad03125c2efe74c2) | ci: run FreeBSD VM on Ubuntu runner |
+| [`171ae8ced9b6fb57838cc0803e2a6029a3260c88`](https://github.com/entropiee12/zov/commit/171ae8ced9b6fb57838cc0803e2a6029a3260c88) | ci: pin FreeBSD guest release |
+| [`e8619a6d644aa21421f3a7b9137cefdb06488658`](https://github.com/entropiee12/zov/commit/e8619a6d644aa21421f3a7b9137cefdb06488658) | ci: install Python for FreeBSD native tests |
+| [`b79ea93edffb67ce5d372d3658355e10589205ce`](https://github.com/entropiee12/zov/commit/b79ea93edffb67ce5d372d3658355e10589205ce) | test(pkg): support native CLI fixtures on FreeBSD |
+| [`c785cfeb2af58543740c208cf65032ad612aa028`](https://github.com/entropiee12/zov/commit/c785cfeb2af58543740c208cf65032ad612aa028) | feat(pkg): detect FreeBSD toolchain host |
+| [`497f15e5548add3449fe34732b1fd2542ce5c406`](https://github.com/entropiee12/zov/commit/497f15e5548add3449fe34732b1fd2542ce5c406) | Merge pull request \#112 from entropiee12/codex/ent115-cli-integration |
+| [`0daaaa94c2843d891fad314784aa2ea0dbf28b55`](https://github.com/entropiee12/zov/commit/0daaaa94c2843d891fad314784aa2ea0dbf28b55) | docs(pkg): refresh native manager rollout status |
+| [`0b9c23cbff45691f7d547945362d91275886ba9c`](https://github.com/entropiee12/zov/commit/0b9c23cbff45691f7d547945362d91275886ba9c) | Merge pull request \#113 from entropiee12/codex/ent115-docs-cutover |
+| [`6d6bfec1bc8d70cf326b03c9fcbdd58070cc2a5c`](https://github.com/entropiee12/zov/commit/6d6bfec1bc8d70cf326b03c9fcbdd58070cc2a5c) | fix(pkg): reject overlong manifest values |
+| [`cd1efcdf8390dc574110dcdf6297724725da108f`](https://github.com/entropiee12/zov/commit/cd1efcdf8390dc574110dcdf6297724725da108f) | Merge pull request \#114 from entropiee12/codex/ent115-final-audit |
+| [`f95c0b15e7af06cecea84030ca96fd1d7f7cda2e`](https://github.com/entropiee12/zov/commit/f95c0b15e7af06cecea84030ca96fd1d7f7cda2e) | test(pkg): lint fixture with installed zovlint |
+| [`59e94a024b33c8bf725c3e33ef26d83039c4f2ec`](https://github.com/entropiee12/zov/commit/59e94a024b33c8bf725c3e33ef26d83039c4f2ec) | Merge pull request \#115 from entropiee12/codex/ent115-zovlint-smoke |
+| [`8cd45fb1cd4b6948815ea27bbc5d8e89b6fc8bd7`](https://github.com/entropiee12/zov/commit/8cd45fb1cd4b6948815ea27bbc5d8e89b6fc8bd7) | fix(pkg): reject unsafe manifest identifiers |
+| [`9c3eb68c1723d3c761e876ba820db23a2f0bdba6`](https://github.com/entropiee12/zov/commit/9c3eb68c1723d3c761e876ba820db23a2f0bdba6) | Merge pull request \#116 from entropiee12/codex/ent115-safe-package-identifiers |
+| [`f05c8ac647df2e2f72d89d9d1d865a19ed912b43`](https://github.com/entropiee12/zov/commit/f05c8ac647df2e2f72d89d9d1d865a19ed912b43) | Reject conflicting package aliases before compilation (\#117) |
+| [`bead93967adba67bc2743d7ede2152392f8f856f`](https://github.com/entropiee12/zov/commit/bead93967adba67bc2743d7ede2152392f8f856f) | docs: update package portability inventory |
+| [`c05d2fc2daceffec19b133cf49e4b7063e6bb0fc`](https://github.com/entropiee12/zov/commit/c05d2fc2daceffec19b133cf49e4b7063e6bb0fc) | docs: clarify POSIX package host adapters |
+| [`3772279d952c7667076bab33620b504901a815d5`](https://github.com/entropiee12/zov/commit/3772279d952c7667076bab33620b504901a815d5) | Use the same home fallback for package caches and toolchains |
+| [`f12be3b4390cc3c37dcecd0038e3621f9bc4c3e4`](https://github.com/entropiee12/zov/commit/f12be3b4390cc3c37dcecd0038e3621f9bc4c3e4) | Restore package compiler discovery for invalid ZOVC overrides |
+| [`baf97811960b1f800af55565e76bf079be5045dd`](https://github.com/entropiee12/zov/commit/baf97811960b1f800af55565e76bf079be5045dd) | Merge pull request \#119 from entropiee12/fix/ent115-home |
+| [`ab91682f8e3efb757fe52f1264ce034823a360d9`](https://github.com/entropiee12/zov/commit/ab91682f8e3efb757fe52f1264ce034823a360d9) | Merge remote-tracking branch \'origin/master\' into fix/ent115-compiler-fallback |
+| [`50d5dd5f7664c4ae6659c98d5b25c96a5187e643`](https://github.com/entropiee12/zov/commit/50d5dd5f7664c4ae6659c98d5b25c96a5187e643) | Merge remote-tracking branch \'origin/master\' into codex/ent115-portability-docfix |
+| [`96a4691162bd5368b46723d5a5700975c27685fd`](https://github.com/entropiee12/zov/commit/96a4691162bd5368b46723d5a5700975c27685fd) | Merge pull request \#118 from entropiee12/codex/ent115-portability-docfix |
+| [`31a16852d7b7ff8965c778018555b0ca2cf858c8`](https://github.com/entropiee12/zov/commit/31a16852d7b7ff8965c778018555b0ca2cf858c8) | Merge pull request \#120 from entropiee12/fix/ent115-compiler-fallback |
+| [`9b41c75bfeb92c6cffc8bdeca6148ff96edf93ba`](https://github.com/entropiee12/zov/commit/9b41c75bfeb92c6cffc8bdeca6148ff96edf93ba) | Consolidate compiler and package initialization |
+| [`8eb450741b512f19178841a6be3eefda91d09fbf`](https://github.com/entropiee12/zov/commit/8eb450741b512f19178841a6be3eefda91d09fbf) | Validate compiler aliases before updating package locks |
+| [`a3a1ebb8cb67ce4804eab7a0788880f6e0d27885`](https://github.com/entropiee12/zov/commit/a3a1ebb8cb67ce4804eab7a0788880f6e0d27885) | Preserve compiler init directory permissions |
+| [`adcfe214079e80fab09ec05b40b3a61e8c515a12`](https://github.com/entropiee12/zov/commit/adcfe214079e80fab09ec05b40b3a61e8c515a12) | Avoid truncating the compiler target directory path |
+| [`2857b8240bbfce72313429bce16f71b67fe3edbe`](https://github.com/entropiee12/zov/commit/2857b8240bbfce72313429bce16f71b67fe3edbe) | Apply Uncrustify and zovfmt formatting |
+| [`7fb6fe2f8dc85b57b37c74605aa6b8715f573bcc`](https://github.com/entropiee12/zov/commit/7fb6fe2f8dc85b57b37c74605aa6b8715f573bcc) | Run required checks on formatted PR head |
+| [`5049e7205594bbcc83aef2c91a5323e6443b81a1`](https://github.com/entropiee12/zov/commit/5049e7205594bbcc83aef2c91a5323e6443b81a1) | Merge pull request \#121 from entropiee12/fix/ent115-init |
+| [`e50f0e2e1024e496937d78234c37071d78eb119f`](https://github.com/entropiee12/zov/commit/e50f0e2e1024e496937d78234c37071d78eb119f) | Preserve literal arguments when running packages and programs |
+| [`0e0f9f4addc647037211f907bd191213b9202d52`](https://github.com/entropiee12/zov/commit/0e0f9f4addc647037211f907bd191213b9202d52) | Merge pull request \#122 from entropiee12/fix/ent115-run-argv |
+| [`ba4d105b7ea713b162be8423e33cdd2b8307fb46`](https://github.com/entropiee12/zov/commit/ba4d105b7ea713b162be8423e33cdd2b8307fb46) | Reject dependency fields incompatible with their source |
+| [`6dd4a2426de7bacabc8fcbaada624507d4e1474b`](https://github.com/entropiee12/zov/commit/6dd4a2426de7bacabc8fcbaada624507d4e1474b) | Merge pull request \#123 from entropiee12/fix/ent115-manifest-source-fields |
+| [`2498a1d0d75398fb99c4c9e5f48366b6929afc5d`](https://github.com/entropiee12/zov/commit/2498a1d0d75398fb99c4c9e5f48366b6929afc5d) | Reject unknown dependency table fields |
+| [`7868d911cd3139769bc643f6803d405498d672d6`](https://github.com/entropiee12/zov/commit/7868d911cd3139769bc643f6803d405498d672d6) | Install native dependencies for release policy validation |
+| [`4d53b64ceaf7346f7622db47bbd81d29198f377d`](https://github.com/entropiee12/zov/commit/4d53b64ceaf7346f7622db47bbd81d29198f377d) | Resolve cached dependencies when installing packages |
+| [`678732962d5e22f8229d165b0ff0fe0c2fcde27b`](https://github.com/entropiee12/zov/commit/678732962d5e22f8229d165b0ff0fe0c2fcde27b) | Apply Uncrustify and zovfmt formatting |
+| [`271e2460a98565ef334bdc8c3810aae0282f17ea`](https://github.com/entropiee12/zov/commit/271e2460a98565ef334bdc8c3810aae0282f17ea) | Merge pull request \#124 from entropiee12/fix/ent115-manifest-unknown-fields |
+| [`3eed1e313336c2a176c4fc107475241798e5231e`](https://github.com/entropiee12/zov/commit/3eed1e313336c2a176c4fc107475241798e5231e) | Merge pull request \#125 from entropiee12/fix/ent115-release-validation-deps |
+| [`7cbb23563e04ac8f093cfd9821a3b0386c8fd2af`](https://github.com/entropiee12/zov/commit/7cbb23563e04ac8f093cfd9821a3b0386c8fd2af) | Re-run required PR checks after formatting |
+| [`4b2cf933425c9609dd0b5b6e4786d0c61bbeea24`](https://github.com/entropiee12/zov/commit/4b2cf933425c9609dd0b5b6e4786d0c61bbeea24) | Merge pull request \#126 from entropiee12/fix/ent115-install-dependency-mappings |
+| [`789fefd81ab58b4864dac231892e9f8c25a9857c`](https://github.com/entropiee12/zov/commit/789fefd81ab58b4864dac231892e9f8c25a9857c) | Replace installed files atomically during Unix upgrades |
+| [`4b41347f1bb6759b8c3b82e35ca9abb4b56befed`](https://github.com/entropiee12/zov/commit/4b41347f1bb6759b8c3b82e35ca9abb4b56befed) | Reject symlinked nested install directories |
+| [`e5ee1f28938ef89f185692626d788bd78394f6ed`](https://github.com/entropiee12/zov/commit/e5ee1f28938ef89f185692626d788bd78394f6ed) | Merge pull request \#127 from entropiee12/fix/ent115-macos-upgrade-replace |
+| [`353b44334a7dde5a9859b0b3e64a128d259b54c3`](https://github.com/entropiee12/zov/commit/353b44334a7dde5a9859b0b3e64a128d259b54c3) | Resolve fetched package dependencies in offline compiler commands |
+| [`00d75f7b48dfc02d428f7e2319d8c89f0e96d733`](https://github.com/entropiee12/zov/commit/00d75f7b48dfc02d428f7e2319d8c89f0e96d733) | Merge pull request \#128 from entropiee12/fix/ent115-compiler-fetched-deps |
+| [`2025e5cf0af0605a9b456e1d5ad6b6904a69af59`](https://github.com/entropiee12/zov/commit/2025e5cf0af0605a9b456e1d5ad6b6904a69af59) | Add fallible heap and fixed byte regions and track borrowed storage through scope exits |
+| [`541041052a56a7bdf26f64dbcbb89f57ca79c825`](https://github.com/entropiee12/zov/commit/541041052a56a7bdf26f64dbcbb89f57ca79c825) | Keep deferred region reads live through block exit and align loan positions |
+| [`31cf3fb6d80054bfb9c82f69757dc36c0f7467ba`](https://github.com/entropiee12/zov/commit/31cf3fb6d80054bfb9c82f69757dc36c0f7467ba) | Preserve direct loop-exit behavior and reject views into temporary owner fields |
+| [`1b711acc1e4ca7eb964f651a9a778879d3aa78e2`](https://github.com/entropiee12/zov/commit/1b711acc1e4ca7eb964f651a9a778879d3aa78e2) | Apply the addressable receiver rule to copyable structs too |
+| [`879080783bab6053076d19be46242bc5d0a75868`](https://github.com/entropiee12/zov/commit/879080783bab6053076d19be46242bc5d0a75868) | Merge pull request \#129 from entropiee12/feat/ent-52-allocator-regions |
+| [`8bf55614d782f1d566a9b57d06e7efbd19f3c2a3`](https://github.com/entropiee12/zov/commit/8bf55614d782f1d566a9b57d06e7efbd19f3c2a3) | ENT-53: Promote nonescaping straight-line i32 slots in native IR |
+| [`a9ea1cdb18507127b94beba5d8fccdc116019761`](https://github.com/entropiee12/zov/commit/a9ea1cdb18507127b94beba5d8fccdc116019761) | ENT-53: Prove fixed-array reads and promote storage through shared IR |
+| [`815bac1f10486e1dc356817beaf1aa630d0c2166`](https://github.com/entropiee12/zov/commit/815bac1f10486e1dc356817beaf1aa630d0c2166) | Check typed local storage before C99 emission and retire stale suppression |
+| [`21f6357444bc1dbd7b22c2f449ad503ab7075c5c`](https://github.com/entropiee12/zov/commit/21f6357444bc1dbd7b22c2f449ad503ab7075c5c) | Enforce the checked type invariant for every C type emission |
+| [`68552081f9609ff532835ff3e67e85f5365c6761`](https://github.com/entropiee12/zov/commit/68552081f9609ff532835ff3e67e85f5365c6761) | Merge pull request \#130 from entropiee12/feat/ent-53-escape-analysis |
+| [`93b4f6d7acb4edae6302d02b56b5a1c6764180d1`](https://github.com/entropiee12/zov/commit/93b4f6d7acb4edae6302d02b56b5a1c6764180d1) | ENT-54: Record no-go decision, stable storage tradeoffs and region measurements |
+| [`37f7ecebe91b66928fc5b1a7a3a44cd493340ec2`](https://github.com/entropiee12/zov/commit/37f7ecebe91b66928fc5b1a7a3a44cd493340ec2) | Merge pull request \#131 from entropiee12/feat/ent-54-region-report |
+| [`4dd3f9442de597ccca90b1ed96890df66193d6d2`](https://github.com/entropiee12/zov/commit/4dd3f9442de597ccca90b1ed96890df66193d6d2) | ENT-55: Prove disjoint local array copy bounds for C99 and native IR |
+| [`ac612d1eddd7b5cd46428abd11a7f50aa2e9fe76`](https://github.com/entropiee12/zov/commit/ac612d1eddd7b5cd46428abd11a7f50aa2e9fe76) | ENT-55: Share checked copy bounds and test fallback and borrow diagnostics |
+| [`b83c5ba3c05f03e4f41762a3cc7e2041f80bdd65`](https://github.com/entropiee12/zov/commit/b83c5ba3c05f03e4f41762a3cc7e2041f80bdd65) | ENT-55: Record measured copy results and cover the empty i32 limit range |
+| [`31edc88fb752fad3235cbdd3471fb61921fbeb10`](https://github.com/entropiee12/zov/commit/31edc88fb752fad3235cbdd3471fb61921fbeb10) | Merge pull request \#132 from entropiee12/feat/ent-55-alias-bounds |
+| [`b24c524bcf8ecbc87950911cf022ef68d0b9e9ff`](https://github.com/entropiee12/zov/commit/b24c524bcf8ecbc87950911cf022ef68d0b9e9ff) | ENT-45: handle hosted I/O, paths, process status and cleanup in Zov |
+| [`e1b18445e91767e9fdfed564843ddec1e04869bf`](https://github.com/entropiee12/zov/commit/e1b18445e91767e9fdfed564843ddec1e04869bf) | ENT-45: run the focused hosted suite in Windows CI |
+| [`5693e5b680007f8383532294337c2f18a51ad9e3`](https://github.com/entropiee12/zov/commit/5693e5b680007f8383532294337c2f18a51ad9e3) | ENT-45: preserve private C alias diagnostics for hosted modules |
+| [`4f00ecabff21f81ab46d31afab270f808aafaa83`](https://github.com/entropiee12/zov/commit/4f00ecabff21f81ab46d31afab270f808aafaa83) | ENT-45: keep host-string allocation inside hosted modules |
+| [`8cbc136b9674ce506103ab4ff7770cad03f48464`](https://github.com/entropiee12/zov/commit/8cbc136b9674ce506103ab4ff7770cad03f48464) | ENT-45: skip unchecked hosted bodies consistently in freestanding builds |
+| [`8b64757b0f70c72d3c7410728cd6bb322b89db87`](https://github.com/entropiee12/zov/commit/8b64757b0f70c72d3c7410728cd6bb322b89db87) | ENT-45: separate private adapter names from standalone module symbols |
+| [`8cdec847483ce498111251a79602d1a62c64bf9d`](https://github.com/entropiee12/zov/commit/8cdec847483ce498111251a79602d1a62c64bf9d) | Merge pull request \#133 from entropiee12/feat/ent-45-stdlib-hosted-io |
+| [`9ffe9ddf49bdf5ecc03cec829cfe44301d5c3b3d`](https://github.com/entropiee12/zov/commit/9ffe9ddf49bdf5ecc03cec829cfe44301d5c3b3d) | ENT-46: implement portable math and single-pass splitting in Zov |
+| [`8c3619e67c56b60fb29c9d578e00ab2841600d7b`](https://github.com/entropiee12/zov/commit/8c3619e67c56b60fb29c9d578e00ab2841600d7b) | ENT-46: verify round against exact ties-away results on every host |
+| [`0c2ed07d3c9c345ad1802b92947b97a80153c718`](https://github.com/entropiee12/zov/commit/0c2ed07d3c9c345ad1802b92947b97a80153c718) | Merge pull request \#134 from entropiee12/feat/ent-46-stdlib-runtime |
+| [`6dc6ae8bf37e294f37ce46ec0ccb1b3e036fd3fa`](https://github.com/entropiee12/zov/commit/6dc6ae8bf37e294f37ce46ec0ccb1b3e036fd3fa) | ENT-10: expose checked variable references to standalone tools |
+| [`8ad44310892cb6f7d2a6c5fd8746e255ce09aa1a`](https://github.com/entropiee12/zov/commit/8ad44310892cb6f7d2a6c5fd8746e255ce09aa1a) | ENT-10: preserve diagnostic spans when resolving identifier ranges |
+| [`63ba09023d7ec393dbfdac2bfc1613caa12a3a0a`](https://github.com/entropiee12/zov/commit/63ba09023d7ec393dbfdac2bfc1613caa12a3a0a) | Merge pull request \#135 from entropiee12/feat/ent-10-analysis-view |
+| [`767fc97a1754b04917fb2a9bcc30c6af78dfd2c4`](https://github.com/entropiee12/zov/commit/767fc97a1754b04917fb2a9bcc30c6af78dfd2c4) | Split compiler build inventories by module (\#137) |
+| [`b7bceac58e480a0fa12bc1041c9aee54efff6fcc`](https://github.com/entropiee12/zov/commit/b7bceac58e480a0fa12bc1041c9aee54efff6fcc) | Clarify native backend status and README theme handling (\#136) |
+| [`90226307a76341ef83bc3aa6a36c3d1bd90bccb5`](https://github.com/entropiee12/zov/commit/90226307a76341ef83bc3aa6a36c3d1bd90bccb5) | Clarify README docs and installer guidance (\#138) |
+| [`3117cf71963580f4b95e13b6be24d16c0a667d69`](https://github.com/entropiee12/zov/commit/3117cf71963580f4b95e13b6be24d16c0a667d69) | Add manual cross-language benchmarks |
+| [`b79c298c732c9926ff1c4ce23d0b7d57afebc5b1`](https://github.com/entropiee12/zov/commit/b79c298c732c9926ff1c4ce23d0b7d57afebc5b1) | Restore standard CI workflow |
+| [`a77db9f6fc013e23884cc9160099664c7a09878a`](https://github.com/entropiee12/zov/commit/a77db9f6fc013e23884cc9160099664c7a09878a) | Fix Linux Rust and Blood benchmark setup |
+| [`21bf235d33360f34bf18e17e57ffd3ca15a5acd2`](https://github.com/entropiee12/zov/commit/21bf235d33360f34bf18e17e57ffd3ca15a5acd2) | Temporarily enable corrected benchmark dispatch |
+| [`6c08c80c73d1ad1be68484afddd5680d3a68a1d2`](https://github.com/entropiee12/zov/commit/6c08c80c73d1ad1be68484afddd5680d3a68a1d2) | Restore standard CI after benchmark dispatch |
+| [`0b6bb4bd1937b4fb8e7cae35eeec65874b2bbc55`](https://github.com/entropiee12/zov/commit/0b6bb4bd1937b4fb8e7cae35eeec65874b2bbc55) | Fix Blood loop fixtures and diagnostics |
+| [`5515e9a90454e866ecb57b65bb9db3e34dd421be`](https://github.com/entropiee12/zov/commit/5515e9a90454e866ecb57b65bb9db3e34dd421be) | Temporarily enable Blood fixture verification |
+| [`856665b16d4f70c200ef7841ede824126876c7e5`](https://github.com/entropiee12/zov/commit/856665b16d4f70c200ef7841ede824126876c7e5) | Restore standard CI after fixture verification |
+| [`6c25816a5e274d08b01611b6243119cc1096d46e`](https://github.com/entropiee12/zov/commit/6c25816a5e274d08b01611b6243119cc1096d46e) | Include full compiler diagnostics in warnings |
+| [`df668538a72e78c47444540360d64e19c6a96521`](https://github.com/entropiee12/zov/commit/df668538a72e78c47444540360d64e19c6a96521) | Temporarily enable full Blood diagnostics |
+| [`f7be4f43b31b34eb714ad34960b1b5c76f8d812b`](https://github.com/entropiee12/zov/commit/f7be4f43b31b34eb714ad34960b1b5c76f8d812b) | Restore standard CI after diagnostics dispatch |
+| [`0db4cd1e00a48f53d815b26fc22cbdda8bbe0967`](https://github.com/entropiee12/zov/commit/0db4cd1e00a48f53d815b26fc22cbdda8bbe0967) | Use Blood-compatible loop assignments |
+| [`699b2835f58c83e49481431f0bcd34dd56ce99a0`](https://github.com/entropiee12/zov/commit/699b2835f58c83e49481431f0bcd34dd56ce99a0) | Temporarily verify Blood benchmark loops |
+| [`d27f846e33eae4bb021769ba2887ea1f51cb778f`](https://github.com/entropiee12/zov/commit/d27f846e33eae4bb021769ba2887ea1f51cb778f) | Restore standard CI after Blood verification |
+| [`5c80f8edd6af312829876f6f9927d2772617c3c0`](https://github.com/entropiee12/zov/commit/5c80f8edd6af312829876f6f9927d2772617c3c0) | Show complete Blood build diagnostics |
+| [`20b373ccb7bb466d749229c1126b6339864af4c3`](https://github.com/entropiee12/zov/commit/20b373ccb7bb466d749229c1126b6339864af4c3) | Temporarily enable detailed Blood checking |
+| [`d1802f4ea84ea3bb49fc9f6190e313c9598410dc`](https://github.com/entropiee12/zov/commit/d1802f4ea84ea3bb49fc9f6190e313c9598410dc) | Restore standard CI after Blood diagnostic run |
+| [`5550c549d4b996e3fe8d510955df28d563da0468`](https://github.com/entropiee12/zov/commit/5550c549d4b996e3fe8d510955df28d563da0468) | Check Blood fixture diagnostics before timing |
+| [`996edc0433aebd1d739e0948783be4fc5aefadff`](https://github.com/entropiee12/zov/commit/996edc0433aebd1d739e0948783be4fc5aefadff) | Temporarily enable Blood check diagnostics |
+| [`8f2b813def1205721f125286d3f1baf9a94cd3ce`](https://github.com/entropiee12/zov/commit/8f2b813def1205721f125286d3f1baf9a94cd3ce) | Restore standard CI after Blood check |
+| [`be5e64377b2a7bb6c4ca6fdb9a260e6bc3794ace`](https://github.com/entropiee12/zov/commit/be5e64377b2a7bb6c4ca6fdb9a260e6bc3794ace) | Match Blood integer loop widths |
+| [`95d27a636b5b859d010bdbe03816f817ab56e041`](https://github.com/entropiee12/zov/commit/95d27a636b5b859d010bdbe03816f817ab56e041) | Temporarily verify Blood integer widths |
+| [`ee8f9845b4ed4abeae62590f9c8b695692d707c5`](https://github.com/entropiee12/zov/commit/ee8f9845b4ed4abeae62590f9c8b695692d707c5) | Restore standard CI after integer width check |
+| [`644c2d753558e1197efcea01bedeb3b0f47257ae`](https://github.com/entropiee12/zov/commit/644c2d753558e1197efcea01bedeb3b0f47257ae) | Document Linux benchmark results and widths |
+| [`9d59bfeea79b54ae4c1b15a720c87beab80b0bf1`](https://github.com/entropiee12/zov/commit/9d59bfeea79b54ae4c1b15a720c87beab80b0bf1) | Drop generated Lean C fixture artifact |
+| [`be344a18a1e53d1c70f2259aeb1911c56ac722ad`](https://github.com/entropiee12/zov/commit/be344a18a1e53d1c70f2259aeb1911c56ac722ad) | Remove duplicate Linux results section |
+| [`70efd6dfee66a537bd24b9e58452f8400476d09e`](https://github.com/entropiee12/zov/commit/70efd6dfee66a537bd24b9e58452f8400476d09e) | Move Rust fixtures into benchmark scope |
+| [`446f23989f8dae7b8894d60f99781c3b8df976b9`](https://github.com/entropiee12/zov/commit/446f23989f8dae7b8894d60f99781c3b8df976b9) | Scope CES Rust checks to production sources |
+| [`420e00de85642b55dfe0d1f47fd119d1f099e76b`](https://github.com/entropiee12/zov/commit/420e00de85642b55dfe0d1f47fd119d1f099e76b) | Document AI co-author trailers |
+| [`74fff302ca5ddac3cc721ed4639e1d7ad158652c`](https://github.com/entropiee12/zov/commit/74fff302ca5ddac3cc721ed4639e1d7ad158652c) | Reference canonical Zov version in benchmark report |
+| [`22908b0af8efc7bc4f3175c2b378ee2a84a52c1a`](https://github.com/entropiee12/zov/commit/22908b0af8efc7bc4f3175c2b378ee2a84a52c1a) | Merge approved CES benchmark fixture scope |
+| [`17a3f0f7eb96733e8fa921aeceaeee9a07265e30`](https://github.com/entropiee12/zov/commit/17a3f0f7eb96733e8fa921aeceaeee9a07265e30) | Rerun CI with CES review record |
+| [`ea72f504d3deb559c26c5ea7821830c7901d7dc6`](https://github.com/entropiee12/zov/commit/ea72f504d3deb559c26c5ea7821830c7901d7dc6) | Refresh CES checks with the recorded amendment decision |
+| [`1ed6b3f59b484f3313fa1e36d4fde5120a951150`](https://github.com/entropiee12/zov/commit/1ed6b3f59b484f3313fa1e36d4fde5120a951150) | Require Apple Silicon macOS in CI gate |
+| [`4976965588ea0af99a3a6330514c49edaeaa0f28`](https://github.com/entropiee12/zov/commit/4976965588ea0af99a3a6330514c49edaeaa0f28) | Merge pull request \#139 from entropiee12/bench/cross-language-workloads |
+| [`2a55659d83fae1f4c9b397e79ab875a6f22fac91`](https://github.com/entropiee12/zov/commit/2a55659d83fae1f4c9b397e79ab875a6f22fac91) | Refresh CI policy validation with CES decision |
+| [`539825cc093b784ae60c5f55fd8436377fa59d2f`](https://github.com/entropiee12/zov/commit/539825cc093b784ae60c5f55fd8436377fa59d2f) | Refresh required macOS CI checks |
+| [`aa7d317d1feb5f752fd85f73f108a615d8025302`](https://github.com/entropiee12/zov/commit/aa7d317d1feb5f752fd85f73f108a615d8025302) | Integrate approved macOS CI gate into guidance PR |
+| [`5c4de8f6a543572ee76fcd9e4fc4c296755aa2b1`](https://github.com/entropiee12/zov/commit/5c4de8f6a543572ee76fcd9e4fc4c296755aa2b1) | Move benchmark details out of README (\#144) |
+| [`5e4c079b0a58a1a7ccce2c661a5ad3244f3eb186`](https://github.com/entropiee12/zov/commit/5e4c079b0a58a1a7ccce2c661a5ad3244f3eb186) | Merge pull request \#140 from entropiee12/ces/benchmark-fixture-scope |
+| [`bc696881adf8b3f6e32a3e8722d8d9ea7afd7d07`](https://github.com/entropiee12/zov/commit/bc696881adf8b3f6e32a3e8722d8d9ea7afd7d07) | Add Zovlint and ShellCheck autofixes to Code quality (\#142) |
+| [`87d01f174558d08e2b0439b75629f4542de4cfc7`](https://github.com/entropiee12/zov/commit/87d01f174558d08e2b0439b75629f4542de4cfc7) | Use hyphens in license filenames |
+| [`c96c9332e74f43b25932d1d6742b4a3b9d375b1a`](https://github.com/entropiee12/zov/commit/c96c9332e74f43b25932d1d6742b4a3b9d375b1a) | ci: refresh checks with CES decision |
+| [`b92b740a35287d98ecd47efa92c105c42785ee60`](https://github.com/entropiee12/zov/commit/b92b740a35287d98ecd47efa92c105c42785ee60) | Merge pull request \#141 from entropiee12/codex/ai-coauthor-guidance |
+| [`3c966244d297e83e4e91b34f5e41041985986784`](https://github.com/entropiee12/zov/commit/3c966244d297e83e4e91b34f5e41041985986784) | Merge pull request \#145 from entropiee12/codex/license-hyphen-names-20261228 |
+| [`0c25e6e2db6b7556f140ef61151f4b992e7cc07b`](https://github.com/entropiee12/zov/commit/0c25e6e2db6b7556f140ef61151f4b992e7cc07b) | Prepare Zov 0.11.0 and collapse the release commit list |
+
+{#thanks-to}
+### Thanks To
+
+- [@codex](https://github.com/codex)
+- [@entropiee12](https://github.com/entropiee12)

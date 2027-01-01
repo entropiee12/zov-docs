@@ -46,7 +46,7 @@ compiler version and is enforced on every build.
 {#native-package-manager-build-and-runtime-requirements}
 ## Native package manager build and runtime requirements
 
-The native package manager is available in current source builds. Zov 0.10.0
+Zov 0.11.0 includes the native package manager. Zov 0.10.0
 predates it: the 0.10.0 release archives do not include the native package
 manager or its bundled libraries. The native package manager uses libgit2 for
 Git dependencies and libcurl for HTTP(S) archive downloads. Building Zov from
