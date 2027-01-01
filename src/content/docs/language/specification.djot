@@ -26,7 +26,7 @@ option accepts a hosted subset, including scalar `i32` functions, branches
 and direct calls. It uses the system C driver to link. Unsupported constructs
 and freestanding native builds produce diagnostics. The C99 representation
 table below describes the C backend only. Signed overflow equivalence across
-backends remains unspecified. See the [native target matrix](https://github.com/entropiee12/zov/blob/0c25e6e2db6b7556f140ef61151f4b992e7cc07b/docs/native-backend-targets.md).
+backends remains unspecified. See the [native target matrix](https://github.com/entropiee12/zov/blob/4e35f03d1ca1d353793ee7e82b3cf37127604edf/docs/native-backend-targets.md).
 
 Hosted programs can use `std::arena::fixed(cap)` or `std::arena::heap()`
 to create a movable `Region`. These are library calls using existing syntax.
@@ -36,7 +36,7 @@ A view returned by `bytes()` borrows the region. End its last use before
 growing, resetting, moving or freeing the owner. A deferred read extends
 the loan through cleanup. A helper can return a subview borrowed from its
 caller, but a view into a local region cannot escape.
-See the [region fixture](https://github.com/entropiee12/zov/blob/0c25e6e2db6b7556f140ef61151f4b992e7cc07b/tests/69_region.zov).
+See the [region fixture](https://github.com/entropiee12/zov/blob/4e35f03d1ca1d353793ee7e82b3cf37127604edf/tests/69_region.zov).
 
 Borrow checking now tracks more aliases through slices, reborrows and
 aggregates. Code that mutates backing storage while a derived view remains
@@ -167,7 +167,7 @@ test "descriptive name" { assert(...); };
 {#7-ownership-and-borrows-normative-rules}
 ## 7. Ownership and borrows (normative rules)
 
-The prose reference lives in [`docs/ownership.md`](https://github.com/entropiee12/zov/blob/0c25e6e2db6b7556f140ef61151f4b992e7cc07b/docs/ownership.md); this section
+The prose reference lives in [`docs/ownership.md`](https://github.com/entropiee12/zov/blob/4e35f03d1ca1d353793ee7e82b3cf37127604edf/docs/ownership.md); this section
 states the rules as the specification version pins them. Every rule carries
 the diagnostic that enforces it and the negative test that pins it. Rule
 prefixes: OWN = ownership/borrow checking.
@@ -358,9 +358,9 @@ tested by `tests/23_eval_order.zov` and `tests/15_capstone_interpreter.zov`:
 
 - Ownership rules: [Ownership and borrowing](../ownership/)
 - Standard library modules: [Standard library](../standard-library/)
-- Package model: [`docs/packages.md`](https://github.com/entropiee12/zov/blob/0c25e6e2db6b7556f140ef61151f4b992e7cc07b/docs/packages.md)
-- Syntax tooling protocol: [`docs/syntax-view.md`](https://github.com/entropiee12/zov/blob/0c25e6e2db6b7556f140ef61151f4b992e7cc07b/docs/syntax-view.md)
-- Regression corpus: [`tests/`](https://github.com/entropiee12/zov/tree/0c25e6e2db6b7556f140ef61151f4b992e7cc07b/tests) (positive) and [`tests/neg/`](https://github.com/entropiee12/zov/tree/0c25e6e2db6b7556f140ef61151f4b992e7cc07b/tests/neg) (rejected)
+- Package model: [`docs/packages.md`](https://github.com/entropiee12/zov/blob/4e35f03d1ca1d353793ee7e82b3cf37127604edf/docs/packages.md)
+- Syntax tooling protocol: [`docs/syntax-view.md`](https://github.com/entropiee12/zov/blob/4e35f03d1ca1d353793ee7e82b3cf37127604edf/docs/syntax-view.md)
+- Regression corpus: [`tests/`](https://github.com/entropiee12/zov/tree/4e35f03d1ca1d353793ee7e82b3cf37127604edf/tests) (positive) and [`tests/neg/`](https://github.com/entropiee12/zov/tree/4e35f03d1ca1d353793ee7e82b3cf37127604edf/tests/neg) (rejected)
 
 {#14-grammar-ebnf}
 ## 14. Grammar (EBNF)

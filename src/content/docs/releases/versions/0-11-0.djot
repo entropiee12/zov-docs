@@ -2,7 +2,7 @@
 ## Zov 0.11.0 — in preparation
 
 [Language specification](../../../language/specification/#release-0110) ·
-[Compare with 0.10.0](https://github.com/entropiee12/zov/compare/v0.10.0...0c25e6e2db6b7556f140ef61151f4b992e7cc07b)
+[Compare with 0.10.0](https://github.com/entropiee12/zov/compare/v0.10.0...4e35f03d1ca1d353793ee7e82b3cf37127604edf)
 
 ### Compiler and language
 
@@ -29,12 +29,14 @@
 ### Validation
 
 The [master CI run](https://github.com/entropiee12/zov/actions/runs/52229463253)
-passed before the version bump. Release builds and archive checks are pending.
+passed before the version bump. The macOS x86_64 candidate passed local packaging, checksum verification,
+installation and version checks through both command names. Cross-platform
+release checks are pending.
 
 ### Commit inventory
 
 The following comparison covers the compiler through
-[`0c25e6e2`](https://github.com/entropiee12/zov/commit/0c25e6e2db6b7556f140ef61151f4b992e7cc07b).
+[`4e35f03d`](https://github.com/entropiee12/zov/commit/4e35f03d1ca1d353793ee7e82b3cf37127604edf).
 
 | Commit | Subject |
 | --- | --- |
@@ -578,6 +580,8 @@ The following comparison covers the compiler through
 | [`b92b740a35287d98ecd47efa92c105c42785ee60`](https://github.com/entropiee12/zov/commit/b92b740a35287d98ecd47efa92c105c42785ee60) | Merge pull request \#141 from entropiee12/codex/ai-coauthor-guidance |
 | [`3c966244d297e83e4e91b34f5e41041985986784`](https://github.com/entropiee12/zov/commit/3c966244d297e83e4e91b34f5e41041985986784) | Merge pull request \#145 from entropiee12/codex/license-hyphen-names-20261228 |
 | [`0c25e6e2db6b7556f140ef61151f4b992e7cc07b`](https://github.com/entropiee12/zov/commit/0c25e6e2db6b7556f140ef61151f4b992e7cc07b) | Prepare Zov 0.11.0 and collapse the release commit list |
+| [`a33bc7970af9e1f30f8ac66f07e375759f1671b9`](https://github.com/entropiee12/zov/commit/a33bc7970af9e1f30f8ac66f07e375759f1671b9) | Test the actual upgrade candidate against the stable archive |
+| [`4e35f03d1ca1d353793ee7e82b3cf37127604edf`](https://github.com/entropiee12/zov/commit/4e35f03d1ca1d353793ee7e82b3cf37127604edf) | Verify the installed package command against the built version |
 
 {#thanks-to}
 ### Thanks To
